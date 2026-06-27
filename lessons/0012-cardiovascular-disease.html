@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心血管疾病运动处方 — CSCS备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 心血管疾病运动处方 — CSCS备考指南">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .condition-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      transition: var(--transition);
+    }
+    .condition-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+    .condition-card h3 {
+      color: var(--accent);
+      margin-top: 0;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.5rem;
+    }
+    .rx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .rx-item {
+      background: var(--bg-alt);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      text-align: center;
+    }
+    .rx-item .val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .rx-item .label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 700px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-col {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+    }
+    .compare-col h4 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+    .memory-tip {
+      background: linear-gradient(135deg, var(--accent)10, var(--accent)05);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .memory-tip h4 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+    .warning-sign {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+    .warning-sign h4 {
+      color: #856404;
+      margin-top: 0;
+    }
+    .phase-timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 700px) { .phase-timeline { grid-template-columns: 1fr; } }
+    .phase-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      text-align: center;
+      position: relative;
+    }
+    .phase-item .phase-num {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      width: 2rem;
+      height: 2rem;
+      line-height: 2rem;
+      border-radius: 50%;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .stat-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+    .stat-item {
+      flex: 1;
+      min-width: 120px;
+      background: var(--bg-alt);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      text-align: center;
+    }
+    .stat-item .num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-item .desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .compare-table td:first-child { font-weight: 600; white-space: nowrap; }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 12 / Special Populations</span>
+    <h1>心血管疾病运动处方</h1>
+    <p class="subtitle">Cardiovascular Disease Exercise Prescriptions — 考试高频考点，预计5-8题</p>
+  </div>
+
+  <div class="container">
+
+    <div class="card card-accent animate-in">
+      <h3>本课概述</h3>
+      <p>心血管疾病是CSCS考试中<strong>特殊人群运动处方</strong>的核心内容。本课涵盖高血压、冠心病、心力衰竭、糖尿病、肥胖、骨质疏松和下背痛七大常见疾病的运动处方设计，每种疾病都有明确的ACSM/NSCA指南要求。</p>
+      <p><strong>考试占比：</strong>预计5-8题，属于必考内容。掌握疾病定义、运动处方参数（FITT-VP）、禁忌症和药物交互是得分关键。</p>
+    </div>
+
+    <h2>一、高血压 (Hypertension)</h2>
+
+    <div class="condition-card animate-in">
+      <h3>定义与诊断标准</h3>
+      <table>
+        <thead><tr><th>分类</th><th>收缩压 (SBP)</th><th>舒张压 (DBP)</th></tr></thead>
+        <tbody>
+          <tr><td>正常血压</td><td>&lt;120 mmHg</td><td>&lt;80 mmHg</td></tr>
+          <tr><td>正常高值</td><td>120-139 mmHg</td><td>80-89 mmHg</td></tr>
+          <tr><td><strong>高血压1级</strong></td><td><strong>140-159 mmHg</strong></td><td><strong>90-99 mmHg</strong></td></tr>
+          <tr><td><strong>高血压2级</strong></td><td><strong>160-179 mmHg</strong></td><td><strong>100-109 mmHg</strong></td></tr>
+          <tr><td>高血压3级</td><td>≥180 mmHg</td><td>≥110 mmHg</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem;"><strong>CSCS考试重点：</strong>高血压定义为SBP ≥140 mmHg <strong>或</strong> DBP ≥90 mmHg（注意"或"的关系）。</p>
+    </div>
+
+    <div class="condition-card animate-in">
+      <h3>运动处方 (FITT-VP)</h3>
+      <div class="rx-grid">
+        <div class="rx-item">
+          <div class="val">5-7 天/周</div>
+          <div class="label">频率 (Frequency)</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">40-89% HRR</div>
+          <div class="label">强度 (Intensity)</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">30-60 min</div>
+          <div class="label">时间 (Time)</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">有氧为主</div>
+          <div class="label">类型 (Type)</div>
+        </div>
+      </div>
+      <p><strong>抗阻训练：</strong>中等强度，2-3天/周，8-12RM，2-3组，避免Valsalva动作和持续等长收缩>10秒。</p>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>高血压运动禁忌与注意事项</h3>
+      <ul>
+        <li><strong>绝对禁忌：</strong>SBP &gt;200 mmHg 或 DBP &gt;110 mmHg 时禁止运动</li>
+        <li><strong>避免Valsalva动作：</strong>屏气用力会导致血压急剧升高</li>
+        <li><strong>避免长时间等长收缩：</strong>持续等长收缩 &gt;10秒会显著升高血压</li>
+        <li><strong>避免头低于心脏的动作：</strong>增加颅内压</li>
+        <li><strong>药物交互：</strong>β受体阻滞剂（beta-blockers）会降低运动时心率反应，因此不能用心率来评估强度，应改用RPE（自感用力度）</li>
+      </ul>
+    </div>
+
+    <div class="memory-tip animate-in">
+      <h4>记忆口诀：高血压运动参数 "5-7, 40-89, 30-60"</h4>
+      <p><strong>频率5-7天，强度40-89%HRR，时间30-60分钟。</strong>记住这三组数字的范围，考试中经常直接考察这些参数。强度用"40-89"——可以理解为"从低到中高"都安全。</p>
+    </div>
+
+    <h2>二、冠心病 (Coronary Artery Disease, CAD)</h2>
+
+    <div class="condition-card animate-in">
+      <h3>心脏康复分期 (Cardiac Rehabilitation Phases)</h3>
+      <div class="phase-timeline">
+        <div class="phase-item">
+          <div class="phase-num">I</div>
+          <p><strong>住院期</strong><br>急性事件后至出院（通常3-7天）<br>目标：早期活动、恢复日常生活能力<br>运动：低强度（30-40% HRR），步行、简单关节活动</p>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">II</div>
+          <p><strong>门诊/早期出院期</strong><br>出院后至36次就诊（约12周）<br>目标：恢复运动能力、建立运动习惯<br>运动：中等强度（40-70% HRR），有氧+抗阻</p>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">III</div>
+          <p><strong>维持期</strong><br>II期结束后终身<br>目标：维持健康行为和运动习惯<br>运动：独立运动或社区项目，需定期监测</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="condition-card animate-in">
+      <h3>运动处方 (Phase II 示例)</h3>
+      <div class="rx-grid">
+        <div class="rx-item">
+          <div class="val">3-5 天/周</div>
+          <div class="label">频率 (Frequency)</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">40-70% HRR</div>
+          <div class="label">强度 (Intensity)</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">20-40 min</div>
+          <div class="label">时间 (Time)</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">步行、功率自行车</div>
+          <div class="label">类型 (Type)</div>
+        </div>
+      </div>
+      <p><strong>抗阻训练：</strong>Phase II后期开始，低负荷（30-40% 1RM），大肌群，1-2组×12-15次。避免等长收缩、握力测试和过头动作。</p>
+    </div>
+
+    <div class="condition-card animate-in">
+      <h3>风险分层 (Risk Stratification)</h3>
+      <table>
+        <thead><tr><th>风险层级</th><th>特征</th><th>运动监测要求</th></tr></thead>
+        <tbody>
+          <tr><td><strong>低风险</strong></td><td>无症状，运动测试正常，无心衰，射血分数正常</td><td>无需医学监护，可独立运动</td></tr>
+          <tr><td><strong>中风险</strong></td><td>射血分数40-49%，运动测试异常但无症状</td><td>需医学监护运动至稳定</td></tr>
+          <tr><td><strong>高风险</strong></td><td>运动中出现症状或血流动力学异常，射血分数&lt;40%</td><td>需医学监护和心电图监测</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="warning-sign animate-in">
+      <h4>停止运动的警告信号 (Warning Signs)</h4>
+      <ul>
+        <li>胸痛或胸部不适 (angina)</li>
+        <li>头晕或晕厥感</li>
+        <li>过度气短（超出预期）</li>
+        <li>心律不齐</li>
+        <li>面色苍白或发绀</li>
+        <li>疲劳明显加重</li>
+        <li>恶心或呕吐</li>
+      </ul>
+    </div>
+
+    <div class="memory-tip animate-in">
+      <h4>记忆口诀：心脏康复三期 "住院-门诊-维持"</h4>
+      <p><strong>I期=住院期（急性后），II期=门诊期（12周），III期=维持期（终身）。</strong>考试常考每期的运动强度范围——I期最低（30-40%），II期中等（40-70%），III期独立。</p>
+    </div>
+
+    <h2>三、心力衰竭 (Heart Failure)</h2>
+
+    <div class="condition-card animate-in">
+      <h3>NYHA功能分级</h3>
+      <table>
+        <thead><tr><th>分级</th><th>症状描述</th><th>运动能力</th></tr></thead>
+        <tbody>
+          <tr><td><strong>I级</strong></td><td>日常活动无症状</td><td>接近正常</td></tr>
+          <tr><td><strong>II级</strong></td><td>日常活动轻度受限</td><td>稍有气短</td></tr>
+          <tr><td><strong>III级</strong></td><td>日常活动明显受限</td><td>轻微活动即出现症状</td></tr>
+          <tr><td><strong>IV级</strong></td><td>任何活动均有症状，休息时也有</td><td>严重受限</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem;"><strong>CSCS考试重点：</strong>NYHA I-III级患者可以进行运动训练，IV级禁忌。运动可以改善心衰患者的功能状态和生活质量。</p>
+    </div>
+
+    <div class="condition-card animate-in">
+      <h3>运动处方</h3>
+      <div class="rx-grid">
+        <div class="rx-item">
+          <div class="val">3-5 天/周</div>
+          <div class="label">频率 (Frequency)</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">40-70% HRR</div>
+          <div class="label">强度 (Intensity)</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">20-40 min</div>
+          <div class="label">时间 (Time)</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">步行、自行车</div>
+          <div class="label">类型 (Type)</div>
+        </div>
+      </div>
+      <p><strong>运动获益：</strong>改善VO₂max、提高运动耐量、改善生活质量、降低再住院率、减少症状严重程度。</p>
+      <p><strong>注意事项：</strong>运动前评估体重（体重增加可能提示液体潴留）；监测呼吸困难和疲劳程度；避免过热环境；使用利尿剂的患者注意水电解质平衡。</p>
+    </div>
+
+    <h2>四、糖尿病 (Diabetes Mellitus)</h2>
+
+    <div class="condition-card animate-in">
+      <h3>1型 vs 2型糖尿病</h3>
+      <table>
+        <thead><tr><th>特征</th><th>1型糖尿病</th><th>2型糖尿病</th></tr></thead>
+        <tbody>
+          <tr><td>病因</td><td>自身免疫破坏胰岛β细胞</td><td>胰岛素抵抗 ± 胰岛素分泌不足</td></tr>
+          <tr><td>发病年龄</td><td>通常青少年</td><td>通常成年人（年轻化趋势）</td></tr>
+          <tr><td>胰岛素依赖</td><td>完全依赖外源性胰岛素</td><td>可能需要也可能不需要</td></tr>
+          <tr><td>运动低血糖风险</td><td><strong>较高</strong>（需特别注意）</td><td>相对较低（但药物可致低血糖）</td></tr>
+          <tr><td>运动获益</td><td>改善胰岛素敏感性</td><td>改善胰岛素敏感性、控制体重</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="condition-card animate-in">
+      <h3>运动处方</h3>
+      <div class="rx-grid">
+        <div class="rx-item">
+          <div class="val">≥5 天/周</div>
+          <div class="label">有氧运动频率</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">≥150 min/周</div>
+          <div class="label">中等强度有氧</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">2-3 天/周</div>
+          <div class="label">抗阻训练频率</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">50-70% HRR</div>
+          <div class="label">有氧强度范围</div>
+        </div>
+      </div>
+      <p><strong>关键要求：</strong>每周至少150分钟中等强度有氧运动（如快走），分布在≥3天/周，避免连续2天不运动。</p>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>血糖管理与运动时机</h3>
+      <ul>
+        <li><strong>运动前血糖 &lt;100 mg/dL (5.6 mmol/L)：</strong>运动前补充15-30g碳水化合物</li>
+        <li><strong>运动前血糖 100-250 mg/dL：</strong>可以安全运动</li>
+        <li><strong>运动前血糖 &gt;250 mg/dL：</strong>检查尿酮体，若阳性则禁止运动</li>
+        <li><strong>运动后血糖监测：</strong>运动后数小时可能发生迟发性低血糖</li>
+        <li><strong>胰岛素注射部位：</strong>避免在运动肌肉部位注射（会加速吸收）</li>
+        <li><strong>运动时机：</strong>建议餐后1-3小时运动（血糖较高，低血糖风险低）</li>
+      </ul>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>运动禁忌症</h3>
+      <ul>
+        <li><strong>增殖性视网膜病变 (Proliferative Retinopathy)：</strong>避免高强度、倒立和Valsalva动作（增加视网膜出血风险）</li>
+        <li><strong>急性感染期：</strong>血糖控制不佳时禁止运动</li>
+        <li><strong>严重周围神经病变：</strong>避免负重运动（增加足部损伤风险），推荐水中运动</li>
+        <li><strong>自主神经病变：</strong>运动时心率反应可能异常，需用RPE评估强度</li>
+      </ul>
+    </div>
+
+    <div class="memory-tip animate-in">
+      <h4>记忆口诀：糖尿病运动 "150分钟，餐后1-3小时"</h4>
+      <p><strong>每周≥150分钟中等强度有氧 + 2-3天抗阻训练。</strong>运动时机选在餐后1-3小时，此时血糖最高，低血糖风险最低。1型比2型更要注意低血糖！</p>
+    </div>
+
+    <h2>五、肥胖 (Obesity)</h2>
+
+    <div class="condition-card animate-in">
+      <h3>定义与诊断标准</h3>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="num">BMI ≥30</div>
+          <div class="desc">肥胖定义</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">男性 &gt;102cm</div>
+          <div class="desc">腰围超标</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">女性 &gt;88cm</div>
+          <div class="desc">腰围超标</div>
+        </div>
+      </div>
+      <table style="margin-top:1rem;">
+        <thead><tr><th>BMI分类</th><th>数值 (kg/m²)</th><th>健康风险</th></tr></thead>
+        <tbody>
+          <tr><td>正常</td><td>18.5-24.9</td><td>低风险</td></tr>
+          <tr><td>超重</td><td>25.0-29.9</td><td>增加</td></tr>
+          <tr><td><strong>肥胖I级</strong></td><td><strong>30.0-34.9</strong></td><td><strong>高风险</strong></td></tr>
+          <tr><td>肥胖II级</td><td>35.0-39.9</td><td>很高风险</td></tr>
+          <tr><td>肥胖III级</td><td>≥40</td><td>极高风险</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="condition-card animate-in">
+      <h3>运动处方（减重）</h3>
+      <div class="rx-grid">
+        <div class="rx-item">
+          <div class="val">≥250 min/周</div>
+          <div class="label">中等强度有氧</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">5-7 天/周</div>
+          <div class="label">运动频率</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">结合抗阻</div>
+          <div class="label">防止肌肉流失</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">50-70% HRR</div>
+          <div class="label">有氧强度</div>
+        </div>
+      </div>
+      <p><strong>减重目标：</strong>每周减重0.5-1.0 kg（1-2磅），需要每周消耗约500-1000 kcal的热量缺口。</p>
+      <p><strong>关键策略：</strong>有氧运动（消耗热量）+ 抗阻训练（维持瘦体重，提高基础代谢率）。单纯有氧运动可能导致瘦体重丢失。</p>
+    </div>
+
+    <div class="memory-tip animate-in">
+      <h4>记忆口诀：减重运动 "250分钟，有氧+抗阻"</h4>
+      <p><strong>减重需要更高运动量：≥250 min/周（比一般健康150 min多100）。</strong>必须结合抗阻训练，否则减掉的可能是肌肉而不是脂肪。</p>
+    </div>
+
+    <h2>六、骨质疏松 (Osteoporosis)</h2>
+
+    <div class="condition-card animate-in">
+      <h3>定义与诊断</h3>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="num">T-score ≤-2.5</div>
+          <div class="desc">骨质疏松诊断标准</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">-1.0 到 -2.5</div>
+          <div class="desc">骨量减少 (Osteopenia)</div>
+        </div>
+      </div>
+      <p style="margin-top:1rem;"><strong>CSCS考试重点：</strong>T-score是与年轻健康成人骨密度比较的标准差值。T-score ≤-2.5 = 骨质疏松；-1.0到-2.5 = 骨量减少。</p>
+    </div>
+
+    <div class="condition-card animate-in">
+      <h3>运动处方</h3>
+      <div class="rx-grid">
+        <div class="rx-item">
+          <div class="val">负重有氧</div>
+          <div class="label">步行、慢跑、跳舞</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">抗阻训练</div>
+          <div class="label">脊柱伸展、髋部强化</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">平衡训练</div>
+          <div class="label">预防跌倒</div>
+        </div>
+        <div class="rx-item">
+          <div class="val">灵活性训练</div>
+          <div class="label">维持关节活动度</div>
+        </div>
+      </div>
+      <p><strong>运动原则：</strong>负重运动（weight-bearing）和抗阻训练通过机械负荷刺激骨形成（Wolff定律）。</p>
+      <p><strong>推荐运动：</strong>快走、慢跑、爬楼梯、跳舞、力量训练（尤其是脊柱伸展和髋部外展肌群）。</p>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>骨质疏松患者应避免的活动</h3>
+      <ul>
+        <li><strong>高跌倒风险运动：</strong>滑雪、滑冰、骑马、球类对抗</li>
+        <li><strong>高冲击运动：</strong>跳跃（对严重骨质疏松者）</li>
+        <li><strong>脊柱过度屈曲动作：</strong>仰卧起坐、体前屈（增加椎体压缩骨折风险）</li>
+        <li><strong>扭转动作：</strong>高尔夫挥杆、网球反拍（脊柱扭转风险）</li>
+      </ul>
+    </div>
+
+    <div class="memory-tip animate-in">
+      <h4>记忆口诀：骨质疏松运动 "负重+抗阻+平衡，避免跌倒和弯腰"</h4>
+      <p><strong>T-score ≤-2.5 = 骨质疏松。</strong>运动要"负重"（刺激骨形成）、"抗阻"（强化肌肉保护骨骼）、"平衡"（预防跌倒）。避免高跌倒风险和脊柱屈曲动作。</p>
+    </div>
+
+    <h2>七、下背痛 (Low Back Pain)</h2>
+
+    <div class="condition-card animate-in">
+      <h3>运动处方原则</h3>
+      <p><strong>核心稳定训练 (Core Stabilization)：</strong>是下背痛康复的基础。重点训练腹横肌、多裂肌等深层稳定肌群。</p>
+      <p><strong>McKenzie方法：</strong>通过方向特异性运动（通常是伸展方向）评估和治疗。核心理念是"方向偏好"（directional preference）——找到减轻症状的方向并重复该方向的运动。</p>
+    </div>
+
+    <div class="condition-card animate-in">
+      <h3>训练进展 (Exercise Progressions)</h3>
+      <table>
+        <thead><tr><th>阶段</th><th>训练内容</th><th>目标</th></tr></thead>
+        <tbody>
+          <tr><td>阶段1：稳定</td><td>腹横肌激活、死虫式、鸟狗式</td><td>建立深层肌肉控制</td></tr>
+          <tr><td>阶段2：耐力</td><td>平板支撑、侧平板、桥式</td><td>提高核心耐力</td></tr>
+          <tr><td>阶段3：力量</td><td>抗伸展、抗旋转、功能性训练</td><td>建立功能性力量</td></tr>
+          <tr><td>阶段4：功能</td><td>动态动作、运动专项训练</td><td>回归运动/生活</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>下背痛运动注意事项</h3>
+      <ul>
+        <li><strong>急性期：</strong>避免卧床休息超过48小时，早期活动有助于恢复</li>
+        <li><strong>避免加重动作：</strong>根据McKenzie评估结果避免加重方向</li>
+        <li><strong>避免仰卧起坐：</strong>增加椎间盘压力</li>
+        <li><strong>渐进性：</strong>从低负荷、小范围开始，逐渐增加强度和范围</li>
+        <li><strong>注意疼痛反应：</strong>运动后疼痛不应持续超过2小时</li>
+      </ul>
+    </div>
+
+    <div class="memory-tip animate-in">
+      <h4>记忆口诀：下背痛 "McKenzie找方向，核心稳定四阶段"</h4>
+      <p><strong>McKenzie = 方向偏好（找到减轻症状的方向）。</strong>核心训练四阶段：稳定→耐力→力量→功能。急性期不要卧床超过48小时！</p>
+    </div>
+
+    <h2>对比模块：高血压 vs 冠心病运动处方</h2>
+
+    <div class="compare-grid animate-in">
+      <div class="compare-col">
+        <h4>高血压 (Hypertension)</h4>
+        <ul>
+          <li><strong>频率：</strong>5-7天/周</li>
+          <li><strong>强度：</strong>40-89% HRR</li>
+          <li><strong>时间：</strong>30-60 min</li>
+          <li><strong>类型：</strong>有氧为主 + 抗阻</li>
+          <li><strong>重点：</strong>避免Valsalva、等长&lt;10s</li>
+          <li><strong>药物：</strong>β受体阻滞剂影响HR</li>
+          <li><strong>强度评估：</strong>可用RPE（药物影响HR时）</li>
+          <li><strong>禁忌：</strong>SBP&gt;200或DBP&gt;110</li>
+        </ul>
+      </div>
+      <div class="compare-col">
+        <h4>冠心病 (CAD)</h4>
+        <ul>
+          <li><strong>频率：</strong>3-5天/周（Phase II）</li>
+          <li><strong>强度：</strong>40-70% HRR（Phase II）</li>
+          <li><strong>时间：</strong>20-40 min</li>
+          <li><strong>类型：</strong>步行、功率自行车</li>
+          <li><strong>重点：</strong>医学监护、风险分层</li>
+          <li><strong>监测：</strong>心电图、血压、症状</li>
+          <li><strong>强度评估：</strong>RPE + 心率 + 症状</li>
+          <li><strong>禁忌：</strong>不稳定心绞痛、急性心衰</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试关键区别：</strong>高血压的运动强度范围更宽（40-89%HRR），而CAD更保守（40-70%HRR）。高血压患者可以独立运动（非高危），而CAD患者需要医学监护和风险分层后才能确定是否可以独立运动。
+    </div>
+
+    <h2>对比模块：1型 vs 2型糖尿病运动管理</h2>
+
+    <div class="compare-grid animate-in">
+      <div class="compare-col">
+        <h4>1型糖尿病</h4>
+        <ul>
+          <li><strong>低血糖风险：</strong>高</li>
+          <li><strong>胰岛素：</strong>完全依赖外源性</li>
+          <li><strong>血糖监测：</strong>运动前、中、后均需</li>
+          <li><strong>运动前血糖：</strong>&lt;100需补碳水</li>
+          <li><strong>运动后：</strong>迟发性低血糖风险高</li>
+          <li><strong>胰岛素调整：</strong>运动前需减少剂量</li>
+          <li><strong>碳水补充：</strong>运动中可能需额外补充</li>
+          <li><strong>强度评估：</strong>RPE（自主神经病变时）</li>
+        </ul>
+      </div>
+      <div class="compare-col">
+        <h4>2型糖尿病</h4>
+        <ul>
+          <li><strong>低血糖风险：</strong>相对较低</li>
+          <li><strong>胰岛素：</strong>可能不需要</li>
+          <li><strong>血糖监测：</strong>运动前和运动后</li>
+          <li><strong>运动前血糖：</strong>&gt;250查酮体</li>
+          <li><strong>运动后：</strong>低血糖风险较低</li>
+          <li><strong>体重管理：</strong>更重要（减重目标）</li>
+          <li><strong>运动量：</strong>需更高量（减重需求）</li>
+          <li><strong>获益：</strong>改善胰岛素敏感性+减重</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试关键区别：</strong>1型糖尿病低血糖风险高，运动前必须监测血糖并可能需要补充碳水或调整胰岛素；2型糖尿病更关注体重管理和运动量（≥250 min/周用于减重）。两者都推荐每周≥150 min中等强度有氧。
+    </div>
+
+    <h2>关键数字速记表</h2>
+
+    <div class="card animate-in">
+      <h3>考试高频数字</h3>
+      <table>
+        <thead><tr><th>疾病</th><th>关键数字</th><th>记忆技巧</th></tr></thead>
+        <tbody>
+          <tr><td>高血压</td><td>SBP ≥140 或 DBP ≥90 mmHg</td><td>"140/90"</td></tr>
+          <tr><td>高血压运动</td><td>5-7天/周, 40-89%HRR, 30-60min</td><td>"5-7, 40-89, 30-60"</td></tr>
+          <tr><td>高血压等长</td><td>不超过10秒</td><td>"10秒规则"</td></tr>
+          <tr><td>CAD Phase II</td><td>3-5天/周, 40-70%HRR, 20-40min</td><td>"3-5, 40-70, 20-40"</td></tr>
+          <tr><td>糖尿病有氧</td><td>≥150 min/周, ≥5天/周</td><td>"150/5"</td></tr>
+          <tr><td>糖尿病血糖</td><td>&lt;100补碳水, &gt;250查酮体</td><td>"100补, 250查"</td></tr>
+          <tr><td>肥胖减重</td><td>BMI ≥30, ≥250 min/周</td><td>"30/250"</td></tr>
+          <tr><td>肥胖腰围</td><td>男 &gt;102cm, 女 &gt;88cm</td><td>"102/88"</td></tr>
+          <tr><td>骨质疏松</td><td>T-score ≤-2.5</td><td>"-2.5"</td></tr>
+          <tr><td>心衰NYHA</td><td>I-III可运动, IV禁忌</td><td>"1-3能, 4不行"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>知识检查</h2>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="高血压的定义是SBP ≥140 mmHg 或 DBP ≥90 mmHg。注意是"或"的关系，只要其中一个达到标准即可诊断。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">高血压的诊断标准是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. SBP ≥130 且 DBP ≥85 mmHg</button></li>
+        <li><button class="quiz-option" data-value="B">B. SBP ≥150 或 DBP ≥95 mmHg</button></li>
+        <li><button class="quiz-option" data-value="C">C. SBP ≥140 或 DBP ≥90 mmHg</button></li>
+        <li><button class="quiz-option" data-value="D">D. SBP ≥160 或 DBP ≥100 mmHg</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="高血压患者的运动处方：有氧运动5-7天/周，强度40-89%HRR，时间30-60分钟。强度范围较宽是因为从低到中高都是安全的。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">高血压患者有氧运动的推荐强度范围是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 30-60% HRR</button></li>
+        <li><button class="quiz-option" data-value="B">B. 40-89% HRR</button></li>
+        <li><button class="quiz-option" data-value="C">C. 50-80% HRR</button></li>
+        <li><button class="quiz-option" data-value="D">D. 60-90% HRR</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="心脏康复分为三期：I期（住院期，急性事件后至出院），II期（门诊期，出院后约12周），III期（维持期，终身）。II期是运动训练的核心阶段。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">心脏康复的II期指的是哪个阶段？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 出院后至约12周的门诊康复</button></li>
+        <li><button class="quiz-option" data-value="B">B. 急性事件后的住院期</button></li>
+        <li><button class="quiz-option" data-value="C">C. 终身维持期</button></li>
+        <li><button class="quiz-option" data-value="D">D. 急性期前的预防期</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="β受体阻滞剂会降低运动时心率反应，因此不能用心率来准确评估运动强度。此时应改用RPE（自感用力度）来评估运动强度。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">服用β受体阻滞剂的高血压患者，运动强度应如何评估？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 使用Karvonen公式计算目标心率</button></li>
+        <li><button class="quiz-option" data-value="B">B. 仅用最大心率的百分比</button></li>
+        <li><button class="quiz-option" data-value="C">C. 使用血压值评估</button></li>
+        <li><button class="quiz-option" data-value="D">D. 使用RPE（自感用力度）评估</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="糖尿病患者运动前血糖 &gt;250 mg/dL时，需要检查尿酮体。若酮体阳性则禁止运动，因为运动可能加重酮症酸中毒。血糖 &lt;100 mg/dL时需要补充碳水化合物。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">糖尿病患者运动前血糖超过多少时需要检查尿酮体？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 100 mg/dL</button></li>
+        <li><button class="quiz-option" data-value="B">B. 180 mg/dL</button></li>
+        <li><button class="quiz-option" data-value="C">C. 250 mg/dL</button></li>
+        <li><button class="quiz-option" data-value="D">D. 300 mg/dL</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="骨质疏松的诊断标准是T-score ≤-2.5。T-score在-1.0到-2.5之间属于骨量减少（osteopenia），尚未达到骨质疏松的诊断标准。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">骨质疏松的DXA诊断标准是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. T-score ≤-1.0</button></li>
+        <li><button class="quiz-option" data-value="B">B. T-score ≤-2.5</button></li>
+        <li><button class="quiz-option" data-value="C">C. T-score ≤-3.0</button></li>
+        <li><button class="quiz-option" data-value="D">D. Z-score ≤-2.5</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="NYHA IV级心衰患者任何活动都有症状，休息时也有，因此禁忌运动训练。NYHA I-III级患者可以进行适当的运动训练，可以改善功能状态。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">心力衰竭患者中，哪一级NYHA功能分级禁忌运动训练？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. NYHA I级</button></li>
+        <li><button class="quiz-option" data-value="B">B. NYHA II级</button></li>
+        <li><button class="quiz-option" data-value="C">C. NYHA III级</button></li>
+        <li><button class="quiz-option" data-value="D">D. NYHA IV级</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="减重运动处方需要≥250 min/周中等强度有氧运动，比一般健康的150 min/周多100分钟。同时必须结合抗阻训练以维持瘦体重。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">为实现减重目标，ACSM推荐每周至少进行多少分钟的中等强度有氧运动？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. ≥250 min/周</button></li>
+        <li><button class="quiz-option" data-value="B">B. ≥150 min/周</button></li>
+        <li><button class="quiz-option" data-value="C">C. ≥300 min/周</button></li>
+        <li><button class="quiz-option" data-value="D">D. ≥200 min/周</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <h2>相关知识</h2>
+
+    <div class="card animate-in">
+      <h3>相关课程链接</h3>
+      <ul>
+        <li><a href="0004-cardiovascular.html">心血管系统生理学</a> — 心肺功能基础，理解运动时心血管反应</li>
+        <li><a href="0005-nutrition.html">运动营养</a> — 糖尿病患者的碳水化合物管理和运动营养时机</li>
+        <li><a href="0008-injury-prevention.html">运动损伤预防</a> — 下背痛的预防策略和核心稳定性训练</li>
+        <li><a href="0009-special-populations.html">特殊人群训练</a> — 其他特殊人群（老年人、青少年、孕妇）的运动处方</li>
+        <li><a href="0007-testing-evaluation.html">体能测试与评估</a> — 风险分层中的运动测试方法</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>延伸阅读与考试重点</h3>
+      <ul>
+        <li><strong>ACSM运动测试与处方指南（第11版）</strong> — 本课内容的主要参考来源</li>
+        <li><strong>NSCA's Essentials of Strength Training and Conditioning（第4版）</strong> — 特殊人群运动处方章节</li>
+        <li><strong>考试高频考点：</strong>各疾病的FITT-VP参数、禁忌症、药物交互作用、危险信号识别</li>
+        <li><strong>考试陷阱：</strong>混淆不同疾病的运动强度范围；忘记β受体阻滞剂对HR的影响；忽略糖尿病患者的低血糖预防</li>
+      </ul>
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试策略总结：</strong>心血管疾病运动处方考试主要考察三类内容：(1) 各疾病的运动处方参数（FITT-VP），(2) 禁忌症和注意事项，(3) 药物与运动的交互作用。建议用对比表格记忆，特别关注数字参数（高血压40-89% vs CAD 40-70%，糖尿病150 min vs 减重250 min）。
+    </div>
+
+    <div class="lesson-nav">
+      <a href="0011-muscle-anatomy.html">← 上一课：肌肉解剖与功能</a>
+      <a href="../index.html">返回首页</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>

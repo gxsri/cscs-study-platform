@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模拟考试一 — CSCS备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 100题综合模拟考试，贴近真实考试难度和题型">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .score-display {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      margin: 1.5rem 0;
+      display: none;
+    }
+    .score-display.show { display: block; }
+    .score-display .score-num { font-size: 3rem; font-weight: 800; }
+    .score-display .score-label { font-size: 1rem; opacity: 0.9; }
+    .domain-breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 600px) { .domain-breakdown { grid-template-columns: 1fr; } }
+    .domain-result {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+    .domain-result h5 { margin: 0 0 0.5rem; font-size: 0.9rem; }
+    .domain-result .bar {
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 0.25rem;
+    }
+    .domain-result .bar .fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+    .domain-result .pct { font-size: 0.8rem; color: var(--text-muted); }
+    .section-divider {
+      text-align: center;
+      margin: 2rem 0 1.5rem;
+      position: relative;
+    }
+    .section-divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--border);
+    }
+    .section-divider span {
+      background: var(--bg);
+      padding: 0 1rem;
+      position: relative;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .strength-tag {
+      display: inline-block;
+      padding: 0.15em 0.5em;
+      border-radius: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .tag-strong { background: var(--success-light); color: #065f46; }
+    .tag-weak { background: var(--danger-light); color: #991b1b; }
+    .exam-tip {
+      background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(245,158,11,0.05));
+      border-left: 3px solid #f59e0b;
+      padding: 0.75rem 1rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 0.75rem 0;
+      font-size: 0.85rem;
+    }
+    .exam-tip::before { content: '💡 '; }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 14 / 13+1</span>
+    <h1>模拟考试一 — 100题综合测试</h1>
+    <p class="subtitle">贴近真实CSCS考试难度 · 详细中文解析 · 分领域评分</p>
+  </div>
+
+  <div class="container">
+    <div class="card card-accent animate-in">
+      <h3>考试说明</h3>
+      <p>本模拟考试共100题，按照真实CSCS考试的领域权重分配：科学基础(44%)、训练方案设计(35%)、测试评估(18%)、组织管理(12%)。每题4个选项，选择最佳答案。</p>
+      <p><strong>考试技巧：</strong>先做会的题，标记不确定的题最后回来做。不要在单题上花超过2分钟。</p>
+    </div>
+
+    <div class="score-display" id="scoreDisplay">
+      <div class="score-num" id="scoreNum">0/100</div>
+      <div class="score-label" id="scoreLabel">正在评分...</div>
+    </div>
+
+    <div class="domain-breakdown" id="domainBreakdown" style="display:none;">
+      <div class="domain-result">
+        <h5>科学基础 (44题) <span class="strength-tag tag-strong" id="tag0"></span></h5>
+        <div class="bar"><div class="fill" id="bar0" style="width:0%"></div></div>
+        <div class="pct" id="pct0">0/44</div>
+      </div>
+      <div class="domain-result">
+        <h5>训练方案设计 (35题) <span class="strength-tag tag-strong" id="tag1"></span></h5>
+        <div class="bar"><div class="fill" id="bar1" style="width:0%"></div></div>
+        <div class="pct" id="pct1">0/35</div>
+      </div>
+      <div class="domain-result">
+        <h5>测试评估 (9题) <span class="strength-tag tag-strong" id="tag2"></span></h5>
+        <div class="bar"><div class="fill" id="bar2" style="width:0%"></div></div>
+        <div class="pct" id="pct2">0/9</div>
+      </div>
+      <div class="domain-result">
+        <h5>组织管理 (12题) <span class="strength-tag tag-strong" id="tag3"></span></h5>
+        <div class="bar"><div class="fill" id="bar3" style="width:0%"></div></div>
+        <div class="pct" id="pct3">0/12</div>
+      </div>
+    </div>
+
+    <h2>模拟考试开始</h2>
+
+    <!-- ==================== 科学基础 (1-44) ==================== -->
+    <div class="section-divider"><span>第一部分：科学基础 · Exercise Sciences (44题)</span></div>
+
+    <!-- 运动生理学 1-10 -->
+    <div class="section-divider"><span>运动生理学</span></div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="静息心输出量约5L/min，最大心输出量约20-25L/min，提高约4-5倍。心输出量=每搏输出量×心率，运动员主要通过提高每搏输出量来增加心输出量。">
+      <h4>第1题 · 运动生理学</h4>
+      <p class="quiz-question">安静状态下，成年男性的心输出量（Cardiac Output）大约是多少？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 约1-2 L/min</button></li>
+        <li><button class="quiz-option" data-value="B">B. 约5 L/min</button></li>
+        <li><button class="quiz-option" data-value="C">C. 约15 L/min</button></li>
+        <li><button class="quiz-option" data-value="D">D. 约30 L/min</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="0" data-explanation="心率储备（HRR）=最大心率-静息心率。Karvonen公式：目标心率=静息心率+（最大心率-静息心率）×运动强度百分比。这考虑了个体差异，比单纯用最大心率百分比更准确。">
+      <h4>第2题 · 运动生理学</h4>
+      <p class="quiz-question">使用Karvonen公式计算目标心率时，需要先计算什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 最大摄氧量</button></li>
+        <li><button class="quiz-option" data-value="B">B. 心输出量</button></li>
+        <li><button class="quiz-option" data-value="C">C. 每搏输出量</button></li>
+        <li><button class="quiz-option" data-value="D">D. 心率储备（HRR）</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="Fick方程：VO2 = Q × (a-vO2差)。其中Q是心输出量，a-vO2差是动静脉氧差。最大摄氧量主要取决于心输出量（心血管因素）和肌肉利用氧的能力（外周因素）。">
+      <h4>第3题 · 运动生理学</h4>
+      <p class="quiz-question">根据Fick方程，最大摄氧量（VO2max）取决于哪两个主要因素？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 心输出量和动静脉氧差</button></li>
+        <li><button class="quiz-option" data-value="B">B. 肺通气量和血红蛋白浓度</button></li>
+        <li><button class="quiz-option" data-value="C">C. 线粒体密度和肌纤维类型</button></li>
+        <li><button class="quiz-option" data-value="D">D. 呼吸频率和潮气量</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="0" data-explanation="乳酸阈（Lactate Threshold）是指血乳酸浓度开始急剧上升的运动强度。通常出现在VO2max的60-80%左右。乳酸阈越高，有氧耐力越好，是预测耐力表现的重要指标。">
+      <h4>第4题 · 运动生理学</h4>
+      <p class="quiz-question">乳酸阈（Lactate Threshold）通常出现在最大摄氧量的百分之多少左右？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 30-40%</button></li>
+        <li><button class="quiz-option" data-value="B">B. 45-55%</button></li>
+        <li><button class="quiz-option" data-value="C">C. 60-80%</button></li>
+        <li><button class="quiz-option" data-value="D">D. 90-100%</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="ST-I型（慢缩氧化型）肌纤维富含线粒体和毛细血管，抗疲劳能力强，适合长时间低强度运动。ST-II型（慢缩糖酵解型）线粒体较少。快缩纤维功率高但易疲劳。">
+      <h4>第5题 · 运动生理学</h4>
+      <p class="quiz-question">以下哪种肌纤维类型最适合长时间耐力运动？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. FT-IIa（快缩氧化糖酵解型）</button></li>
+        <li><button class="quiz-option" data-value="B">B. ST-I（慢缩氧化型）</button></li>
+        <li><button class="quiz-option" data-value="C">C. FT-IIx（快缩糖酵解型）</button></li>
+        <li><button class="quiz-option" data-value="D">D. FT-IIb（快缩纯糖酵解型）</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="高原训练的生理适应包括：红细胞数量增加、血红蛋白浓度提高、线粒体密度增加、毛细血管密度增加、2,3-DPG水平提高。这些适应有助于提高氧运输和利用能力，回到平原后可提高运动表现。">
+      <h4>第6题 · 运动生理学</h4>
+      <p class="quiz-question">高原训练后，人体产生的最主要生理适应是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 红细胞数量和血红蛋白增加</button></li>
+        <li><button class="quiz-option" data-value="B">B. 心肌肥大</button></li>
+        <li><button class="quiz-option" data-value="C">C. 肌纤维类型转换</button></li>
+        <li><button class="quiz-option" data-value="D">D. 骨密度增加</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="0" data-explanation="运动后过量氧耗（EPOC）的主要原因包括：偿还氧债（肌红蛋白和血红蛋白的氧合）、ATP和磷酸肌酸的再合成、乳酸的清除和糖原恢复、体温升高导致代谢率增加、肾上腺素等激素水平升高。">
+      <h4>第7题 · 运动生理学</h4>
+      <p class="quiz-question">运动后过量氧耗（EPOC）的主要原因不包括以下哪项？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. ATP和磷酸肌酸的再合成</button></li>
+        <li><button class="quiz-option" data-value="B">B. 乳酸的清除和糖原恢复</button></li>
+        <li><button class="quiz-option" data-value="C">C. 肌纤维类型的转换</button></li>
+        <li><button class="quiz-option" data-value="D">D. 体温升高导致代谢率增加</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="0" data-explanation="肌肉收缩的"大小原则"（Size Principle）指出：运动单位的募集遵循从小到大的顺序。先募集小的慢缩运动单位（低阈值），随着力量需求增加，再募集大的快缩运动单位（高阈值）。这解释了为什么低强度运动主要使用慢缩纤维。">
+      <h4>第8题 · 运动生理学</h4>
+      <p class="quiz-question">关于运动单位募集的"大小原则"（Size Principle），以下哪项描述是正确的？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 大的运动单位先被募集</button></li>
+        <li><button class="quiz-option" data-value="B">B. 快缩运动单位在低强度时先被募集</button></li>
+        <li><button class="quiz-option" data-value="C">C. 运动单位的募集是随机的</button></li>
+        <li><button class="quiz-option" data-value="D">D. 小的低阈值运动单位先被募集</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="最大摄氧量（VO2max）是评价心肺耐力的金标准，代表身体在最大运动强度下摄取和利用氧气的最大能力。单位是ml/kg/min。训练有素的耐力运动员可达60-80 ml/kg/min。">
+      <h4>第9题 · 运动生理学</h4>
+      <p class="quiz-question">最大摄氧量（VO2max）的单位通常用什么表示？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. L/min</button></li>
+        <li><button class="quiz-option" data-value="B">B. ml/kg/min</button></li>
+        <li><button class="quiz-option" data-value="C">C. ml/min</button></li>
+        <li><button class="quiz-option" data-value="D">D. L/kg/min</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="离心收缩（Eccentric）产生的肌肉力量最大，其次是等长收缩（Isometric），向心收缩（Concentric）产生的力量最小。这是因为离心收缩时肌纤维可以产生更大的张力，且需要的运动单位更少。">
+      <h4>第10题 · 运动生理学</h4>
+      <p class="quiz-question">以下哪种肌肉收缩方式能产生最大的肌肉力量？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 离心收缩（Eccentric）</button></li>
+        <li><button class="quiz-option" data-value="B">B. 向心收缩（Concentric）</button></li>
+        <li><button class="quiz-option" data-value="C">C. 等长收缩（Isometric）</button></li>
+        <li><button class="quiz-option" data-value="D">D. 等速收缩（Isokinetic）</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- 解剖学与生物力学 11-18 -->
+    <div class="section-divider"><span>解剖学与生物力学</span></div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="0" data-explanation="股四头肌由四块肌肉组成：股直肌（双关节肌，跨越髋和膝）、股外侧肌、股内侧肌、股中间肌。它们共同完成膝关节伸展。股直肌还参与髋关节屈曲。">
+      <h4>第11题 · 解剖学</h4>
+      <p class="quiz-question">股四头肌（Quadriceps）由哪四块肌肉组成？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 股直肌、股外侧肌、股内侧肌、缝匠肌</button></li>
+        <li><button class="quiz-option" data-value="B">B. 股直肌、股外侧肌、股内侧肌、半腱肌</button></li>
+        <li><button class="quiz-option" data-value="C">C. 股直肌、股外侧肌、股内侧肌、股中间肌</button></li>
+        <li><button class="quiz-option" data-value="D">D. 股直肌、股外侧肌、股内侧肌、阔筋膜张肌</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="开放动力链（OKC）运动中，肢体远端可以自由移动（如腿举）。闭锁动力链（CKC）运动中，肢体远端固定（如深蹲）。CKC运动更接近功能性运动模式，关节剪切力较小，适合ACL康复早期。">
+      <h4>第12题 · 解剖学/生物力学</h4>
+      <p class="quiz-question">以下哪个是闭锁动力链（CKC）运动的典型例子？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 深蹲（Squat）</button></li>
+        <li><button class="quiz-option" data-value="B">B. 腿屈伸（Leg Extension）</button></li>
+        <li><button class="quiz-option" data-value="C">C. 坐姿腿弯举（Leg Curl）</button></li>
+        <li><button class="quiz-option" data-value="D">D. 哑铃弯举（Biceps Curl）</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="0" data-explanation="力臂（Moment Arm）是从转动轴到力作用线的垂直距离。力臂越长，产生相同力矩所需的力越小。在深蹲中，杠铃放置位置（高杠vs低杠）会影响力臂长度，从而改变躯干角度和关节力矩分布。">
+      <h4>第13题 · 生物力学</h4>
+      <p class="quiz-question">力臂（Moment Arm）的正确定义是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 从肌肉起点到止点的距离</button></li>
+        <li><button class="quiz-option" data-value="B">B. 关节活动的总范围</button></li>
+        <li><button class="quiz-option" data-value="C">C. 杠杆的总长度</button></li>
+        <li><button class="quiz-option" data-value="D">D. 从转动轴到力作用线的垂直距离</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="力矩（Torque）=力×力臂。单位是牛顿米（N·m）或英尺磅（ft·lb）。在运动中，关节力矩决定了肌肉需要产生多大的力来克服外部阻力。力矩越大，对肌肉的要求越高。">
+      <h4>第14题 · 生物力学</h4>
+      <p class="quiz-question">力矩（Torque）的计算公式是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 力 × 距离</button></li>
+        <li><button class="quiz-option" data-value="B">B. 力 × 力臂</button></li>
+        <li><button class="quiz-option" data-value="C">C. 质量 × 加速度</button></li>
+        <li><button class="quiz-option" data-value="D">D. 功 / 时间</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="肌肉起止点：起点（Origin）是肌肉附着在相对固定骨骼上的点，止点（Insertion）是肌肉附着在移动骨骼上的点。例如，肱二头肌起点在肩胛骨，止点在桡骨粗隆，收缩时使肘关节屈曲。">
+      <h4>第15题 · 解剖学</h4>
+      <p class="quiz-question">肌肉的起点（Origin）和止点（Insertion）的区别是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 起点在相对固定骨上，止点在移动骨上</button></li>
+        <li><button class="quiz-option" data-value="B">B. 起点在移动骨上，止点在固定骨上</button></li>
+        <li><button class="quiz-option" data-value="C">C. 起点和止点在同一块骨头上</button></li>
+        <li><button class="quiz-option" data-value="D">D. 起点和止点没有区别</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="0" data-explanation="三角肌（Deltoid）由三部分组成：前束（锁骨部）负责肩关节屈曲和水平内收；中束（肩峰部）负责肩关节外展；后束（肩胛冈部）负责肩关节伸展和水平外展。前束还参与内旋，后束还参与外旋。">
+      <h4>第16题 · 解剖学</h4>
+      <p class="quiz-question">三角肌中束的主要功能是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 肩关节屈曲</button></li>
+        <li><button class="quiz-option" data-value="B">B. 肩关节伸展</button></li>
+        <li><button class="quiz-option" data-value="C">C. 肩关节外展</button></li>
+        <li><button class="quiz-option" data-value="D">D. 肩关节内旋</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="0" data-explanation="脊柱的主要稳定肌群包括多裂肌（Multifidus）和腹横肌（Transversus Abdominis）。多裂肌提供节段性稳定，腹横肌像腰带一样环绕脊柱提供整体稳定。这两块肌肉的协调收缩对预防下背痛至关重要。">
+      <h4>第17题 · 解剖学</h4>
+      <p class="quiz-question">脊柱稳定的核心肌群中，哪两块肌肉对维持脊柱稳定最重要？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 腹直肌和竖脊肌</button></li>
+        <li><button class="quiz-option" data-value="B">B. 腹外斜肌和臀大肌</button></li>
+        <li><button class="quiz-option" data-value="C">C. 腹内斜肌和梨状肌</button></li>
+        <li><button class="quiz-option" data-value="D">D. 多裂肌和腹横肌</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="臀大肌（Gluteus Maximus）是人体最大的肌肉，主要功能是髋关节伸展和外旋。在深蹲、硬拉、臀推等动作中是主要发力肌群。臀大肌无力会导致腰椎代偿性过伸，增加下背痛风险。">
+      <h4>第18题 · 解剖学</h4>
+      <p class="quiz-question">臀大肌（Gluteus Maximus）的主要功能是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 髋关节屈曲和内旋</button></li>
+        <li><button class="quiz-option" data-value="B">B. 髋关节伸展和外旋</button></li>
+        <li><button class="quiz-option" data-value="C">C. 髋关节外展和内旋</button></li>
+        <li><button class="quiz-option" data-value="D">D. 髋关节内收和外旋</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- 运动营养 19-26 -->
+    <div class="section-divider"><span>运动营养</span></div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="碳水化合物是运动中最主要的能源物质，以糖原形式储存在肝脏和肌肉中。运动前和运动中补充碳水化合物可以维持血糖水平，延缓疲劳。耐力运动中碳水化合物的氧化是主要能量来源。">
+      <h4>第19题 · 运动营养</h4>
+      <p class="quiz-question">运动中最主要的能源物质是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 碳水化合物</button></li>
+        <li><button class="quiz-option" data-value="B">B. 脂肪</button></li>
+        <li><button class="quiz-option" data-value="C">C. 蛋白质</button></li>
+        <li><button class="quiz-option" data-value="D">D. 维生素</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="0" data-explanation="肌酸（Creatine）是研究最充分、效果最明确的运动补剂之一。它通过增加磷酸肌酸储备来提高高强度间歇运动的表现，可以增加力量、爆发力和训练量。推荐用量：负荷期20g/天×5-7天，维持期3-5g/天。">
+      <h4>第20题 · 运动营养</h4>
+      <p class="quiz-question">以下哪种运动补剂对提高高强度间歇运动表现最有效？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 蛋白粉</button></li>
+        <li><button class="quiz-option" data-value="B">B. BCAA（支链氨基酸）</button></li>
+        <li><button class="quiz-option" data-value="C">C. 肌酸（Creatine）</button></li>
+        <li><button class="quiz-option" data-value="D">D. 谷氨酰胺</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="蛋白质摄入量：一般人群0.8g/kg/天；力量运动员1.6-2.2g/kg/天；耐力运动员1.2-1.6g/kg/天。训练后30-60分钟是蛋白质合成的"黄金窗口"，建议摄入20-40g优质蛋白质。">
+      <h4>第21题 · 运动营养</h4>
+      <p class="quiz-question">力量训练运动员每天的蛋白质推荐摄入量大约是多少？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 0.8-1.0 g/kg</button></li>
+        <li><button class="quiz-option" data-value="B">B. 1.6-2.2 g/kg</button></li>
+        <li><button class="quiz-option" data-value="C">C. 3.0-4.0 g/kg</button></li>
+        <li><button class="quiz-option" data-value="D">D. 5.0 g/kg以上</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="0" data-explanation="运动前2-4小时摄入含碳水化合物的混合餐，可以提供充足的能量储备。运动前30-60分钟可以补充易消化的碳水化合物（如香蕉、运动饮料）来维持血糖。避免高脂肪和高纤维食物，以免引起胃肠不适。">
+      <h4>第22题 · 运动营养</h4>
+      <p class="quiz-question">运动前多久应该摄入最后一餐含碳水化合物的混合餐？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 30分钟</button></li>
+        <li><button class="quiz-option" data-value="B">B. 1小时</button></li>
+        <li><button class="quiz-option" data-value="C">C. 6-8小时</button></li>
+        <li><button class="quiz-option" data-value="D">D. 2-4小时</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="水合作用对运动表现至关重要。脱水超过体重的2%就会明显降低运动表现。运动前2-4小时饮用5-7ml/kg的水，运动中每15-20分钟补充150-350ml，运动后补充流失量的1.5倍。">
+      <h4>第23题 · 运动营养</h4>
+      <p class="quiz-question">脱水达到体重的多少百分比时，运动表现会开始明显下降？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 2%</button></li>
+        <li><button class="quiz-option" data-value="B">B. 5%</button></li>
+        <li><button class="quiz-option" data-value="C">C. 8%</button></li>
+        <li><button class="quiz-option" data-value="D">D. 10%</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="0" data-explanation="运动后糖原恢复的关键是在运动后尽快（30分钟内）摄入碳水化合物，因为此时糖原合酶活性最高。推荐摄入量为1.0-1.2g/kg/天，持续24小时。高GI碳水化合物在恢复期初期效果更好。">
+      <h4>第24题 · 运动营养</h4>
+      <p class="quiz-question">运动后糖原恢复的最佳窗口期是多久？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 2小时内</button></li>
+        <li><button class="quiz-option" data-value="B">B. 6小时内</button></li>
+        <li><button class="quiz-option" data-value="C">C. 30分钟内</button></li>
+        <li><button class="quiz-option" data-value="D">D. 12小时内</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="脂肪是长时间低强度运动的主要能源。在VO2max的65%以下强度运动时，脂肪氧化占主导。随着运动强度增加，碳水化合物氧化比例上升，脂肪氧化比例下降。训练可以提高脂肪氧化能力。">
+      <h4>第25题 · 运动营养</h4>
+      <p class="quiz-question">在什么强度的运动中，脂肪氧化是主要的能量来源？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. VO2max的90%以上</button></li>
+        <li><button class="quiz-option" data-value="B">B. VO2max的65%以下</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只在静息状态下</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只在睡眠时</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="0" data-explanation="咖啡因（Caffeine）是合法的运动增效补剂，可以提高耐力运动表现、降低主观疲劳感、增加脂肪氧化。推荐用量3-6mg/kg，运动前30-60分钟摄入。注意：过量可能导致心悸、失眠等副作用。">
+      <h4>第26题 · 运动营养</h4>
+      <p class="quiz-question">关于咖啡因作为运动补剂，以下哪项描述是正确的？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 只对力量运动有效</button></li>
+        <li><button class="quiz-option" data-value="B">B. 推荐用量10-20mg/kg</button></li>
+        <li><button class="quiz-option" data-value="C">C. 运动后6小时摄入效果最好</button></li>
+        <li><button class="quiz-option" data-value="D">D. 可以提高耐力表现，推荐3-6mg/kg</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- 运动心理学 27-32 -->
+    <div class="section-divider"><span>运动心理学</span></div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="内部动机（Intrinsic Motivation）是指从事活动本身带来的愉悦和满足感。外部动机（Extrinsic Motivation）是指为了获得外部奖励或避免惩罚。根据自我决定理论，内部动机更能促进持久参与和最佳表现。">
+      <h4>第27题 · 运动心理学</h4>
+      <p class="quiz-question">根据自我决定理论，哪种动机类型最能促进长期坚持训练？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 内部动机</button></li>
+        <li><button class="quiz-option" data-value="B">B. 外部动机</button></li>
+        <li><button class="quiz-option" data-value="C">C. 无动机</button></li>
+        <li><button class="quiz-option" data-value="D">D. 恐惧驱动的动机</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="0" data-explanation="目标设置理论（Goal Setting Theory）由Locke和Latham提出。有效目标应具备SMART原则：具体（Specific）、可测量（Measurable）、可实现（Achievable）、相关（Relevant）、有时限（Time-bound）。过程目标比结果目标更能控制。">
+      <h4>第28题 · 运动心理学</h4>
+      <p class="quiz-question">SMART目标原则中的"S"代表什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 可测量的（Specific）</button></li>
+        <li><button class="quiz-option" data-value="B">B. 可实现的（Achievable）</button></li>
+        <li><button class="quiz-option" data-value="C">C. 具体的（Specific）</button></li>
+        <li><button class="quiz-option" data-value="D">D. 相关的（Relevant）</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="倒U假说（Inverted-U Hypothesis）认为：唤醒水平与运动表现呈倒U型关系。中等唤醒水平时表现最佳，过低或过高的唤醒水平都会降低表现。最佳唤醒水平取决于任务复杂度：简单任务需要较高唤醒，复杂任务需要较低唤醒。">
+      <h4>第29题 · 运动心理学</h4>
+      <p class="quiz-question">倒U假说（Inverted-U Hypothesis）描述的是什么关系？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 训练量与恢复的关系</button></li>
+        <li><button class="quiz-option" data-value="B">B. 唤醒水平与运动表现的关系</button></li>
+        <li><button class="quiz-option" data-value="C">C. 动机与技能学习的关系</button></li>
+        <li><button class="quiz-option" data-value="D">D. 压力与伤病的关系</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="0" data-explanation="集体效能（Collective Efficacy）是指团队成员对团队整体能力的共同信念。它影响团队目标设定、努力程度、面对困难时的坚持和最终表现。高集体效能的团队更有可能在压力下取得好成绩。">
+      <h4>第30题 · 运动心理学</h4>
+      <p class="quiz-question">集体效能（Collective Efficacy）是指什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 个人对自身能力的信念</button></li>
+        <li><button class="quiz-option" data-value="B">B. 教练对运动员的信任</button></li>
+        <li><button class="quiz-option" data-value="C">C. 运动员对教练的尊重</button></li>
+        <li><button class="quiz-option" data-value="D">D. 团队成员对团队整体能力的共同信念</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="心理韧性（Mental Toughness）是指在面对逆境、压力和挑战时保持一致表现的能力。心理韧性的4C模型包括：控制（Control）、承诺（Commitment）、挑战（Challenge）、自信（Confidence）。可以通过系统训练来提高。">
+      <h4>第31题 · 运动心理学</h4>
+      <p class="quiz-question">心理韧性（Mental Toughness）的4C模型不包括以下哪项？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 竞争（Competition）</button></li>
+        <li><button class="quiz-option" data-value="B">B. 控制（Control）</button></li>
+        <li><button class="quiz-option" data-value="C">C. 承诺（Commitment）</button></li>
+        <li><button class="quiz-option" data-value="D">D. 自信（Confidence）</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="0" data-explanation="表象训练（Imagery）是指在没有实际身体运动的情况下，在头脑中生动地想象运动技能或表现。它可以增强运动学习、提高自信、控制焦虑、加速伤后康复。VEEL模型：视觉（Visual）、动觉（Kinesthetic）、环境（Environmental）、情感（Emotional）、学习（Learning）。">
+      <h4>第32题 · 运动心理学</h4>
+      <p class="quiz-question">表象训练（Imagery）的主要作用不包括以下哪项？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 增强运动学习</button></li>
+        <li><button class="quiz-option" data-value="B">B. 提高自信</button></li>
+        <li><button class="quiz-option" data-value="C">C. 直接提高肌肉力量</button></li>
+        <li><button class="quiz-option" data-value="D">D. 控制焦虑</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- 损伤预防与康复 33-38 -->
+    <div class="section-divider"><span>损伤预防与康复</span></div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="PEACE&LOVE是急性软组织损伤的最新处理原则。P-E-A-C-E（保护、抬高、避免抗炎药物、加压、教育）在损伤后立即使用。L-O-V-E（适量负荷、乐观心态、血管化锻炼、运动）在亚急性期使用。取代了传统的PRICE原则。">
+      <h4>第33题 · 损伤预防</h4>
+      <p class="quiz-question">PEACE&LOVE原则中，"L"代表什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 冰敷（Ice）</button></li>
+        <li><button class="quiz-option" data-value="B">B. 适量负荷（Load）</button></li>
+        <li><button class="quiz-option" data-value="C">C. 固定（Immobilization）</button></li>
+        <li><button class="quiz-option" data-value="D">D. 抬高（Elevation）</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="交叉教育效应（Cross Education Effect）是指训练一侧肢体时，对侧未训练的肢体也会产生力量增加。这是因为神经适应（皮质脊髓通路的适应）可以转移到对侧。在单侧损伤后的康复中，训练健侧可以帮助维持患侧的神经适应。">
+      <h4>第34题 · 损伤预防/康复</h4>
+      <p class="quiz-question">交叉教育效应（Cross Education Effect）是指什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 训练一侧肢体可以提高对侧未训练肢体的力量</button></li>
+        <li><button class="quiz-option" data-value="B">B. 上肢训练可以提高下肢力量</button></li>
+        <li><button class="quiz-option" data-value="C">C. 有氧训练可以提高力量</button></li>
+        <li><button class="quiz-option" data-value="D">D. 柔韧性训练可以提高爆发力</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="0" data-explanation="动态拉伸应在运动前进行，因为它可以提高肌肉温度、增加关节活动范围、激活神经肌肉系统，且不会降低力量输出。静态拉伸应在运动后进行，因为长时间静态拉伸（>60秒）可能会暂时降低肌肉力量和爆发力。">
+      <h4>第35题 · 损伤预防</h4>
+      <p class="quiz-question">运动前应该进行哪种类型的拉伸？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 长时间静态拉伸</button></li>
+        <li><button class="quiz-option" data-value="B">B. 弹震式拉伸</button></li>
+        <li><button class="quiz-option" data-value="C">C. PNF拉伸</button></li>
+        <li><button class="quiz-option" data-value="D">D. 动态拉伸</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="0" data-explanation="ACL损伤的高危因素包括：膝关节外翻（Valgus）、胫骨内旋、股四头肌主导（腘绳肌激活不足）、核心稳定性差、女性（发生率是男性的2-8倍）。神经肌肉训练（如跳跃落地训练）可以显著降低ACL损伤风险。">
+      <h4>第36题 · 损伤预防</h4>
+      <p class="quiz-question">以下哪项是ACL损伤的高危因素？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 腘绳肌力量过强</button></li>
+        <li><button class="quiz-option" data-value="B">B. 核心稳定性过好</button></li>
+        <li><button class="quiz-option" data-value="C">C. 膝关节外翻（Valgus）</button></li>
+        <li><button class="quiz-option" data-value="D">D. 有氧耐力过强</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="功能性动作筛查（FMS）包含7个动作测试和3个排除性测试。总分0-21分。得分≤14分的运动员受伤风险显著增加。FMS不是诊断工具，而是筛查工具，用于识别动作模式中的限制和不对称。">
+      <h4>第37题 · 损伤预防</h4>
+      <p class="quiz-question">功能性动作筛查（FMS）的总分范围是多少？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 0-21分</button></li>
+        <li><button class="quiz-option" data-value="B">B. 0-30分</button></li>
+        <li><button class="quiz-option" data-value="C">C. 1-10分</button></li>
+        <li><button class="quiz-option" data-value="D">D. 0-100分</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="核心稳定性（Core Stability）是指在运动中控制骨盆和躯干位置的能力，使四肢能够高效产生和传递力量。核心不仅仅是腹肌，还包括深层的腹横肌、多裂肌、膈肌和盆底肌。核心稳定性差会增加下背痛和运动损伤的风险。">
+      <h4>第38题 · 损伤预防</h4>
+      <p class="quiz-question">以下关于核心稳定性的描述，哪项是正确的？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 核心稳定性只涉及腹直肌</button></li>
+        <li><button class="quiz-option" data-value="B">B. 核心稳定性在运动中控制骨盆和躯干位置</button></li>
+        <li><button class="quiz-option" data-value="C">C. 核心训练只对健美运动员重要</button></li>
+        <li><button class="quiz-option" data-value="D">D. 核心稳定性与运动表现无关</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- 特殊人群与组织管理 39-44 -->
+    <div class="section-divider"><span>特殊人群与组织管理</span></div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="0" data-explanation="青少年（6-12岁）的训练重点应放在动作技能学习和一般身体素质上，而不是最大力量。多关节多平面的功能性动作、游戏化训练、趣味性是关键。抗阻训练是安全的，但应使用轻负荷高重复，注重技术动作。">
+      <h4>第39题 · 特殊人群</h4>
+      <p class="quiz-question">对于6-12岁儿童的抗阻训练，以下哪项建议是正确的？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 应避免所有抗阻训练</button></li>
+        <li><button class="quiz-option" data-value="B">B. 应专注于最大力量训练</button></li>
+        <li><button class="quiz-option" data-value="C">C. 应使用大重量低次数</button></li>
+        <li><button class="quiz-option" data-value="D">D. 应注重动作技能学习和趣味性</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="0" data-explanation="老年人训练的特殊考虑包括：增加热身时间、使用较慢的节奏、强调动作控制而非大重量、增加平衡和柔韧性训练、注意跌倒预防、充分的组间休息。抗阻训练可以有效减缓肌肉流失（少肌症）、提高骨密度、改善功能性能力。">
+      <h4>第40题 · 特殊人群</h4>
+      <p class="quiz-question">为老年人设计训练计划时，以下哪项考虑是最重要的？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 使用最大重量以快速增加力量</button></li>
+        <li><button class="quiz-option" data-value="B">B. 避免所有平衡训练</button></li>
+        <li><button class="quiz-option" data-value="C">C. 增加热身时间，强调动作控制</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只进行有氧运动</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="妊娠期运动的禁忌症包括：前置胎盘、宫颈机能不全、持续出血、早产风险、胎膜早破、严重心血管疾病、严重贫血等。相对禁忌症需要医生评估后决定是否运动。总体建议是安全的，但需要适当修改。">
+      <h4>第41题 · 特殊人群</h4>
+      <p class="quiz-question">妊娠期运动的绝对禁忌症不包括以下哪项？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 轻度妊娠糖尿病</button></li>
+        <li><button class="quiz-option" data-value="B">B. 前置胎盘</button></li>
+        <li><button class="quiz-option" data-value="C">C. 宫颈机能不全</button></li>
+        <li><button class="quiz-option" data-value="D">D. 早产风险</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="PAR-Q（身体活动准备问卷）是筛查潜在健康风险的标准工具。如果问卷中有任何"是"的回答，应在开始运动前咨询医生。PAR-Q是体能教练进行客户筛选的第一步，也是保护自己和客户的重要工具。">
+      <h4>第42题 · 组织管理</h4>
+      <p class="quiz-question">PAR-Q（Physical Activity Readiness Questionnaire）的主要用途是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 评估运动表现</button></li>
+        <li><button class="quiz-option" data-value="B">B. 筛查潜在健康风险</button></li>
+        <li><button class="quiz-option" data-value="C">C. 设计训练计划</button></li>
+        <li><button class="quiz-option" data-value="D">D. 测量体脂率</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="0" data-explanation="体能教练的执业范围（Scope of Practice）是指其专业能力的边界。超出执业范围可能导致法律和道德问题。例如，体能教练不能进行医疗诊断、开处方、提供心理治疗。当遇到超出能力范围的问题时，应转介给相应的专业人士。">
+      <h4>第43题 · 组织管理</h4>
+      <p class="quiz-question">体能教练的执业范围（Scope of Practice）不包括以下哪项？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 设计训练计划</button></li>
+        <li><button class="quiz-option" data-value="B">B. 进行体能测试</button></li>
+        <li><button class="quiz-option" data-value="C">C. 提供营养指导</button></li>
+        <li><button class="quiz-option" data-value="D">D. 进行医疗诊断</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="0" data-explanation="紧急行动计划（EAP）是应对运动中突发医疗紧急情况的标准化程序。应该包括：识别紧急情况、拨打急救电话、进行CPR/AED使用、记录事件、事后报告。所有工作人员都应该接受EAP培训并定期演练。">
+      <h4>第44题 · 组织管理</h4>
+      <p class="quiz-question">紧急行动计划（EAP）应该包括哪些内容？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 只包括拨打急救电话</button></li>
+        <li><button class="quiz-option" data-value="B">B. 只包括CPR操作</button></li>
+        <li><button class="quiz-option" data-value="C">C. 包括识别紧急情况、急救、CPR/AED、记录和报告</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只包括事后报告</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== 训练方案设计 (45-79) ==================== -->
+    <div class="section-divider"><span>第二部分：训练方案设计 · Program Design (35题)</span></div>
+
+    <!-- 抗阻训练原理 45-55 -->
+    <div class="section-divider"><span>抗阻训练原理</span></div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="1" data-explanation="最大力量（Maximal Strength）训练：强度85-100%1RM，次数1-6次，组数3-5组，休息2-5分钟。这种训练主要提高神经肌肉系统的最大力量产生能力，适合力量型运动员和需要最大力量的项目。">
+      <h4>第45题 · 抗阻训练</h4>
+      <p class="quiz-question">发展最大力量的训练参数是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 85-100%1RM，1-6次，3-5组</button></li>
+        <li><button class="quiz-option" data-value="B">B. 67-85%1RM，6-12次，3-4组</button></li>
+        <li><button class="quiz-option" data-value="C">C. 50-67%1RM，12-20次，2-3组</button></li>
+        <li><button class="quiz-option" data-value="D">D. 30-50%1RM，20+次，2-3组</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="1" data-explanation="肌肉肥大（Hypertrophy）训练：强度67-85%1RM，次数6-12次，组数3-4组，休息60-90秒。这种训练通过机械张力、代谢压力和肌肉损伤三个机制促进肌肉生长。是健美运动员和需要增加肌肉量的运动员的首选训练参数。">
+      <h4>第46题 · 抗阻训练</h4>
+      <p class="quiz-question">发展肌肉肥大的最佳训练参数是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 85-100%1RM，1-6次，3-5组</button></li>
+        <li><button class="quiz-option" data-value="B">B. 67-85%1RM，6-12次，3-4组</button></li>
+        <li><button class="quiz-option" data-value="C">C. 50-67%1RM，12-20次，2-3组</button></li>
+        <li><button class="quiz-option" data-value="D">D. 30-50%1RM，20+次，2-3组</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="1" data-explanation="肌肉耐力（Muscular Endurance）训练：强度50-67%1RM，次数12-20次以上，组数2-3组，休息30秒或更短。这种训练提高肌肉长时间抵抗疲劳的能力，适合需要重复动作或维持姿势的运动项目。">
+      <h4>第47题 · 抗阻训练</h4>
+      <p class="quiz-question">发展肌肉耐力的训练参数是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 85-100%1RM，1-6次，3-5组</button></li>
+        <li><button class="quiz-option" data-value="B">B. 67-85%1RM，6-12次，3-4组</button></li>
+        <li><button class="quiz-option" data-value="C">C. 50-67%1RM，12-20次，2-3组</button></li>
+        <li><button class="quiz-option" data-value="D">D. 30-50%1RM，20+次，2-3组</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="1" data-explanation="爆发力（Power）训练：强度30-45%1RM（快速）或85-100%1RM（慢速），次数1-5次，组数3-5组，休息2-5分钟。爆发力=力量×速度。快速爆发力训练使用较轻重量但强调速度，慢速爆发力训练使用大重量但速度较慢。">
+      <h4>第48题 · 抗阻训练</h4>
+      <p class="quiz-question">发展爆发力（Power）的最佳训练参数是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 85-100%1RM，1-5次，3-5组，强调慢速</button></li>
+        <li><button class="quiz-option" data-value="B">B. 67-85%1RM，6-12次，3-4组</button></li>
+        <li><button class="quiz-option" data-value="C">C. 50-67%1RM，12-20次，2-3组</button></li>
+        <li><button class="quiz-option" data-value="D">D. 30-45%1RM，1-5次，3-5组，强调速度</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="1" data-explanation="训练动作顺序原则：1.爆发力训练（最需要神经系统，先做）→2.多关节大肌群复合动作（深蹲、硬拉）→3.单关节或辅助动作（弯举、飞鸟）→4.核心训练。如果先做小肌群疲劳，会影响大肌群的训练效果和安全性。">
+      <h4>第49题 · 抗阻训练</h4>
+      <p class="quiz-question">在一次力量训练课中，动作的正确顺序是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 爆发力→多关节复合→单关节辅助→核心</button></li>
+        <li><button class="quiz-option" data-value="B">B. 核心→单关节辅助→多关节复合→爆发力</button></li>
+        <li><button class="quiz-option" data-value="C">C. 单关节辅助→多关节复合→核心→爆发力</button></li>
+        <li><button class="quiz-option" data-value="D">D. 多关节复合→爆发力→核心→单关节辅助</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="1" data-explanation="线性周期化（Linear Periodization）是传统的周期化模型，逐步增加强度、减少训练量，从准备期过渡到比赛期。非线性周期化（波动周期化）在每周甚至每次训练中变化强度和训练量。研究表明非线性周期化在某些情况下可能更有效。">
+      <h4>第50题 · 周期化</h4>
+      <p class="quiz-question">线性周期化（Linear Periodization）的典型特征是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 强度和训练量每周随机变化</button></li>
+        <li><button class="quiz-option" data-value="B">B. 只进行最大力量训练</button></li>
+        <li><button class="quiz-option" data-value="C">C. 逐步增加强度、减少训练量</button></li>
+        <li><button class="quiz-option" data-value="D">D. 始终保持相同的强度和训练量</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="1" data-explanation="板块周期化（Block Periodization）将训练分成几个连续的板块，每个板块有特定的重点：积累板块（高训练量、低强度）、转换板块（中等训练量和强度）、实现板块（低训练量、高强度）。适合高水平运动员，因为可以集中发展特定素质。">
+      <h4>第51题 · 周期化</h4>
+      <p class="quiz-question">板块周期化（Block Periodization）的第一个板块（积累板块）的主要特点是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 低训练量、高强度</button></li>
+        <li><button class="quiz-option" data-value="B">B. 高训练量、低强度</button></li>
+        <li><button class="quiz-option" data-value="C">C. 中等训练量、中等强度</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只进行恢复性训练</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="1" data-explanation="RM（Repetition Maximum）是指在特定次数下能举起的最大重量。1RM是只能举起一次的最大重量。例如，10RM是指能连续举起10次的最大重量。训练时选择的重量应该接近目标次数的RM值。">
+      <h4>第52题 · 抗阻训练</h4>
+      <p class="quiz-question">10RM（10 Repetition Maximum）的定义是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 能举起的最大重量</button></li>
+        <li><button class="quiz-option" data-value="B">B. 能举起10次的最小重量</button></li>
+        <li><button class="quiz-option" data-value="C">C. 能举起100次的重量</button></li>
+        <li><button class="quiz-option" data-value="D">D. 能连续举起10次的最大重量</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="1" data-explanation="速度损失训练（Velocity-Based Training, VBT）使用速度来监控训练负荷。当速度下降超过预设阈值时停止训练。例如，最大力量训练通常在速度损失10-20%时停止，爆发力训练在5-10%时停止。VBT可以避免过度训练，优化训练效果。">
+      <h4>第53题 · 抗阻训练</h4>
+      <p class="quiz-question">速度损失训练（VBT）的主要优势是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 可以避免过度训练，根据当日状态调整</button></li>
+        <li><button class="quiz-option" data-value="B">B. 不需要任何设备</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只适合初学者</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只能用于有氧训练</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="1" data-explanation="超等长训练（Plyometrics）利用肌肉的拉长-缩短周期（SSC）来产生爆发力。离心阶段储存弹性能量，向心阶段释放。关键要素：快速离心、最短过渡时间、有力向心。典型动作：深蹲跳、箱跳、弓步跳。">
+      <h4>第54题 · 爆发力训练</h4>
+      <p class="quiz-question">超等长训练（Plyometrics）的生理学基础是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 肌肥大</button></li>
+        <li><button class="quiz-option" data-value="B">B. 拉长-缩短周期（SSC）</button></li>
+        <li><button class="quiz-option" data-value="C">C. 肌肉耐力</button></li>
+        <li><button class="quiz-option" data-value="D">D. 有氧代谢</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="1" data-explanation="超等长训练的地面接触时间分类：长时间（>0.25秒）侧重力量，中等时间（0.17-0.25秒）侧重力量和速度的平衡，短时间（<0.17秒）侧重速度和反应能力。跳跃和落地属于短接触时间训练，深蹲跳属于中等接触时间训练。">
+      <h4>第55题 · 爆发力训练</h4>
+      <p class="quiz-question">在超等长训练中，地面接触时间小于0.17秒的训练主要发展什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 最大力量</button></li>
+        <li><button class="quiz-option" data-value="B">B. 肌肉肥大</button></li>
+        <li><button class="quiz-option" data-value="C">C. 速度和反应能力</button></li>
+        <li><button class="quiz-option" data-value="D">D. 肌肉耐力</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- 有氧训练 56-60 -->
+    <div class="section-divider"><span>有氧训练</span></div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="1" data-explanation="持续有氧训练（Continuous Training）是指在较长时间内以相对稳定的强度进行的有氧运动。通常持续20-60分钟，强度维持在乳酸阈以下（60-80%HRmax）。是提高有氧耐力的基础训练方法。">
+      <h4>第56题 · 有氧训练</h4>
+      <p class="quiz-question">持续有氧训练（Continuous Training）的典型特征是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 高强度间歇交替</button></li>
+        <li><button class="quiz-option" data-value="B">B. 只进行5分钟以内的运动</button></li>
+        <li><button class="quiz-option" data-value="C">C. 不进行任何形式的有氧运动</button></li>
+        <li><button class="quiz-option" data-value="D">D. 较长时间以稳定强度进行</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="1" data-explanation="高强度间歇训练（HIIT）由短时间的高强度运动（85-100%HRmax）和较短的恢复期交替组成。HIIT可以同时提高有氧和无氧能力，在短时间内产生显著的训练效果。但需要注意恢复和避免过度训练。">
+      <h4>第57题 · 有氧训练</h4>
+      <p class="quiz-question">高强度间歇训练（HIIT）的强度通常在什么范围？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 85-100%HRmax</button></li>
+        <li><button class="quiz-option" data-value="B">B. 50-65%HRmax</button></li>
+        <li><button class="quiz-option" data-value="C">C. 30-50%HRmax</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只在静息心率附近</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="1" data-explanation="有氧训练的FITT原则：频率（Frequency）3-5次/周，强度（Intensity）60-80%HRmax或RPE 12-16，时间（Time）20-60分钟，类型（Type）大肌群参与的持续性运动。根据训练目标调整各参数。">
+      <h4>第58题 · 有氧训练</h4>
+      <p class="quiz-question">有氧训练的FITT原则中的"T"代表什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 训练量（Training Volume）</button></li>
+        <li><button class="quiz-option" data-value="B">B. 时间（Time）</button></li>
+        <li><button class="quiz-option" data-value="C">C. 类型（Type）</button></li>
+        <li><button class="quiz-option" data-value="D">D. 技术（Technique）</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="1" data-explanation="有氧训练的强度监控方法包括：心率（Karvonen公式）、主观疲劳感觉（RPE，Borg量表6-20）、谈话测试（能正常对话为中等强度）、乳酸阈测试。RPE 12-16（有点费力到费力）通常对应有氧训练的有效强度。">
+      <h4>第59题 · 有氧训练</h4>
+      <p class="quiz-question">Borg主观疲劳感觉量表（RPE）的范围是多少？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 1-10</button></li>
+        <li><button class="quiz-option" data-value="B">B. 6-20</button></li>
+        <li><button class="quiz-option" data-value="C">C. 0-100</button></li>
+        <li><button class="quiz-option" data-value="D">D. 1-100</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="1" data-explanation="有氧训练的交叉训练（Cross-Training）是指使用不同的运动模式来发展有氧能力。好处包括：减少过度使用损伤的风险、全面发展不同肌群、保持训练兴趣。例如，跑步运动员可以使用游泳、骑车、划船作为交叉训练。">
+      <h4>第60题 · 有氧训练</h4>
+      <p class="quiz-question">交叉训练（Cross-Training）的主要优势是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 只提高一种运动的表现</button></li>
+        <li><button class="quiz-option" data-value="B">B. 增加过度使用损伤风险</button></li>
+        <li><button class="quiz-option" data-value="C">C. 减少训练的趣味性</button></li>
+        <li><button class="quiz-option" data-value="D">D. 减少损伤风险，全面发展</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- 速度与敏捷性 61-65 -->
+    <div class="section-divider"><span>速度与敏捷性训练</span></div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="1" data-explanation="速度（Speed）是快速移动整个身体的能力，主要受步频和步幅影响。敏捷性（Agility）是快速改变方向的能力，需要反应、变向和加速。反应敏捷性（Reactive Agility）涉及对视觉或听觉刺激的反应，比预设方向的变向更接近实际运动。">
+      <h4>第61题 · 速度/敏捷性</h4>
+      <p class="quiz-question">速度和敏捷性之间最主要的区别是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 敏捷性涉及改变方向，速度是直线运动</button></li>
+        <li><button class="quiz-option" data-value="B">B. 速度需要更多力量</button></li>
+        <li><button class="quiz-option" data-value="C">C. 敏捷性只涉及上肢运动</button></li>
+        <li><button class="quiz-option" data-value="D">D. 速度和敏捷性是完全相同的概念</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="1" data-explanation="加速（Acceleration）阶段的特征包括：身体前倾角度大（约45度）、步幅较短但步频快、脚向后蹬地而不是向下、手臂摆动幅度大。短跑运动员通常在前30米处于加速阶段。">
+      <h4>第62题 · 速度训练</h4>
+      <p class="quiz-question">加速（Acceleration）阶段的正确身体姿势是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 身体直立</button></li>
+        <li><button class="quiz-option" data-value="B">B. 身体后倾</button></li>
+        <li><button class="quiz-option" data-value="C">C. 身体前倾约45度</button></li>
+        <li><button class="quiz-option" data-value="D">D. 身体侧倾</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="1" data-explanation="变向能力（Change of Direction, COD）的决定因素包括：减速能力、制动阶段的离心力量、变向技术（重心控制、脚步调整）、加速能力。减速能力往往是变向中最关键的因素，因为必须先减速才能改变方向。">
+      <h4>第63题 · 敏捷性</h4>
+      <p class="quiz-question">变向能力（COD）中最关键的因素是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 最大速度</button></li>
+        <li><button class="quiz-option" data-value="B">B. 减速能力</button></li>
+        <li><button class="quiz-option" data-value="C">C. 体重</button></li>
+        <li><button class="quiz-option" data-value="D">D. 身高</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="1" data-explanation="敏捷梯训练（Agility Ladder）主要发展步法、协调性和脚眼协调。它侧重于神经肌肉控制和快速脚步移动，而不是真正的敏捷性（因为没有变向或反应成分）。敏捷梯训练是很好的热身和神经激活工具。">
+      <h4>第64题 · 敏捷性</h4>
+      <p class="quiz-question">敏捷梯训练（Agility Ladder）的主要训练目标是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 提高最大力量</button></li>
+        <li><button class="quiz-option" data-value="B">B. 增加肌肉肥大</button></li>
+        <li><button class="quiz-option" data-value="C">C. 发展反应敏捷性</button></li>
+        <li><button class="quiz-option" data-value="D">D. 发展步法、协调性和脚眼协调</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="1" data-explanation="减速训练（Deceleration Training）应该从低速开始，逐渐增加速度。关键技术要点：降低重心、增大支撑面、使用离心力量控制身体、脚掌外侧着地、核心保持稳定。充分的减速能力可以有效预防膝关节损伤。">
+      <h4>第65题 · 敏捷性</h4>
+      <p class="quiz-question">减速训练的正确技术要点不包括以下哪项？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 保持身体直立不动</button></li>
+        <li><button class="quiz-option" data-value="B">B. 降低重心</button></li>
+        <li><button class="quiz-option" data-value="C">C. 增大支撑面</button></li>
+        <li><button class="quiz-option" data-value="D">D. 使用离心力量控制身体</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- 训练计划设计 66-79 -->
+    <div class="section-divider"><span>训练计划设计</span></div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="1" data-explanation="需求分析（Needs Analysis）是训练计划设计的第一步，包括：运动项目的代谢需求分析、运动项目的生物力学需求分析、运动员评估（体能测试结果）。需求分析决定了训练的目标、方法和参数选择。">
+      <h4>第66题 · 训练计划设计</h4>
+      <p class="quiz-question">训练计划设计的第一步是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 选择训练动作</button></li>
+        <li><button class="quiz-option" data-value="B">B. 需求分析</button></li>
+        <li><button class="quiz-option" data-value="C">C. 确定训练量</button></li>
+        <li><button class="quiz-option" data-value="D">D. 选择训练频率</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="1" data-explanation="训练量（Volume）的计算方法有多种：总训练量（组数×次数×重量）、时间训练量（训练时间）、距离训练量（跑步距离）。在力量训练中，最常用的是组数×次数×重量。训练量是影响训练效果的重要变量。">
+      <h4>第67题 · 训练计划设计</h4>
+      <p class="quiz-question">在力量训练中，训练量（Volume）最常用的计算方法是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 组数×次数</button></li>
+        <li><button class="quiz-option" data-value="B">B. 重量×次数</button></li>
+        <li><button class="quiz-option" data-value="C">C. 组数×次数×重量</button></li>
+        <li><button class="quiz-option" data-value="D">D. 组数×重量</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="1" data-explanation="训练强度（Intensity）在力量训练中通常用%1RM表示。在有氧训练中可以用%HRmax、RPE或速度表示。强度和训练量通常呈反比关系：高强度低训练量（力量），低强度高训练量（耐力）。训练强度是决定训练适应类型的关键变量。">
+      <h4>第68题 · 训练计划设计</h4>
+      <p class="quiz-question">训练强度在力量训练中通常用什么来表示？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. %1RM</button></li>
+        <li><button class="quiz-option" data-value="B">B. 组数</button></li>
+        <li><button class="quiz-option" data-value="C">C. 次数</button></li>
+        <li><button class="quiz-option" data-value="D">D. 休息时间</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="1" data-explanation="训练频率（Frequency）是指每周进行特定训练的次数。力量训练通常2-4次/周，有氧训练3-5次/周。训练频率受训练量、强度、恢复能力、训练经验等因素影响。初学者可以使用较高的频率，高级运动员可能需要更多的恢复时间。">
+      <h4>第69题 · 训练计划设计</h4>
+      <p class="quiz-question">影响训练频率的因素不包括以下哪项？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 训练量</button></li>
+        <li><button class="quiz-option" data-value="B">B. 训练强度</button></li>
+        <li><button class="quiz-option" data-value="C">C. 恢复能力</button></li>
+        <li><button class="quiz-option" data-value="D">D. 天气状况</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="1" data-explanation="超级组（Superset）是指连续进行两个相反肌群或相同肌群的训练动作，中间没有休息。常见类型：拮抗肌超级组（如卧推+划船）、同肌群超级组（如深蹲+腿举）。超级组可以节省时间、增加训练密度、提高代谢压力。">
+      <h4>第70题 · 训练计划设计</h4>
+      <p class="quiz-question">超级组（Superset）的正确定义是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 使用双倍重量进行训练</button></li>
+        <li><button class="quiz-option" data-value="B">B. 进行两组相同的动作</button></li>
+        <li><button class="quiz-option" data-value="C">C. 连续进行两个动作，中间不休息</button></li>
+        <li><button class="quiz-option" data-value="D">D. 同时使用两个器械训练</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="1" data-explanation="金字塔训练法（Pyramid Training）是通过改变组间次数和重量来安排训练。典型模式：4-6次（大重量）→8-10次（中重量）→12-15次（轻重量）→8-10次（中重量）。金字塔训练可以在一次训练中发展力量、肥大和耐力。">
+      <h4>第71题 · 训练计划设计</h4>
+      <p class="quiz-question">金字塔训练法（Pyramid Training）的典型特征是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 每组使用相同的重量</button></li>
+        <li><button class="quiz-option" data-value="B">B. 通过改变重量和次数来安排训练</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只进行一组训练</button></li>
+        <li><button class="quiz-option" data-value="D">D. 使用固定重量进行无限次重复</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="1" data-explanation="停歇训练法（Rest-Pause Training）是在一组力竭后短暂休息（10-20秒）再继续的训练方法。优点是可以在保持高强度的同时增加训练量。例如，用85%1RM做5次，休息15秒，再做3-5次，重复2-3轮。">
+      <h4>第72题 · 训练计划设计</h4>
+      <p class="quiz-question">停歇训练法（Rest-Pause Training）的核心特征是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 力竭后短暂休息再继续</button></li>
+        <li><button class="quiz-option" data-value="B">B. 完全不休息连续训练</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只进行离心训练</button></li>
+        <li><button class="quiz-option" data-value="D">D. 使用非常轻的重量</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="1" data-explanation="离心过载训练（Eccentric Overload Training）使用超过向心能力的重量进行离心阶段。通常需要辅助（如训练伙伴帮助举起）来完成向心阶段。离心过载可以产生更大的肌肉损伤，刺激肌肉生长和力量提高。适合有一定训练经验的运动员。">
+      <h4>第73题 · 训练计划设计</h4>
+      <p class="quiz-question">离心过载训练的正确描述是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 只进行向心收缩</button></li>
+        <li><button class="quiz-option" data-value="B">B. 向心和离心使用相同重量</button></li>
+        <li><button class="quiz-option" data-value="C">C. 离心阶段使用较轻重量</button></li>
+        <li><button class="quiz-option" data-value="D">D. 离心阶段使用超过向心能力的重量</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="1" data-explanation="复合动作（Compound Exercise）涉及多个关节和多个肌群同时工作，如深蹲、硬拉、卧推。孤立动作（Isolation Exercise）只涉及一个关节和一个肌群，如弯举、腿屈伸。复合动作可以使用更大重量、消耗更多能量、更适合功能性训练。">
+      <h4>第74题 · 训练计划设计</h4>
+      <p class="quiz-question">复合动作和孤立动作的主要区别是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 复合动作更安全</button></li>
+        <li><button class="quiz-option" data-value="B">B. 孤立动作使用更大重量</button></li>
+        <li><button class="quiz-option" data-value="C">C. 复合动作涉及多关节多肌群</button></li>
+        <li><button class="quiz-option" data-value="D">D. 孤立动作更适合初学者</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="1" data-explanation="训练周期化（Periodization）是将训练计划系统地分成不同的阶段或周期，以优化训练效果、避免过度训练、在特定时间达到最佳状态。主要类型：线性周期化、非线性周期化、板块周期化。周期化是训练计划设计的核心原则。">
+      <h4>第75题 · 训练计划设计</h4>
+      <p class="quiz-question">训练周期化的主要目的是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 增加训练的随机性</button></li>
+        <li><button class="quiz-option" data-value="B">B. 系统地优化训练效果和避免过度训练</button></li>
+        <li><button class="quiz-option" data-value="C">C. 让训练变得更容易</button></li>
+        <li><button class="quiz-option" data-value="D">D. 减少训练的必要性</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="1" data-explanation="分化训练（Split Training）是将不同身体部位或动作模式分配到不同训练日。例如：上/下分化（周一上肢、周二下肢）、推/拉/腿分化（推日、拉日、腿日）。分化训练可以增加训练量和频率，同时给每个肌群足够的恢复时间。">
+      <h4>第76题 · 训练计划设计</h4>
+      <p class="quiz-question">分化训练（Split Training）的主要优势是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 可以增加训练量和频率</button></li>
+        <li><button class="quiz-option" data-value="B">B. 减少了训练的必要性</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只适合初学者</button></li>
+        <li><button class="quiz-option" data-value="D">D. 不需要任何恢复时间</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="1" data-explanation="功能性训练（Functional Training）使用多平面、多关节的动作来模拟日常生活或运动中的动作模式。强调核心稳定、本体感觉、动作协调。功能性的定义取决于训练目标：对跑步运动员来说，深蹲是功能性的；对需要抬手过头的运动员，肩推是功能性的。">
+      <h4>第77题 · 训练计划设计</h4>
+      <p class="quiz-question">功能性训练（Functional Training）的核心特征是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 只使用固定器械</button></li>
+        <li><button class="quiz-option" data-value="B">B. 只进行单关节动作</button></li>
+        <li><button class="quiz-option" data-value="C">C. 多平面多关节动作，模拟实际动作模式</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只关注肌肉外观</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="1" data-explanation="退让训练法（Negatives）强调离心阶段（肌肉拉长阶段）的控制，通常使用比向心阶段更大的重量。离心阶段可以产生更大的力量，对肌肉损伤和生长的刺激更大。但退让训练会导致更严重的延迟性肌肉酸痛（DOMS），需要更长的恢复时间。">
+      <h4>第78题 · 训练计划设计</h4>
+      <p class="quiz-question">退让训练法（Negatives）的主要特点是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 只关注向心阶段</button></li>
+        <li><button class="quiz-option" data-value="B">B. 使用非常轻的重量</button></li>
+        <li><button class="quiz-option" data-value="C">C. 快速完成每个动作</button></li>
+        <li><button class="quiz-option" data-value="D">D. 强调离心阶段的控制</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="1" data-explanation="训练的可逆性原则（Reversibility Principle）指出：训练效果会随着停止训练而逐渐消退。停止训练后，心肺功能在2-4周开始下降，肌肉力量在4-8周开始下降，肌肉耐力下降更快。因此，维持性训练（减少训练量和频率）对于保持训练效果至关重要。">
+      <h4>第79题 · 训练计划设计</h4>
+      <p class="quiz-question">训练的可逆性原则（Reversibility Principle）说明了什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 训练效果会随停止训练而消退</button></li>
+        <li><button class="quiz-option" data-value="B">B. 训练效果永远不会消失</button></li>
+        <li><button class="quiz-option" data-value="C">C. 停止训练会立即恢复到初始状态</button></li>
+        <li><button class="quiz-option" data-value="D">D. 训练效果会自动增强</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== 测试评估 (80-88) ==================== -->
+    <div class="section-divider"><span>第三部分：测试评估 · Testing & Evaluation (9题)</span></div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="2" data-explanation="体能测试的最佳顺序：1.灵活性测试→2.体成分测试→3.心肺耐力测试→4.肌力/爆发力测试→5.速度/敏捷性测试。基本原则：从非疲劳性测试开始，避免前一个测试影响后一个测试的结果。避免在力量测试后进行跑步测试。">
+      <h4>第80题 · 测试评估</h4>
+      <p class="quiz-question">体能测试的正确顺序是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 力量→耐力→速度→柔韧性</button></li>
+        <li><button class="quiz-option" data-value="B">B. 速度→力量→耐力→柔韧性</button></li>
+        <li><button class="quiz-option" data-value="C">C. 柔韧性→体成分→心肺耐力→力量→速度</button></li>
+        <li><button class="quiz-option" data-value="D">D. 心肺耐力→力量→速度→体成分</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="2" data-explanation="信度（Reliability）是指测试结果的一致性和可重复性。一个好的测试应该在相同条件下产生相似的结果。测试信度可以通过重测信度（同一测试者不同时间）、评分者间信度（不同评分者）来评估。信度是测试有效性的前提。">
+      <h4>第81题 · 测试评估</h4>
+      <p class="quiz-question">信度（Reliability）的定义是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 测试是否测量了想要测量的东西</button></li>
+        <li><button class="quiz-option" data-value="B">B. 测试结果的一致性和可重复性</button></li>
+        <li><button class="quiz-option" data-value="C">C. 测试的难度水平</button></li>
+        <li><button class="quiz-option" data-value="D">D. 测试的成本效益</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="2" data-explanation="效度（Validity）是指测试是否真正测量了它想要测量的东西。例如，垂直跳跃测试测量下肢爆发力是有效的，但用它来测量有氧耐力就是无效的。效度包括内容效度、建构效度、效标效度等。信度是效度的必要条件但不是充分条件。">
+      <h4>第82题 · 测试评估</h4>
+      <p class="quiz-question">效度（Validity）的定义是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 测试是否测量了它想要测量的东西</button></li>
+        <li><button class="quiz-option" data-value="B">B. 测试结果的一致性</button></li>
+        <li><button class="quiz-option" data-value="C">C. 测试的可重复性</button></li>
+        <li><button class="quiz-option" data-value="D">D. 测试的标准化程度</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="2" data-explanation="1RM测试是测量最大力量的金标准。测试流程：热身→逐步增加重量（50%、70%、80%、90%）→尝试1RM→成功则增加5-10%，失败则减少2-5%→间隔2-3分钟→最多尝试3-5次。1RM测试前必须充分热身，确保安全。">
+      <h4>第83题 · 测试评估</h4>
+      <p class="quiz-question">1RM测试的标准流程中，每次尝试之间应该休息多长时间？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 15-30秒</button></li>
+        <li><button class="quiz-option" data-value="B">B. 30-60秒</button></li>
+        <li><button class="quiz-option" data-value="C">C. 1-2分钟</button></li>
+        <li><button class="quiz-option" data-value="D">D. 2-3分钟或更长</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="2" data-explanation="预测1RM的方法：使用次最大重量（如10RM）通过公式预测。常用公式：Epley公式（1RM = 重量×(1+次数/30)）、Brzycki公式（1RM = 重量×36/(37-次数)）。预测1RM比直接测试更安全，但准确性不如直接测试。">
+      <h4>第84题 · 测试评估</h4>
+      <p class="quiz-question">以下哪个公式用于从次最大重量预测1RM？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. VO2max = 15.3×HRmax/HRrest</button></li>
+        <li><button class="quiz-option" data-value="B">B. Epley公式：1RM = 重量×(1+次数/30)</button></li>
+        <li><button class="quiz-option" data-value="C">C. BMI = 体重(kg)/身高(m)²</button></li>
+        <li><button class="quiz-option" data-value="D">D. 心率储备 = 最大心率-静息心率</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="2" data-explanation="Cooper 12分钟跑测试是评估心肺耐力的经典方法。受试者在12分钟内尽可能跑更远的距离。年龄和性别有不同的评分标准。例如，20-29岁男性：优秀>2800m，良好2400-2800m，一般2000-2400m，差<2000m。">
+      <h4>第85题 · 测试评估</h4>
+      <p class="quiz-question">Cooper 12分钟跑测试主要用于评估什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 最大力量</button></li>
+        <li><button class="quiz-option" data-value="B">B. 爆发力</button></li>
+        <li><button class="quiz-option" data-value="C">C. 心肺耐力</button></li>
+        <li><button class="quiz-option" data-value="D">D. 柔韧性</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="2" data-explanation="体成分评估方法包括：双能X射线吸收法（DEXA，金标准）、水下称重法、皮褶厚度测量法、生物电阻抗法（BIA）、空气置换法（Bod Pod）。DEXA准确度最高，可以测量骨密度、脂肪量和瘦体重。">
+      <h4>第86题 · 测试评估</h4>
+      <p class="quiz-question">体成分评估的金标准方法是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 皮褶厚度测量</button></li>
+        <li><button class="quiz-option" data-value="B">B. 生物电阻抗法（BIA）</button></li>
+        <li><button class="quiz-option" data-value="C">C. 身体质量指数（BMI）</button></li>
+        <li><button class="quiz-option" data-value="D">D. 双能X射线吸收法（DEXA）</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="2" data-explanation="垂直跳跃测试是评估下肢爆发力的经典方法。测量指标包括：跳跃高度（通过接触垫或光栅测量）、跳跃高度与体重的比值（相对爆发力）。测试前应充分热身，进行2-3次尝试，取最佳成绩。不同年龄和性别有不同标准。">
+      <h4>第87题 · 测试评估</h4>
+      <p class="quiz-question">垂直跳跃测试主要评估什么身体素质？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 下肢爆发力</button></li>
+        <li><button class="quiz-option" data-value="B">B. 上肢力量</button></li>
+        <li><button class="quiz-option" data-value="C">C. 心肺耐力</button></li>
+        <li><button class="quiz-option" data-value="D">D. 柔韧性</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="2" data-explanation="Y-Balance Test是评估动态平衡和下肢功能的工具。受试者单腿站立，用另一条腿向前、后内侧、后外侧三个方向伸展。通过计算三个方向的平均距离和不对称性来评估平衡能力和损伤风险。不对称性>4cm或<90%预示损伤风险增加。">
+      <h4>第88题 · 测试评估</h4>
+      <p class="quiz-question">Y-Balance Test主要用于评估什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 最大力量</button></li>
+        <li><button class="quiz-option" data-value="B">B. 动态平衡和下肢功能</button></li>
+        <li><button class="quiz-option" data-value="C">C. 有氧耐力</button></li>
+        <li><button class="quiz-option" data-value="D">D. 柔韧性</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== 组织管理 (89-100) ==================== -->
+    <div class="section-divider"><span>第四部分：组织管理 · Organization & Administration (12题)</span></div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="3" data-explanation="训练设施的安全检查应该定期进行：每天检查器械的可见损坏、松动部件；每周进行更详细的检查；每月进行专业维护。发现问题应立即停止使用并修复。安全检查记录应该保存并定期审查。">
+      <h4>第89题 · 组织管理</h4>
+      <p class="quiz-question">训练设施的安全检查应该多久进行一次？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 只在发现问题时</button></li>
+        <li><button class="quiz-option" data-value="B">B. 每年一次</button></li>
+        <li><button class="quiz-option" data-value="C">C. 每天检查，定期详细检查</button></li>
+        <li><button class="quiz-option" data-value="D">D. 不需要检查</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="3" data-explanation="客户健康筛查的第一步通常是填写PAR-Q（身体活动准备问卷）。PAR-Q包含7个关于健康状况的问题。如果任何问题的回答为"是"，应在开始运动前咨询医生。PAR-Q是行业标准的筛查工具。">
+      <h4>第90题 · 组织管理</h4>
+      <p class="quiz-question">客户健康筛查的第一步通常是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 填写PAR-Q</button></li>
+        <li><button class="quiz-option" data-value="B">B. 进行体能测试</button></li>
+        <li><button class="quiz-option" data-value="C">C. 设计训练计划</button></li>
+        <li><button class="quiz-option" data-value="D">D. 进行营养评估</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="3" data-explanation="客户同意书（Informed Consent）应包括：服务内容的描述、潜在风险和收益、保密条款、自愿参与声明、紧急联系人信息、免责条款。同意书是法律保护文件，必须在开始任何训练或测试前签署。">
+      <h4>第91题 · 组织管理</h4>
+      <p class="quiz-question">客户同意书（Informed Consent）必须包含什么内容？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 只需要签名</button></li>
+        <li><button class="quiz-option" data-value="B">B. 只需要描述服务内容</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只需要免责条款</button></li>
+        <li><button class="quiz-option" data-value="D">D. 包括服务内容、风险、收益、保密条款等</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="3" data-explanation="记录保存（Record Keeping）对训练计划的跟踪和调整至关重要。应保存的记录包括：健康筛查表格、体能测试结果、训练计划、训练日志、进展记录、沟通记录。记录应该保密、安全存储、便于查阅。">
+      <h4>第92题 · 组织管理</h4>
+      <p class="quiz-question">以下哪项不是必须保存的训练记录？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 健康筛查表格</button></li>
+        <li><button class="quiz-option" data-value="B">B. 教练的个人训练记录</button></li>
+        <li><button class="quiz-option" data-value="C">C. 体能测试结果</button></li>
+        <li><button class="quiz-option" data-value="D">D. 训练计划和日志</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="3" data-explanation="紧急情况处理程序（EAP）应该包括：1.识别紧急情况→2.拨打急救电话（120）→3.进行CPR/AED→4.记录事件→5.事后报告。所有工作人员都应该接受CPR和AED使用培训，并定期演练。AED应该放置在易于取用的位置。">
+      <h4>第93题 · 组织管理</h4>
+      <p class="quiz-question">当客户在训练中出现心脏骤停时，第一步应该做什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 继续训练观察</button></li>
+        <li><button class="quiz-option" data-value="B">B. 等待客户自己恢复</button></li>
+        <li><button class="quiz-option" data-value="C">C. 立即拨打急救电话并开始CPR</button></li>
+        <li><button class="quiz-option" data-value="D">D. 给客户喝水</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="3" data-explanation="体能教练的专业行为包括：保持专业形象、尊重客户、保密、持续教育、遵守道德准则、不超越执业范围。专业行为守则（Code of Ethics）是行业标准，违反可能导致认证被撤销。">
+      <h4>第94题 · 组织管理</h4>
+      <p class="quiz-question">体能教练的专业行为不包括以下哪项？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 超越执业范围提供医疗服务</button></li>
+        <li><button class="quiz-option" data-value="B">B. 保持专业形象</button></li>
+        <li><button class="quiz-option" data-value="C">C. 尊重客户隐私</button></li>
+        <li><button class="quiz-option" data-value="D">D. 持续专业发展</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="3" data-explanation="器械维护应该制定详细的计划表：每天清洁器械表面、检查可见损坏；每周检查螺丝松动、润滑活动部件；每月进行更全面的检查；每年进行专业维护。维护记录应该保存，以便追踪器械状况和规划更换。">
+      <h4>第95题 · 组织管理</h4>
+      <p class="quiz-question">训练器械的维护计划应该包括什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 只在损坏时修理</button></li>
+        <li><button class="quiz-option" data-value="B">B. 制定每日、每周、每月、每年的检查计划</button></li>
+        <li><button class="quiz-option" data-value="C">C. 不需要任何维护</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只需要清洁表面</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="3" data-explanation="保险对于体能教练和训练设施都是必要的。需要考虑的保险类型包括：专业责任保险（处理因专业建议导致的伤害）、一般责任保险（处理设施内的意外伤害）、设备保险（保护训练设备）。保险是风险管理的重要组成部分。">
+      <h4>第96题 · 组织管理</h4>
+      <p class="quiz-question">体能教练需要专业责任保险的主要原因是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 提高收入</button></li>
+        <li><button class="quiz-option" data-value="B">B. 吸引更多客户</button></li>
+        <li><button class="quiz-option" data-value="C">C. 满足学历要求</button></li>
+        <li><button class="quiz-option" data-value="D">D. 保护自己免受因专业建议导致的法律诉讼</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="3" data-explanation="商业计划应该包括：执行摘要、市场分析、服务描述、营销策略、运营计划、财务预测。商业计划是成功运营训练设施或个人训练业务的基础。它应该定期更新，以反映市场变化和业务发展。">
+      <h4>第97题 · 组织管理</h4>
+      <p class="quiz-question">商业计划应该包括什么内容？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 市场分析、服务描述、营销策略、财务预测</button></li>
+        <li><button class="quiz-option" data-value="B">B. 只需要财务预测</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只需要市场分析</button></li>
+        <li><button class="quiz-option" data-value="D">D. 不需要任何计划</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="3" data-explanation="营销策略应该针对目标市场：了解目标客户的特征和需求、选择合适的营销渠道（社交媒体、网络广告、口碑推荐）、制定合理的价格策略、提供试用或体验服务。持续收集客户反馈，优化服务和营销效果。">
+      <h4>第98题 · 组织管理</h4>
+      <p class="quiz-question">有效的营销策略应该基于什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 随机选择营销渠道</button></li>
+        <li><button class="quiz-option" data-value="B">B. 只关注价格竞争</button></li>
+        <li><button class="quiz-option" data-value="C">C. 了解目标市场的需求和特征</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只依赖口碑推荐</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="3" data-explanation="客户关系管理（CRM）包括：建立良好的沟通渠道、定期跟进和评估、记录客户进展和反馈、提供个性化服务、处理客户投诉。良好的客户关系可以提高客户满意度和留存率，是业务成功的关键。">
+      <h4>第99题 · 组织管理</h4>
+      <p class="quiz-question">客户关系管理（CRM）的核心是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 只关注新客户获取</button></li>
+        <li><button class="quiz-option" data-value="B">B. 建立良好的沟通，定期跟进和评估</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只关注价格竞争</button></li>
+        <li><button class="quiz-option" data-value="D">D. 不需要记录客户信息</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="3" data-explanation="转介（Referral）是指将客户推荐给其他专业人士，如医生、物理治疗师、营养师、心理咨询师等。当遇到超出自己执业范围的问题时，体能教练应该及时转介。良好的转介网络是提供全面服务的关键。">
+      <h4>第100题 · 组织管理</h4>
+      <p class="quiz-question">体能教练在什么情况下应该转介客户给其他专业人士？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 客户要求转介时</button></li>
+        <li><button class="quiz-option" data-value="B">B. 客户不付钱时</button></li>
+        <li><button class="quiz-option" data-value="C">C. 客户不听话时</button></li>
+        <li><button class="quiz-option" data-value="D">D. 遇到超出自己执业范围的问题时</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== 提交按钮 ==================== -->
+    <div class="section-divider"><span>考试结束</span></div>
+    <div class="card card-accent animate-in" style="text-align:center; padding:2rem;">
+      <h3>提交试卷</h3>
+      <p>请确认已完成所有100道题目</p>
+      <button onclick="submitExam()" style="background:var(--accent);color:white;border:none;padding:0.75rem 2rem;border-radius:var(--radius);font-size:1rem;cursor:pointer;margin-top:1rem;">提交并查看成绩</button>
+    </div>
+
+    <!-- ==================== 详细解析区域 ==================== -->
+    <div id="reviewSection" style="display:none; margin-top:2rem;">
+      <h2>详细解析</h2>
+      <div id="reviewContent"></div>
+    </div>
+  </div>
+
+  <script>
+    function submitExam() {
+      const widgets = document.querySelectorAll('.quiz-widget');
+      let totalScore = 0;
+      const domainScores = [0, 0, 0, 0]; // 科学基础、训练方案设计、测试评估、组织管理
+      const domainTotals = [0, 0, 0, 0];
+      const domainNames = ['科学基础', '训练方案设计', '测试评估', '组织管理'];
+
+      // 统计每个领域的题目数
+      widgets.forEach(w => {
+        const d = parseInt(w.dataset.domain) || 0;
+        domainTotals[d]++;
+      });
+
+      // 评分
+      widgets.forEach((w, i) => {
+        const correct = w.dataset.correct;
+        const domain = parseInt(w.dataset.domain) || 0;
+        const selected = w.querySelector('.quiz-option.selected');
+        const feedback = w.querySelector('.quiz-feedback');
+        const explanation = w.dataset.explanation;
+
+        feedback.classList.add('show');
+
+        if (selected) {
+          const isCorrect = selected.dataset.value === correct;
+          if (isCorrect) {
+            totalScore++;
+            domainScores[domain]++;
+            selected.classList.add('correct');
+            feedback.classList.add('correct');
+            feedback.innerHTML = '<div style="font-weight:600;font-size:1rem;margin-bottom:0.5rem;">✅ 回答正确！</div><div class="explanation">' + explanation + '</div>';
+          } else {
+            selected.classList.add('incorrect');
+            const correctBtn = w.querySelector(`.quiz-option[data-value="${correct}"]`);
+            if (correctBtn) correctBtn.classList.add('correct');
+            feedback.classList.add('incorrect');
+            feedback.innerHTML = '<div style="font-weight:600;font-size:1rem;margin-bottom:0.5rem;">❌ 回答错误，正确答案是 ' + correct + '</div><div class="explanation">' + explanation + '</div>';
+          }
+        } else {
+          const correctBtn = w.querySelector(`.quiz-option[data-value="${correct}"]`);
+          if (correctBtn) correctBtn.classList.add('correct');
+          feedback.classList.add('incorrect');
+          feedback.innerHTML = '<div style="font-weight:600;font-size:1rem;margin-bottom:0.5rem;">⚠️ 未作答，正确答案是 ' + correct + '</div><div class="explanation">' + explanation + '</div>';
+        }
+      });
+
+      // 显示总分
+      const scoreDisplay = document.getElementById('scoreDisplay');
+      const scoreNum = document.getElementById('scoreNum');
+      const scoreLabel = document.getElementById('scoreLabel');
+      scoreNum.textContent = totalScore + '/100';
+      scoreLabel.textContent = totalScore >= 70 ? '🎉 恭喜通过！' : '💪 继续加油！';
+      scoreDisplay.classList.add('show');
+
+      // 显示各领域成绩
+      const breakdown = document.getElementById('domainBreakdown');
+      breakdown.style.display = 'grid';
+      for (let i = 0; i < 4; i++) {
+        const pct = domainTotals[i] > 0 ? Math.round(domainScores[i] / domainTotals[i] * 100) : 0;
+        document.getElementById('bar' + i).style.width = pct + '%';
+        document.getElementById('pct' + i).textContent = domainScores[i] + '/' + domainTotals[i];
+        const tag = document.getElementById('tag' + i);
+        tag.textContent = pct >= 70 ? '达标' : '需加强';
+        tag.className = 'strength-tag ' + (pct >= 70 ? 'tag-strong' : 'tag-weak');
+      }
+
+      // 生成详细解析
+      const reviewSection = document.getElementById('reviewSection');
+      const reviewContent = document.getElementById('reviewContent');
+      reviewSection.style.display = 'block';
+
+      let html = '';
+      const domainLabels = ['🔬 科学基础', '🏋️ 训练方案设计', '📊 测试评估', '👥 组织管理'];
+      let currentDomain = -1;
+
+      widgets.forEach((w, i) => {
+        const domain = parseInt(w.dataset.domain) || 0;
+        if (domain !== currentDomain) {
+          currentDomain = domain;
+          html += `<h3 style="margin-top:1.5rem;color:var(--accent);">${domainLabels[domain]} (${domainScores[domain]}/${domainTotals[domain]})</h3>`;
+        }
+        const correct = w.dataset.correct;
+        const selected = w.querySelector('.quiz-option.selected');
+        const explanation = w.dataset.explanation;
+        const isCorrect = selected && selected.dataset.value === correct;
+        const status = selected ? (isCorrect ? '✅' : '❌') : '⚠️';
+        const questionText = w.querySelector('.quiz-question').textContent;
+
+        html += `<div class="review-section" style="background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.25rem;margin:1rem 0;border-left:4px solid ${isCorrect ? 'var(--success)' : 'var(--danger)'};">
+          <h4 style="margin-top:0;color:${isCorrect ? 'var(--success)' : 'var(--danger)'};">${status} 第${i+1}题</h4>
+          <p style="margin:0.5rem 0;"><strong>题目：</strong>${questionText}</p>
+          <p style="margin:0.5rem 0;"><strong>正确答案：</strong>${correct}</p>
+          <p style="margin:0.5rem 0;"><strong>解析：</strong>${explanation}</p>
+        </div>`;
+      });
+
+      reviewContent.innerHTML = html;
+
+      // 滚动到成绩区域
+      scoreDisplay.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>

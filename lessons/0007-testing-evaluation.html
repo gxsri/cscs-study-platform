@@ -1,0 +1,372 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>体能测试与评估 — CSCS备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 体能测试与评估 — CSCS备考指南">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">`n  <link rel="stylesheet" href="../assets/components.css">`n  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .test-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+    }
+    .test-card h4 { margin-top: 0; color: var(--accent); }
+    .test-card .validity {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.15em 0.5em;
+      border-radius: 3px;
+      font-weight: 700;
+      margin-top: 0.5rem;
+    }
+    .validity-gold { background: #fef3c7; color: #92400e; }
+    .validity-good { background: var(--success-light); color: #065f46; }
+    .validity-fair { background: #dbeafe; color: #1e40af; }
+    .test-principle {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem;
+      background: var(--bg-alt);
+      border-radius: var(--radius-sm);
+      margin: 0.75rem 0;
+    }
+    .test-principle .num {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .rm-prediction {
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .rm-prediction h4 { color: var(--accent); margin-top: 0; }
+    .formula {
+      font-family: var(--font-mono);
+      background: var(--bg-alt);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-xs);
+      margin: 0.5rem 0;
+      font-size: 0.95rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 07 / 10</span>
+    <h1>体能测试与评估</h1>
+    <p class="subtitle">测试原则、力量测试、心肺测试、身体成分评估、功能性评估</p>
+  </div>
+
+  <div class="container">
+    <div class="card card-accent animate-in">
+      <h3>测试是训练的眼睛</h3>
+      <p>没有测试就没有数据，没有数据就无法做出科学的训练决策。CSCS要求你掌握<strong>如何选择测试</strong>、<strong>如何标准化执行</strong>、以及<strong>如何解读结果</strong>。</p>
+    </div>
+
+    <h2>一、体能测试基本原则</h2>
+    <div class="test-principle animate-in">
+      <div class="num">1</div>
+      <div><strong>信度 (Reliability)</strong> — 测试结果的一致性和可重复性。高信度 = 多次测试结果稳定。<br><small>影响因素：标准化程序、测试环境、操作者技术、受试者状态</small></div>
+    </div>
+    <div class="test-principle animate-in">
+      <div class="num">2</div>
+      <div><strong>效度 (Validity)</strong> — 测试是否测量了它声称要测量的东西。高效度 = 测试准确反映目标能力。<br><small>类型：内容效度、结构效度、效标效度</small></div>
+    </div>
+    <div class="test-principle animate-in">
+      <div class="num">3</div>
+      <div><strong>标准化 (Standardization)</strong> — 每次测试条件一致（时间、热身、指导语、设备）。不标准化的测试无法比较。</div>
+    </div>
+    <div class="test-principle animate-in">
+      <div class="num">4</div>
+      <div><strong>特异性 (Specificity)</strong> — 测试应与运动项目的需求相关。跑步运动员测跑步，而不是游泳。</div>
+    </div>
+    <div class="test-principle animate-in">
+      <div class="num">5</div>
+      <div><strong>客观性 (Objectivity)</strong> — 测试结果不受操作者主观判断影响。使用量化指标而非主观评价。</div>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>信度 vs 效度的关系</h3>
+      <p><strong>信度是效度的必要条件但不充分。</strong>一个测试可以很信度高（结果一致）但效度低（测量的不是想要的东西）。例如：用体重来评估力量——每次测体重结果很一致（高信度），但体重不能准确反映力量（低效度）。</p>
+    </div>
+
+    <h2>二、力量与爆发力测试</h2>
+    <div class="rm-prediction animate-in">
+      <h4>1RM 测试（金标准）</h4>
+      <p><strong>定义：</strong>单次最大重复负荷，评估绝对力量的金标准。</p>
+      <p><strong>标准 Protocol：</strong></p>
+      <ol>
+        <li>5-10次热身（50% 1RM）</li>
+        <li>1分钟休息</li>
+        <li>3-5次（70% 1RM）</li>
+        <li>2分钟休息</li>
+        <li>递增负荷尝试1-3次，直到找到最大重量</li>
+        <li>每次尝试间休息2-4分钟</li>
+        <li>3-5次尝试内确定1RM</li>
+      </ol>
+      <p><strong>预测公式（亚极量测试推算1RM）：</strong></p>
+      <div class="formula"><strong>Epley：</strong>1RM = W × (1 + R / 30)</div>
+      <div class="formula"><strong>Brzycki：</strong>1RM = W × (36 / (37 - R))</div>
+      <div class="formula"><strong>Lander：</strong>1RM = (100 × W) / (101.3 - 2.67123 × R)</div>
+      <p style="margin-top:0.75rem; font-size:0.9rem; color:var(--text-muted);">W = 负荷(kg), R = 重复次数。预测公式适用于<strong>≤10RM</strong>的重复次数。次数越多，预测越不准确。</p>
+    </div>
+
+    <div class="test-grid animate-in">
+      <div class="test-card">
+        <h4>等速测试 (Isokinetic)</h4>
+        <p>在恒定速度下测量肌肉力量。可分别评估向心和离心力量。</p>
+        <p><strong>常用速度：</strong>60°/s（力量）、180°/s（爆发力）、300°/s（耐力）</p>
+        <p><strong>优势：</strong>整个运动范围内都能产生最大力量</p>
+        <span class="validity validity-gold">金标准实验室测试</span>
+      </div>
+      <div class="test-card">
+        <h4>垂直纵跳 (Vertical Jump)</h4>
+        <p>测量下肢爆发力。常用方法：Sargent Jump、接触垫、高速摄影。</p>
+        <p><strong>变异系数：</strong>约3-5%</p>
+        <p><strong>评估指标：</strong>跳高、起跳速度、发力率(RFD)</p>
+        <span class="validity validity-good">效度高，操作简便</span>
+      </div>
+      <div class="test-card">
+        <h4>立定跳远 (Broad Jump)</h4>
+        <p>测量水平方向爆发力。与垂直纵跳高度相关（r≈0.7-0.8）。</p>
+        <p><strong>场地要求：</strong>平坦地面、测量尺</p>
+        <span class="validity validity-good">场地测试，简便易行</span>
+      </div>
+      <div class="test-card">
+        <h4>药球投掷 (Med Ball Throw)</h4>
+        <p>测量上肢和核心爆发力。可做前抛、后抛、侧抛。</p>
+        <p><strong>注意：</strong>受技术影响，需标准化指导语</p>
+        <span class="validity validity-fair">效度中等，受技术影响</span>
+      </div>
+      <div class="test-card">
+        <h4>等长测试 (Isometric)</h4>
+        <p>在固定角度测量最大等长力量。常用角度：膝关节60°、90°。</p>
+        <p><strong>优势：</strong>设备简单，安全</p>
+        <span class="validity validity-good">信度高，适合纵向追踪</span>
+      </div>
+      <div class="test-card">
+        <h4>CMJ (Countermovement Jump)</h4>
+        <p>反向跳跃，包含SSC。比SJ（蹲跳）更高，差异反映SSC效率。</p>
+        <p><strong>评估：</strong>跳高、发力时间、力量-时间曲线</p>
+        <span class="validity validity-good">反映神经肌肉功能</span>
+      </div>
+    </div>
+
+    <h2>三、心肺功能测试</h2>
+    <div class="test-grid animate-in">
+      <div class="test-card">
+        <h4>VO2max 直接测试</h4>
+        <p>在跑台或功率自行车上递增负荷，通过代谢车测量最大摄氧量。</p>
+        <p><strong>终止标准：</strong>摄氧量平台、RER>1.15、自愿力竭</p>
+        <span class="validity validity-gold">金标准</span>
+      </div>
+      <div class="test-card">
+        <h4>Cooper 12分钟跑</h4>
+        <p>12分钟内跑的最远距离。估算VO2max。</p>
+        <div class="formula" style="font-size:0.8rem;">VO2max ≈ (Distance_m - 504.9) / 44.73</div>
+        <p><strong>优点：</strong>简便、适用于大群体</p>
+        <span class="validity validity-good">简便，适用于大群体</span>
+      </div>
+      <div class="test-card">
+        <h4>Yo-Yo 间歇恢复测试</h4>
+        <p>20m来回跑，速度递增，间歇10秒。测量有氧和无氧能力。</p>
+        <p><strong>变体：</strong>Yo-Yo IR1（间歇恢复）和IR2（高强度）</p>
+        <span class="validity validity-good">运动专项性高</span>
+      </div>
+      <div class="test-card">
+        <h4>Beep Test (20m往返跑)</h4>
+        <p>速度递增的20m往返跑，直到跟不上节拍。</p>
+        <p><strong>结果：</strong>完成的级别和次数</p>
+        <span class="validity validity-fair">适用于大群体筛查</span>
+      </div>
+      <div class="test-card">
+        <h4>1-mile走/跑测试</h4>
+        <p>测量完成1英里的时间和运动后即刻心率。估算VO2max。</p>
+        <p><strong>Rockport公式：</strong>适合老年人和初学者</p>
+        <span class="validity validity-fair">简便但精度有限</span>
+      </div>
+      <div class="test-card">
+        <h4>UCS Biking Test</h4>
+        <p>亚极量功率自行车测试。通过心率反应估算VO2max。</p>
+        <p><strong>优点：</strong>不受跑步技术影响</p>
+        <span class="validity validity-good">适用于跑步能力差的人群</span>
+      </div>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>亚极量测试原理</h3>
+      <p>亚极量测试通过测量<strong>亚极量强度下的心率反应</strong>来估算有氧能力。假设：心率与摄氧量在亚极量范围内呈线性关系。</p>
+      <p><strong>局限性：</strong>受β受体阻滞剂药物影响；心率异常者不适用；准确性低于直接测试。</p>
+    </div>
+
+    <h2>四、身体成分评估</h2>
+    <div class="test-grid animate-in">
+      <div class="test-card">
+        <h4>DEXA (双能X射线)</h4>
+        <p>低剂量X射线测量身体密度，推算体脂率、瘦体重、骨密度。可分区分析。</p>
+        <p><strong>扫描时间：</strong>10-20分钟</p>
+        <span class="validity validity-gold">金标准（临床级）</span>
+      </div>
+      <div class="test-card">
+        <h4>皮脂厚度 (Skinfold)</h4>
+        <p>用皮脂钳测量特定部位皮下脂肪厚度。</p>
+        <p><strong>常用公式：</strong>Jackson-Pollock 3点法（男：胸/腹/大腿；女：肱三头/髂嵴/大腿）</p>
+        <p><strong>关键：</strong>由同一操作者、同一侧测量</p>
+        <span class="validity validity-good">效度高（操作者依赖）</span>
+      </div>
+      <div class="test-card">
+        <h4>生物电阻抗 (BIA)</h4>
+        <p>通过微电流测量身体阻抗来估算成分。</p>
+        <p><strong>影响因素：</strong>水合状态、进食、运动、体位</p>
+        <p><strong>标准化要求：</strong>空腹、晨起、排空膀胱</p>
+        <span class="validity validity-fair">方便但受水合影响</span>
+      </div>
+      <div class="test-card">
+        <h4>BOD POD</h4>
+        <p>空气置换体积描记法。测量身体密度，推算体脂率。</p>
+        <p><strong>原理：</strong>密度 = 体重 ÷ 体积</p>
+        <span class="validity validity-gold">金标准替代方案</span>
+      </div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      考试必记金标准：
+      <br>• <strong>力量评估：</strong>1RM测试
+      <br>• <strong>有氧能力：</strong>VO2max直接测试
+      <br>• <strong>身体成分：</strong>DEXA
+      <br>• <strong>皮脂厚度：</strong>效度高度依赖操作者技术
+      <br>• <strong>BIA：</strong>受水合状态影响大
+    </div>
+
+    <h2>五、功能性运动筛查 (FMS)</h2>
+    <div class="card card-success animate-in">
+      <h3>FMS 七项测试详解</h3>
+      <table>
+        <thead><tr><th>测试</th><th>评估内容</th><th>评分标准</th></tr></thead>
+        <tbody>
+          <tr><td>1. 深蹲</td><td>全身灵活性和稳定性</td><td>3=完美；2=有代偿；1=无法完成；0=疼痛</td></tr>
+          <tr><td>2. 跨栏步</td><td>髋关节灵活性和稳定性</td><td>同上</td></tr>
+          <tr><td>3. 直线弓步</td><td>下肢灵活性和稳定性</td><td>同上</td></tr>
+          <tr><td>4. 肩部灵活性</td><td>肩关节活动度</td><td>同上</td></tr>
+          <tr><td>5. 主动直腿抬高</td><td>腘绳肌灵活性</td><td>同上</td></tr>
+          <tr><td>6. 躯干稳定性俯卧撑</td><td>核心稳定性</td><td>同上</td></tr>
+          <tr><td>7. 旋转稳定性</td><td>多平面核心稳定性</td><td>同上</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem;"><strong>评分：</strong>每项0-3分，总分21分。<strong>≤14分</strong>的运动员受伤风险显著增加。</p>
+      <p><strong>不对称：</strong>如果左右侧不对称（同一测试两侧得分不同），受伤风险增加。</p>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>Y-Balance Test</h3>
+      <p>评估动态平衡和下肢功能性稳定性。要求受试者单腿站立，用另一条腿向前、后内、后外三个方向推动标记。</p>
+      <p><strong>评分：</strong>计算三个方向的平均距离，与臂展比较。前向距离<臂展的86%提示受伤风险增加。</p>
+    </div>
+
+    <h2>六、结果解读</h2>
+    <div class="card animate-in">
+      <h3>常模参照 (Normative Data)</h3>
+      <p>将个体数据与同年龄、同性别的群体数据比较。常用百分位排名。</p>
+      <p><strong>解读示例：</strong>某运动员VO2max处于第80百分位→比80%的同龄同性别者更好。</p>
+    </div>
+    <div class="card animate-in">
+      <h3>变化的最小有意义值 (MCID)</h3>
+      <p><strong>定义：</strong>个体变化超过测量误差才被认为有实际意义。</p>
+      <p><strong>应用：</strong>判断训练效果是否真实（而非测量误差）。</p>
+    </div>
+
+    <h2>知识检查</h2>
+    <div class="quiz-widget" data-correct="B" data-explanation="DEXA（双能X射线吸收法）是身体成分评估的金标准，可测量骨密度、脂肪量和瘦体重。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">身体成分评估的金标准方法是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 皮脂厚度测试</button></li>
+        <li><button class="quiz-option" data-value="B">B. DEXA</button></li>
+        <li><button class="quiz-option" data-value="C">C. 生物电阻抗</button></li>
+        <li><button class="quiz-option" data-value="D">D. BOD POD</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="预测公式（如Epley、Brzycki）适用于≤10RM的重复次数，次数越多预测越不准确。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">使用亚极量测试预测1RM时，以下哪项描述正确？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 重复次数越多预测越准确</button></li>
+        <li><button class="quiz-option" data-value="B">B. 只适用于上肢训练</button></li>
+        <li><button class="quiz-option" data-value="C">C. 适用于10RM以下的重复次数</button></li>
+        <li><button class="quiz-option" data-value="D">D. 不需要考虑测试条件</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="FMS总分≤14分的运动员受伤风险显著增加。FMS筛查可以帮助识别动作模式缺陷和受伤风险。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">FMS（功能性运动筛查）中，哪个分数提示运动员受伤风险显著增加？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 总分≤14分</button></li>
+        <li><button class="quiz-option" data-value="B">B. 总分≤18分</button></li>
+        <li><button class="quiz-option" data-value="C">C. 任何单项为0分</button></li>
+        <li><button class="quiz-option" data-value="D">D. 总分≤10分</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="皮脂厚度测试的效度高度依赖操作者的技术。不同操作者可能导致不同结果。标准化操作流程很重要。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">皮脂厚度测试的主要局限性是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 无法测量体脂率</button></li>
+        <li><button class="quiz-option" data-value="B">B. 效度高度依赖操作者技术</button></li>
+        <li><button class="quiz-option" data-value="C">C. 设备太昂贵</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只适用于男性</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="1RM测试是评估绝对力量的金标准。等速测试可用于实验室环境下的力量评估，但设备昂贵。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">评估绝对力量的金标准测试是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 垂直纵跳</button></li>
+        <li><button class="quiz-option" data-value="B">B. 等速测试</button></li>
+        <li><button class="quiz-option" data-value="C">C. 等长测试</button></li>
+        <li><button class="quiz-option" data-value="D">D. 1RM测试</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="0006-sport-psychology.html">← 上一课</a>
+      <a href="0008-injury-prevention.html">下一课 →</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
+
+

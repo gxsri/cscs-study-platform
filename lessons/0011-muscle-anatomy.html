@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>肌肉起止点与神经支配 — NSCA-CSCS 备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 肌肉起止点与神经支配详解 - 高频考点15-20题">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .muscle-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: var(--transition);
+    }
+    .muscle-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .muscle-card h3 {
+      color: var(--accent);
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 1.2rem;
+    }
+    .muscle-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 0.75rem 0;
+    }
+    @media (max-width: 600px) { .muscle-detail-grid { grid-template-columns: 1fr; } }
+    .muscle-detail-item {
+      background: var(--bg-alt);
+      border-radius: var(--radius-xs);
+      padding: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .muscle-detail-item .label {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+    .muscle-group-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 2.5rem 0 1rem 0;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--accent);
+    }
+    .muscle-group-header .icon {
+      font-size: 1.5rem;
+    }
+    .synergy-box {
+      background: var(--bg-alt);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+      padding: 0.75rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .synergy-box strong { color: var(--accent); }
+    .antagonist-box {
+      background: #fff5f5;
+      border-left: 3px solid #ef4444;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .antagonist-box strong { color: #ef4444; }
+    .branch-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.5rem 0;
+    }
+    .branch-tag {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .innervation-highlight {
+      background: linear-gradient(135deg, var(--accent-light, #e0f2fe), var(--bg-alt));
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-xs);
+      padding: 0.75rem 1rem;
+      margin: 0.5rem 0;
+      font-size: 0.95rem;
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 600px) { .comparison-grid { grid-template-columns: 1fr; } }
+    .vs-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .vs-card h4 {
+      color: var(--accent);
+      margin-top: 0;
+    }
+    .related-lesson {
+      display: inline-block;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      padding: 0.5rem 1rem;
+      margin: 0.25rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .related-lesson:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 11 / 10</span>
+    <h1>肌肉起止点与神经支配</h1>
+    <p class="subtitle">Origin, Insertion & Innervation — 高频考点解析，覆盖15-20道考试题</p>
+  </div>
+
+  <div class="container">
+    <div class="card card-accent animate-in">
+      <h3>为什么肌肉解剖如此重要？</h3>
+      <p>肌肉起止点（Origin & Insertion）、神经支配（Innervation）和功能动作是CSCS考试<strong>科学基础</strong>板块的核心内容。根据历年考试分析，这部分内容直接或间接涉及<strong>15-20道题</strong>。</p>
+      <p>考试不仅考你"这个肌肉从哪到哪"，更考你：</p>
+      <ul>
+        <li>根据起止点推断肌肉的功能动作</li>
+        <li>判断特定动作中的主动肌、协同肌和拮抗肌</li>
+        <li>神经损伤后可能出现的功能障碍</li>
+        <li>训练动作选择的解剖学依据</li>
+      </ul>
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试策略：</strong>不要死记硬背所有起止点。重点掌握主动肌（Prime Mover）的起止点和功能，理解"起点（固定端）→止点（移动端）"的关系。协同肌和拮抗肌关系是高频考点。
+    </div>
+
+    <!-- ==================== UPPER BODY ==================== -->
+    <div class="muscle-group-header animate-in">
+      <span class="icon">💪</span>
+      <div>
+        <h2 style="margin:0;">上肢肌群 (Upper Body Muscles)</h2>
+        <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">胸部、背部、肩部、上臂</p>
+      </div>
+    </div>
+
+    <!-- Pectoralis Major -->
+    <div class="muscle-card animate-in">
+      <h3>胸大肌 Pectoralis Major</h3>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">起点 (Origin)</div>
+          <div>锁骨内侧半、胸骨前面、第1-6肋软骨、腹外斜肌腱膜</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">止点 (Insertion)</div>
+          <div>肱骨大结节嵴（外侧唇）</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">神经支配 (Innervation)</div>
+          <div class="innervation-highlight">胸外侧神经 (C5-C7)、胸内侧神经 (C8-T1)</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">主要功能 (Primary Action)</div>
+          <div>肩关节水平内收、内收、内旋</div>
+        </div>
+      </div>
+      <div class="branch-list">
+        <span class="branch-tag">锁骨头：肩屈曲+水平内收</span>
+        <span class="branch-tag">胸骨头：肩内收+内旋</span>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>前三角肌（水平内收）、肱二头肌短头（内收）
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>背阔肌、大圆肌、后三角肌
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>胸大肌的锁骨头和胸骨头功能有差异——锁骨头主要辅助肩屈曲，胸骨头主要辅助肩内旋。卧推时胸大肌是主动肌，但前三角肌和肱三头肌也是重要的协同肌。
+      </div>
+    </div>
+
+    <!-- Latissimus Dorsi -->
+    <div class="muscle-card animate-in">
+      <h3>背阔肌 Latissimus Dorsi</h3>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">起点 (Origin)</div>
+          <div>T7-T12棘突、胸腰筋膜、髂嵴后份、第9-12肋外面</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">止点 (Insertion)</div>
+          <div>肱骨小结节嵴（内侧唇）</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">神经支配 (Innervation)</div>
+          <div class="innervation-highlight">胸背神经 (C6-C8)</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">主要功能 (Primary Action)</div>
+          <div>肩关节内收、伸展、内旋</div>
+        </div>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>大圆肌（内收/内旋）、胸大肌（内收）、肱三头肌长头（伸展）
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>三角肌前束、胸大肌锁骨头
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>背阔肌是引体向上和划船的主动肌。注意它起于广泛的椎骨和骨盆，止于肱骨内侧——这个解剖关系解释了它能同时产生内收、伸展和内旋。
+      </div>
+    </div>
+
+    <!-- Deltoid -->
+    <div class="muscle-card animate-in">
+      <h3>三角肌 Deltoid</h3>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">起点 (Origin)</div>
+          <div>锁骨外侧1/3、肩峰、肩胛冈</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">止点 (Insertion)</div>
+          <div>肱骨三角肌粗隆（中段外侧）</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">神经支配 (Innervation)</div>
+          <div class="innervation-highlight">腋神经 (C5-C6)</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">主要功能 (Primary Action)</div>
+          <div>肩关节外展（前束/中束协同）、屈曲（前束）、伸展（后束）</div>
+        </div>
+      </div>
+      <div class="branch-list">
+        <span class="branch-tag">前束 Anterior：屈曲+内旋+水平内收</span>
+        <span class="branch-tag">中束 Lateral：外展</span>
+        <span class="branch-tag">后束 Posterior：伸展+外旋+水平外展</span>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>冈上肌（外展启动0-15°）、前束+胸大肌锁骨头（屈曲）、后束+背阔肌（伸展）
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>前束↔后束互相拮抗；中束外展时，胸大肌/背阔肌内收拮抗
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>腋神经损伤（如肩关节前脱位）会导致三角肌萎缩和肩外展无力。三角肌三个头的功能差异是常考点——前束屈曲、中束外展、后束伸展。
+      </div>
+    </div>
+
+    <!-- Biceps Brachii -->
+    <div class="muscle-card animate-in">
+      <h3>肱二头肌 Biceps Brachii</h3>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">起点 (Origin)</div>
+          <div><strong>长头：</strong>肩胛骨盂上结节<br><strong>短头：</strong>肩胛骨喙突</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">止点 (Insertion)</div>
+          <div>桡骨粗隆 + 前臂筋膜（通过二头肌腱膜）</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">神经支配 (Innervation)</div>
+          <div class="innervation-highlight">肌皮神经 (C5-C6)</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">主要功能 (Primary Action)</div>
+          <div>肘关节屈曲、前臂旋后、辅助肩屈曲</div>
+        </div>
+      </div>
+      <div class="branch-list">
+        <span class="branch-tag">长头：辅助肩屈曲+稳定盂肱关节</span>
+        <span class="branch-tag">短头：辅助肩内收</span>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>肱肌（肘屈曲）、肱桡肌（肘屈曲）、旋后肌（旋后）
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>肱三头肌（肘伸展）、旋前圆肌/旋前方肌（旋前）
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>肱二头肌是双关节肌——长头起于盂上结节（跨肩关节），短头起于喙突。这解释了它为何能辅助肩屈曲。肱二头肌腱反射测试（C5-C6）是神经学检查的一部分。
+      </div>
+    </div>
+
+    <!-- Triceps Brachii -->
+    <div class="muscle-card animate-in">
+      <h3>肱三头肌 Triceps Brachii</h3>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">起点 (Origin)</div>
+          <div><strong>长头：</strong>肩胛骨盂下结节<br><strong>外侧头：</strong>肱骨后面（桡神经沟外上方）<br><strong>内侧头：</strong>肱骨后面（桡神经沟内下方）</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">止点 (Insertion)</div>
+          <div>尺骨鹰嘴</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">神经支配 (Innervation)</div>
+          <div class="innervation-highlight">桡神经 (C7-C8)</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">主要功能 (Primary Action)</div>
+          <div>肘关节伸展（所有头）、肩关节伸展（仅长头）</div>
+        </div>
+      </div>
+      <div class="branch-list">
+        <span class="branch-tag">长头：肘伸展+肩伸展+肩内收</span>
+        <span class="branch-tag">外侧头：肘伸展</span>
+        <span class="branch-tag">内侧头：肘伸展（主要动力源）</span>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>肘肌（肘伸展）、背阔肌/大圆肌（肩伸展，仅长头）
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>肱二头肌、肱肌、肱桡肌（均为肘屈曲）
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>内侧头是肘伸展的主要动力源（即使在外侧头或长头损伤时，内侧头仍可完成伸展）。长头是唯一跨肩关节的头，因此能辅助肩伸展和内收。桡神经损伤会导致"垂腕"。
+      </div>
+    </div>
+
+    <!-- Trapezius -->
+    <div class="muscle-card animate-in">
+      <h3>斜方肌 Trapezius</h3>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">起点 (Origin)</div>
+          <div>枕外隆凸、项韧带、C1-T12棘突</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">止点 (Insertion)</div>
+          <div>锁骨外侧1/3、肩峰、肩胛冈</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">神经支配 (Innervation)</div>
+          <div class="innervation-highlight">副神经 CN XI + C3-C4感觉支</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">主要功能 (Primary Action)</div>
+          <div>肩胛骨运动（上提/下压/后缩/上旋）</div>
+        </div>
+      </div>
+      <div class="branch-list">
+        <span class="branch-tag">上束 Upper：上提肩胛骨+上旋</span>
+        <span class="branch-tag">中束 Middle：后缩肩胛骨</span>
+        <span class="branch-tag">下束 Lower：下压肩胛骨+上旋</span>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>肩胛提肌（上提）、菱形肌（后缩）、前锯肌（上旋）
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>上束↔下束互相拮抗（上提vs下压）；胸小肌/菱形肌（前引vs后缩）
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>副神经（CN XI）损伤会导致斜方肌瘫痪，表现为肩胛骨下垂、肩外展受限（超过90°时需要上旋）。上束和下束协同产生肩胛骨上旋，这对过头运动（投掷、游泳）至关重要。
+      </div>
+    </div>
+
+    <!-- Rotator Cuff -->
+    <div class="muscle-card animate-in">
+      <h3>肩袖四肌 Rotator Cuff (SITS)</h3>
+      <p>肩袖由四块肌肉组成，它们的肌腱共同形成"肌腱袖"包裹肩关节，提供动态稳定性。记忆口诀：<strong>SITS</strong> = Supraspinatus, Infraspinatus, Teres Minor, Subscapularis。</p>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">冈上肌 Supraspinatus</div>
+          <div><strong>起点：</strong>冈上窝<br><strong>止点：</strong>肱骨大结节上部<br><strong>神经：</strong>肩胛上神经 (C5-C6)<br><strong>功能：</strong>肩外展启动（0-15°）</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">冈下肌 Infraspinatus</div>
+          <div><strong>起点：</strong>冈下窝<br><strong>止点：</strong>肱骨大结节中部<br><strong>神经：</strong>肩胛上神经 (C5-C6)<br><strong>功能：</strong>肩外旋</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">小圆肌 Teres Minor</div>
+          <div><strong>起点：</strong>肩胛骨外侧缘上2/3<br><strong>止点：</strong>肱骨大结节下部<br><strong>神经：</strong>腋神经 (C5-C6)<br><strong>功能：</strong>肩外旋</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">肩胛下肌 Subscapularis</div>
+          <div><strong>起点：</strong>肩胛下窝<br><strong>止点：</strong>肱骨小结节<br><strong>神经：</strong>肩胛下神经 (C5-C6)<br><strong>功能：</strong>肩内旋</div>
+        </div>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>冈上肌启动外展→三角肌中束接续；冈下肌+小圆肌协同外旋
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>肩胛下肌（内旋）↔冈下肌+小圆肌（外旋）
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>冈上肌是最常受伤的肩袖肌肉（占肩袖撕裂的80%以上）。肩袖的核心功能是<strong>动态稳定</strong>——将肱骨头压向关节盂。冈上肌和冈下肌共享肩胛上神经，小圆肌由腋神经支配（与三角肌相同）。
+      </div>
+    </div>
+
+    <!-- ==================== LOWER BODY ==================== -->
+    <div class="muscle-group-header animate-in">
+      <span class="icon">🦵</span>
+      <div>
+        <h2 style="margin:0;">下肢肌群 (Lower Body Muscles)</h2>
+        <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">大腿前侧/后侧、臀部、小腿、髋部</p>
+      </div>
+    </div>
+
+    <!-- Quadriceps -->
+    <div class="muscle-card animate-in">
+      <h3>股四头肌 Quadriceps Femoris</h3>
+      <p>由四块肌肉组成，是人体最强有力的肌群之一，对奔跑、跳跃、蹲起至关重要。</p>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">股直肌 Rectus Femoris</div>
+          <div><strong>起点：</strong>髂前下棘（AIIS）<br><strong>止点：</strong>经髌韧带→胫骨粗隆<br><strong>功能：</strong>伸膝+屈髋（双关节肌）</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">股外侧肌 Vastus Lateralis</div>
+          <div><strong>起点：</strong>股骨大转子外侧+外侧肌间隔<br><strong>止点：</strong>经髌韧带→胫骨粗隆<br><strong>功能：</strong>伸膝</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">股内侧肌 Vastus Medialis</div>
+          <div><strong>起点：</strong>股骨转子间线内侧+内侧肌间隔<br><strong>止点：</strong>经髌韧带→胫骨粗隆<br><strong>功能：</strong>伸膝（VMO维持髌骨轨迹）</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">股中间肌 Vastus Intermedius</div>
+          <div><strong>起点：</strong>股骨体前面和外侧面<br><strong>止点：</strong>经髌韧带→胫骨粗隆<br><strong>功能：</strong>伸膝</div>
+        </div>
+      </div>
+      <div class="innervation-highlight" style="text-align:center;margin:0.75rem 0;">
+        <strong>共同神经支配：股神经 (L2-L4)</strong>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>臀大肌（伸髋）、腘绳肌（伸髋）
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>腘绳肌（膝屈曲）、髂腰肌（屈髋）
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>股直肌是股四头肌中唯一的双关节肌（跨髋和膝），这使它在深蹲底部特别重要——它既能伸膝又能辅助屈髋。VMO（股内侧肌斜头）对髌骨稳定至关重要，VMO无力是髌股疼痛综合征的常见原因。
+      </div>
+    </div>
+
+    <!-- Hamstrings -->
+    <div class="muscle-card animate-in">
+      <h3>腘绳肌 Hamstrings</h3>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">股二头肌 Biceps Femoris</div>
+          <div><strong>长头起点：</strong>坐骨结节外侧<br><strong>短头起点：</strong>股骨粗线外侧唇<br><strong>止点：</strong>腓骨头+胫骨外侧髁<br><strong>神经：</strong>长头-坐骨神经胫骨支(L5-S2)，短头-腓总神经(L5-S2)</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">半腱肌 Semitendinosus</div>
+          <div><strong>起点：</strong>坐骨结节内侧<br><strong>止点：</strong>胫骨粗隆内侧（鹅足区）<br><strong>神经：</strong>坐骨神经胫骨支 (L5-S2)</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">半膜肌 Semimembranosus</div>
+          <div><strong>起点：</strong>坐骨结节外上部<br><strong>止点：</strong>胫骨内侧髁后面<br><strong>神经：</strong>坐骨神经胫骨支 (L5-S2)</div>
+        </div>
+      </div>
+      <div class="innervation-highlight" style="text-align:center;margin:0.75rem 0;">
+        <strong>共同功能：膝关节屈曲 + 髋关节伸展（双关节肌）</strong>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>股二头肌短头仅作用于膝（单关节），半腱肌+半膜肌协同内旋（膝屈曲位）
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>股四头肌（膝伸展）、髂腰肌（屈髋）
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>腘绳肌是双关节肌，在跑步摆动末期减速小腿前摆（离心收缩）。腘绳肌拉伤是短跑运动员最常见的损伤。股二头肌短头的神经支配不同（腓总神经vs胫骨支），这是一个容易被忽视的考点。
+      </div>
+    </div>
+
+    <!-- Gluteus Maximus -->
+    <div class="muscle-card animate-in">
+      <h3>臀大肌 Gluteus Maximus</h3>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">起点 (Origin)</div>
+          <div>髂骨外面（髂后线后方）、骶骨和尾骨后面、骶结节韧带</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">止点 (Insertion)</div>
+          <div>髂胫束（上部纤维）+ 股骨臀肌粗隆（下部深层纤维）</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">神经支配 (Innervation)</div>
+          <div class="innervation-highlight">臀下神经 (L5-S2)</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">主要功能 (Primary Action)</div>
+          <div>髋关节伸展、外旋；上部纤维辅助外展，下部纤维辅助内收</div>
+        </div>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>腘绳肌（伸髋）、大收肌（伸髋+内收）、臀中肌/臀小肌（稳定骨盆）
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>髂腰肌（屈髋）、股直肌（屈髋）
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>臀大肌是人体最大的肌肉，是爬楼梯和从坐姿站起的主要动力源。臀大肌上部纤维通过髂胫束作用，在站立时帮助稳定膝关节。臀下神经损伤会导致" Trendelenburg征"（行走时骨盆向对侧倾斜）。
+      </div>
+    </div>
+
+    <!-- Gastrocnemius vs Soleus -->
+    <div class="comparison-grid animate-in">
+      <div class="vs-card">
+        <h4>腓肠肌 Gastrocnemius</h4>
+        <p><strong>起点：</strong>股骨内侧髁+外侧髁</p>
+        <p><strong>止点：</strong>跟骨（经跟腱）</p>
+        <p><strong>神经：</strong>胫神经 (S1-S2)</p>
+        <p><strong>类型：</strong>双关节肌</p>
+        <p><strong>功能：</strong>跖屈+膝屈曲</p>
+        <p><strong>纤维：</strong>快肌为主（II型）</p>
+        <p><strong>用途：</strong>跳跃、冲刺爆发力</p>
+      </div>
+      <div class="vs-card">
+        <h4>比目鱼肌 Soleus</h4>
+        <p><strong>起点：</strong>胫骨和腓骨后面</p>
+        <p><strong>止点：</strong>跟骨（经跟腱）</p>
+        <p><strong>神经：</strong>胫神经 (S1-S2)</p>
+        <p><strong>类型：</strong>单关节肌</p>
+        <p><strong>功能：</strong>仅跖屈</p>
+        <p><strong>纤维：</strong>慢肌为主（I型）</p>
+        <p><strong>用途：</strong>站立、耐力活动</p>
+      </div>
+    </div>
+    <div class="synergy-box animate-in">
+      <strong>协同肌：</strong>胫骨后肌（跖屈+内翻）、趾长屈肌（跖屈）
+    </div>
+    <div class="antagonist-box animate-in">
+      <strong>拮抗肌：</strong>胫骨前肌（背屈）
+    </div>
+    <div class="exam-tip animate-in">
+      <strong>高频考点：</strong>膝关节屈曲位做跖屈（如坐姿提踵）主要激活比目鱼肌（腓肠肌被缩短），膝伸展位做跖屈（如站姿提踵）同时激活腓肠肌和比目鱼肌。这直接影响训练动作的选择。
+    </div>
+
+    <!-- Iliopsoas -->
+    <div class="muscle-card animate-in">
+      <h3>髂腰肌 Iliopsoas</h3>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">髂肌 Iliacus</div>
+          <div><strong>起点：</strong>髂窝<br><strong>止点：</strong>股骨小转子</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">腰大肌 Psoas Major</div>
+          <div><strong>起点：</strong>T12-L5椎体侧面和横突<br><strong>止点：</strong>股骨小转子</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">神经支配 (Innervation)</div>
+          <div class="innervation-highlight">腰丛分支 (L1-L3) + 股神经 (L2-L4)</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">主要功能 (Primary Action)</div>
+          <div>髋关节屈曲（最强力的屈髋肌）、躯干前屈</div>
+        </div>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>股直肌（屈髋）、缝匠肌（屈髋+外旋）、阔筋膜张肌（屈髋）
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>臀大肌（伸髋）、腘绳肌（伸髋）
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>髂腰肌是维持直立姿势的关键肌肉。长期久坐会导致髂腰肌缩短，进而导致骨盆前倾和腰椎过度前凸。Thomas测试可用于评估髂腰肌柔韧性。腰大肌起于腰椎，这解释了为什么髋屈曲挛缩会导致腰痛。
+      </div>
+    </div>
+
+    <!-- Adductors -->
+    <div class="muscle-card animate-in">
+      <h3>内收肌群 Adductors</h3>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">大收肌 Adductor Magnus</div>
+          <div><strong>起点：</strong>耻骨下支+坐骨支<br><strong>止点：</strong>股骨粗线内侧唇+内收肌结节<br><strong>神经：</strong>闭孔神经后支 (L2-L4) + 坐骨神经胫骨支（后部）</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">长收肌 Adductor Longus</div>
+          <div><strong>起点：</strong>耻骨体前面<br><strong>止点：</strong>股骨粗线内侧唇<br><strong>神经：</strong>闭孔神经前支 (L2-L4)</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">短收肌 Adductor Brevis</div>
+          <div><strong>起点：</strong>耻骨下支外面<br><strong>止点：</strong>股骨粗线上部<br><strong>神经：</strong>闭孔神经前支 (L2-L4)</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">股薄肌 Gracilis</div>
+          <div><strong>起点：</strong>耻骨体和耻骨下支<br><strong>止点：</strong>胫骨粗隆内侧（鹅足区）<br><strong>神经：</strong>闭孔神经前支 (L2-L4)</div>
+        </div>
+      </div>
+      <div class="innervation-highlight" style="text-align:center;margin:0.75rem 0;">
+        <strong>共同功能：髋关节内收、辅助屈髋和膝屈曲（股薄肌为双关节肌）</strong>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>臀中肌/臀小肌（稳定骨盆）、耻骨肌（内收+屈髋）
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>臀中肌/臀小肌（外展）、阔筋膜张肌（外展）
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>大收肌有两个神经支配（闭孔神经后支+坐骨神经胫骨支），这是因为大收肌的后部（坐骨部）由坐骨神经支配。内收肌拉伤（"腹股沟拉伤"）在足球和冰球运动员中很常见。
+      </div>
+    </div>
+
+    <!-- ==================== CORE ==================== -->
+    <div class="muscle-group-header animate-in">
+      <span class="icon">🎯</span>
+      <div>
+        <h2 style="margin:0;">核心肌群 (Core Muscles)</h2>
+        <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">腹部、背部、深层稳定肌</p>
+      </div>
+    </div>
+
+    <!-- Rectus Abdominis -->
+    <div class="muscle-card animate-in">
+      <h3>腹直肌 Rectus Abdominis</h3>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">起点 (Origin)</div>
+          <div>耻骨嵴和耻骨联合</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">止点 (Insertion)</div>
+          <div>剑突前面和第5-7肋软骨外面</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">神经支配 (Innervation)</div>
+          <div class="innervation-highlight">肋间神经 (T7-T12)</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">主要功能 (Primary Action)</div>
+          <div>脊柱屈曲（躯干前屈）、骨盆后倾、增加腹内压</div>
+        </div>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>腹外斜肌（脊柱屈曲+旋转）、腹内斜肌
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>竖脊肌（脊柱伸展）、多裂肌
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>腹直肌被3-4条腱划（tendinous inscriptions）分隔，这就是"六块腹肌"的解剖基础。腹直肌的主要功能是脊柱屈曲，不是"核心稳定"——核心稳定主要靠腹横肌和多裂肌。
+      </div>
+    </div>
+
+    <!-- Obliques -->
+    <div class="muscle-card animate-in">
+      <h3>腹外斜肌与腹内斜肌 External & Internal Obliques</h3>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">腹外斜肌 External Oblique</div>
+          <div><strong>起点：</strong>第5-12肋外面<br><strong>止点：</strong>髂嵴外侧半、腹白线、耻骨结节<br><strong>神经：</strong>肋间神经 (T7-T12)<br><strong>功能：</strong>对侧旋转、同侧侧屈、脊柱屈曲</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">腹内斜肌 Internal Oblique</div>
+          <div><strong>起点：</strong>胸腰筋膜、髂嵴前2/3、腹股沟韧带外侧2/3<br><strong>止点：</strong>第10-12肋下面、腹白线、耻骨嵴<br><strong>神经：</strong>肋间神经 (T7-T12) + 髂腹下神经 (T12-L1) + 髂腹股沟神经 (L1)<br><strong>功能：</strong>同侧旋转、同侧侧屈、脊柱屈曲</div>
+        </div>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>腹外斜肌和腹内斜肌对侧协同产生旋转（如：右腹外斜肌+左腹内斜肌→躯干左转）
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>对侧斜肌互相拮抗；竖脊肌（伸展）
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>腹外斜肌的纤维方向是从外上到内下（"手插口袋"方向），腹内斜肌是从外下到内上（垂直方向）。两者交叉排列形成"X"型结构，增强躯干旋转力量。伐木动作（wood chop）是训练斜肌的经典动作。
+      </div>
+    </div>
+
+    <!-- Erector Spinae -->
+    <div class="muscle-card animate-in">
+      <h3>竖脊肌 Erector Spinae</h3>
+      <p>竖脊肌是脊柱后方最大的肌群，由三列肌肉组成（由外到内）：</p>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">髂肋肌 Iliocostalis（最外列）</div>
+          <div><strong>起点：</strong>髂嵴后份、骶骨后面<br><strong>止点：</strong>肋骨角（颈/胸/腰段）<br><strong>神经：</strong>脊神经后支</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">最长肌 Longissimus（中间列）</div>
+          <div><strong>起点：</strong>横突（胸/腰段）<br><strong>止点：</strong>横突、乳突（颞骨）<br><strong>神经：</strong>脊神经后支</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">棘肌 Spinalis（最内列）</div>
+          <div><strong>起点：</strong>棘突<br><strong>止点：</strong>棘突<br><strong>神经：</strong>脊神经后支</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">共同功能</div>
+          <div>脊柱伸展、同侧侧屈、维持直立姿势、离心控制脊柱屈曲</div>
+        </div>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>多裂肌（节段稳定）、半棘肌（伸展+旋转）、臀大肌（伸髋）
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>腹直肌（屈曲）、腹外/内斜肌（屈曲+旋转）
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>竖脊肌在硬拉和深蹲中做等长收缩以维持脊柱中立位。竖脊肌的主要功能不是"主动伸展"，而是<strong>离心控制</strong>脊柱屈曲（防止弯腰时脊柱失控）。脊神经后支支配竖脊肌（不是前支）。
+      </div>
+    </div>
+
+    <!-- Transverse Abdominis -->
+    <div class="muscle-card animate-in">
+      <h3>腹横肌 Transverse Abdominis</h3>
+      <div class="muscle-detail-grid">
+        <div class="muscle-detail-item">
+          <div class="label">起点 (Origin)</div>
+          <div>髂嵴内侧、腹股沟韧带外侧1/3、胸腰筋膜、第7-12肋软骨内面</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">止点 (Insertion)</div>
+          <div>腹白线、耻骨嵴</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">神经支配 (Innervation)</div>
+          <div class="innervation-highlight">肋间神经 (T7-T12) + 髂腹下神经 (T12-L1)</div>
+        </div>
+        <div class="muscle-detail-item">
+          <div class="label">主要功能 (Primary Action)</div>
+          <div>增加腹内压、稳定腰椎和骨盆（核心稳定的核心）</div>
+        </div>
+      </div>
+      <div class="synergy-box">
+        <strong>协同肌：</strong>多裂肌（腰椎节段稳定）、盆底肌群（共同维持腹内压）、膈肌（腹内压的上界）
+      </div>
+      <div class="antagonist-box">
+        <strong>拮抗肌：</strong>无直接拮抗肌（其功能是稳定而非运动）
+      </div>
+      <div class="exam-tip animate-in">
+        <strong>高频考点：</strong>腹横肌是<strong>核心稳定的基石</strong>，位于腹壁最深层，纤维水平走向。它的收缩先于四肢运动（预激活机制），为脊柱提供"天然腰带"效应。腹横肌无力与腰痛密切相关。训练重点是低负荷的耐力训练，不是最大力量。
+      </div>
+    </div>
+
+    <!-- ==================== QUIZ SECTION ==================== -->
+    <div class="muscle-group-header animate-in">
+      <span class="icon">📝</span>
+      <div>
+        <h2 style="margin:0;">知识检测 Knowledge Check</h2>
+        <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">8道高频模拟题，检验你的掌握程度</p>
+      </div>
+    </div>
+
+    <!-- Quiz 1 -->
+    <div class="quiz-widget" data-correct="C" data-explanation="冈上肌由肩胛上神经支配，是肩袖四肌中最常受伤的肌肉，其肌腱在肩峰下间隙容易受到撞击。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">1. 肩袖四肌中，最常发生肌腱撕裂的肌肉是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 冈下肌</button></li>
+        <li><button class="quiz-option" data-value="B">B. 小圆肌</button></li>
+        <li><button class="quiz-option" data-value="C">C. 冈上肌</button></li>
+        <li><button class="quiz-option" data-value="D">D. 肩胛下肌</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- Quiz 2 -->
+    <div class="quiz-widget" data-correct="B" data-explanation="副神经（CN XI）支配斜方肌。副神经损伤会导致斜方肌瘫痪，表现为肩胛骨下垂、肩外展超过90°受限。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">2. 支配斜方肌的脑神经是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 面神经 (CN VII)</button></li>
+        <li><button class="quiz-option" data-value="B">B. 副神经 (CN XI)</button></li>
+        <li><button class="quiz-option" data-value="C">C. 舌下神经 (CN XII)</button></li>
+        <li><button class="quiz-option" data-value="D">D. 迷走神经 (CN X)</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- Quiz 3 -->
+    <div class="quiz-widget" data-correct="D" data-explanation="股直肌是股四头肌中唯一的双关节肌，起于髂前下棘（跨髋关节），止于胫骨粗隆（跨膝关节），因此能同时屈髋和伸膝。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">3. 股四头肌中，唯一跨越髋关节的肌肉是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 股外侧肌</button></li>
+        <li><button class="quiz-option" data-value="B">B. 股内侧肌</button></li>
+        <li><button class="quiz-option" data-value="C">C. 股中间肌</button></li>
+        <li><button class="quiz-option" data-value="D">D. 股直肌</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- Quiz 4 -->
+    <div class="quiz-widget" data-correct="A" data-explanation="胫神经损伤会导致跖屈无力和足底感觉丧失，表现为"钩状足"（calcaneus foot）。腓总神经损伤才导致"垂腕"（足下垂）。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">4. 胫神经损伤最可能导致以下哪种运动功能障碍？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 跖屈无力（无法踮脚）</button></li>
+        <li><button class="quiz-option" data-value="B">B. 背屈无力（足下垂）</button></li>
+        <li><button class="quiz-option" data-value="C">C. 膝伸展无力</button></li>
+        <li><button class="quiz-option" data-value="D">D. 髋屈曲无力</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- Quiz 5 -->
+    <div class="quiz-widget" data-correct="C" data-explanation="胸大肌由胸外侧神经(C5-C7)和胸内侧神经(C8-T1)共同支配。肌皮神经支配肱二头肌，腋神经支配三角肌。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">5. 胸大肌的神经支配来自？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 肌皮神经</button></li>
+        <li><button class="quiz-option" data-value="B">B. 腋神经</button></li>
+        <li><button class="quiz-option" data-value="C">C. 胸外侧神经和胸内侧神经</button></li>
+        <li><button class="quiz-option" data-value="D">D. 桡神经</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- Quiz 6 -->
+    <div class="quiz-widget" data-correct="B" data-explanation="坐姿提踵时膝关节屈曲，腓肠肌处于缩短状态（主动不足），因此主要由比目鱼肌发力。站姿提踵时膝伸直，腓肠肌充分拉长，两者协同发力。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">6. 坐姿提踵主要训练的是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 腓肠肌</button></li>
+        <li><button class="quiz-option" data-value="B">B. 比目鱼肌</button></li>
+        <li><button class="quiz-option" data-value="C">C. 胫骨前肌</button></li>
+        <li><button class="quiz-option" data-value="D">D. 股二头肌</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- Quiz 7 -->
+    <div class="quiz-widget" data-correct="A" data-explanation="腹横肌位于腹壁最深层，纤维水平走向，其主要功能是增加腹内压以稳定腰椎。它在四肢运动前会预激活，为脊柱提供稳定。腹直肌位于最浅层。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">7. 腹壁肌肉中，位于最深层且主要负责核心稳定的是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 腹横肌</button></li>
+        <li><button class="quiz-option" data-value="B">B. 腹直肌</button></li>
+        <li><button class="quiz-option" data-value="C">C. 腹外斜肌</button></li>
+        <li><button class="quiz-option" data-value="D">D. 腹内斜肌</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- Quiz 8 -->
+    <div class="quiz-widget" data-correct="D" data-explanation="大收肌具有双重神经支配：前部由闭孔神经后支支配，后部（坐骨部）由坐骨神经胫骨支支配。这是大收肌独特的解剖特征。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">8. 以下哪块肌肉接受双重神经支配？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 股直肌</button></li>
+        <li><button class="quiz-option" data-value="B">B. 半腱肌</button></li>
+        <li><button class="quiz-option" data-value="C">C. 臀大肌</button></li>
+        <li><button class="quiz-option" data-value="D">D. 大收肌</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== RELATED KNOWLEDGE ==================== -->
+    <div class="card card-accent animate-in" style="margin-top:2rem;">
+      <h3>📚 关联知识 (Related Knowledge)</h3>
+      <p>肌肉解剖知识与其他CSCS考试领域密切相关：</p>
+      <div style="margin-top:1rem;">
+        <a href="0001-cscs-overview.html" class="related-lesson">01 考试总览 — 科学基础板块概述</a>
+        <a href="0003-resistance-training.html" class="related-lesson">03 抗阻训练 — 动作选择与肌肉功能</a>
+        <a href="0007-testing-evaluation.html" class="related-lesson">07 测试评估 — 肌力测试方法</a>
+        <a href="0008-injury-prevention.html" class="related-lesson">08 损伤预防 — 肌肉拉伤机制</a>
+        <a href="0004-cardiovascular.html" class="related-lesson">04 心血管训练 — 肌肉纤维类型</a>
+        <a href="0006-sport-psychology.html" class="related-lesson">06 运动心理 — 动作学习与控制</a>
+      </div>
+      <div class="exam-tip" style="margin-top:1rem;">
+        <strong>备考建议：</strong>肌肉解剖是理解训练原理的基础。建议将本课内容与抗阻训练课（Lesson 03）对照学习——先理解肌肉的起止点和功能，再学习如何在训练中应用这些知识。
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="0010-exam-practice.html">← 上一课</a>
+      <a href="../index.html">返回首页</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>

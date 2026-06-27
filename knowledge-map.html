@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识图谱 — NSCA-CSCS 学习路线</title>
+  <meta name="description" content="NSCA-CSCS知识图谱，可视化展示10节课程的关联关系，帮助理解记忆。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <style>
+    body { background: var(--bg); }
+
+    .km-hero {
+      text-align: center;
+      padding: 5rem 2rem 3rem;
+      background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .km-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 40%, rgba(59,130,246,0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 60%, rgba(139,92,246,0.06) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-2%, 2%) rotate(1deg); }
+    }
+
+    .km-hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      position: relative;
+      background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .km-hero .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    /* Domain Legend */
+    .km-legend {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 1.5rem 2rem;
+      margin: 0 auto;
+      max-width: 800px;
+    }
+
+    .km-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .km-legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .km-legend-dot.science { background: #3b82f6; color: #3b82f6; }
+    .km-legend-dot.design { background: #10b981; color: #10b981; }
+    .km-legend-dot.testing { background: #f59e0b; color: #f59e0b; }
+    .km-legend-dot.management { background: #8b5cf6; color: #8b5cf6; }
+
+    /* Knowledge Flow */
+    .km-flow {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Domain Section */
+    .km-domain {
+      margin-bottom: 3rem;
+    }
+
+    .km-domain-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .km-domain-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .km-domain-icon.science { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .km-domain-icon.design { background: linear-gradient(135deg, #10b981, #059669); }
+    .km-domain-icon.testing { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .km-domain-icon.management { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+
+    .km-domain-info h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--text);
+    }
+
+    .km-domain-info .domain-weight {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Lesson Cards Row */
+    .km-lessons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .km-lesson-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+    }
+
+    .km-lesson-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-radius: 20px 20px 0 0;
+      transition: height 0.3s ease;
+    }
+
+    .km-lesson-card:hover::before {
+      height: 6px;
+    }
+
+    .km-lesson-card.science::before { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+    .km-lesson-card.design::before { background: linear-gradient(90deg, #10b981, #34d399); }
+    .km-lesson-card.testing::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .km-lesson-card.management::before { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+
+    .km-lesson-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      border-color: transparent;
+    }
+
+    .km-lesson-card.science:hover { box-shadow: 0 20px 40px rgba(59,130,246,0.15); }
+    .km-lesson-card.design:hover { box-shadow: 0 20px 40px rgba(16,185,129,0.15); }
+    .km-lesson-card.testing:hover { box-shadow: 0 20px 40px rgba(245,158,11,0.15); }
+    .km-lesson-card.management:hover { box-shadow: 0 20px 40px rgba(139,92,246,0.15); }
+
+    .km-lesson-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .km-lesson-card.science .km-lesson-num { color: #3b82f6; }
+    .km-lesson-card.design .km-lesson-num { color: #10b981; }
+    .km-lesson-card.testing .km-lesson-num { color: #f59e0b; }
+    .km-lesson-card.management .km-lesson-num { color: #8b5cf6; }
+
+    .km-lesson-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .km-lesson-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .km-lesson-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .km-lesson-tag {
+      font-size: 0.7rem;
+      padding: 0.25em 0.6em;
+      border-radius: 100px;
+      background: var(--bg-alt);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Arrow connector between lessons */
+    .km-arrow-row {
+      display: flex;
+      justify-content: center;
+      padding: 1rem 0;
+    }
+
+    .km-arrow {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-light);
+      font-size: 0.85rem;
+    }
+
+    .km-arrow svg {
+      width: 24px;
+      height: 24px;
+      opacity: 0.5;
+    }
+
+    /* Connection Hub */
+    .km-connections {
+      max-width: 1100px;
+      margin: 2rem auto 3rem;
+      padding: 0 1.5rem;
+    }
+
+    .km-conn-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    .km-conn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .km-conn-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .km-conn-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .km-conn-card .conn-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .km-conn-card .conn-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .km-conn-card .conn-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .km-conn-card .conn-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .km-conn-card .conn-body strong {
+      color: var(--accent);
+    }
+
+    .km-conn-card .conn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      transition: gap 0.2s ease;
+    }
+
+    .km-conn-card .conn-link:hover {
+      gap: 0.5rem;
+    }
+
+    /* Learning Paths */
+    .km-paths {
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+      padding: 0 1.5rem;
+    }
+
+    .km-paths-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .km-paths-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .km-path-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .km-path-card::after {
+      content: '→';
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 1.2rem;
+      color: var(--text-light);
+      transition: all 0.3s ease;
+    }
+
+    .km-path-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+    }
+
+    .km-path-card:hover::after {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .km-path-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .km-path-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .km-path-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .km-path-lessons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .km-path-tag {
+      font-size: 0.7rem;
+      padding: 0.2em 0.5em;
+      border-radius: 100px;
+      background: var(--bg-alt);
+      color: var(--text-muted);
+    }
+
+    /* Quick Ref */
+    .km-quickref {
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+      padding: 0 1.5rem;
+    }
+
+    .km-quickref-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .km-quickref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .km-quickref-card {
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+
+    .km-quickref-card:hover {
+      border-style: solid;
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .km-quickref-card .qr-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .km-quickref-card .qr-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .km-hero h1 { font-size: 2rem; }
+      .km-lessons { grid-template-columns: 1fr; }
+      .km-conn-grid { grid-template-columns: 1fr; }
+      .km-paths-grid { grid-template-columns: 1fr; }
+      .km-quickref-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Dark mode enhancements */
+    @media (prefers-color-scheme: dark) {
+      .km-lesson-card:hover {
+        background: var(--bg-card);
+      }
+      .km-conn-card:hover {
+        background: var(--bg-card);
+      }
+      .km-path-card:hover {
+        background: var(--bg-card);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="km-hero">
+    <h1>知识图谱</h1>
+    <p class="subtitle">NSCA-CSCS 四大领域 × 10节课程 — 知识关联可视化</p>
+  </div>
+
+  <div class="km-legend">
+    <div class="km-legend-item">
+      <div class="km-legend-dot science"></div>
+      <span>科学基础 (33%)</span>
+    </div>
+    <div class="km-legend-item">
+      <div class="km-legend-dot design"></div>
+      <span>训练方案设计 (33%)</span>
+    </div>
+    <div class="km-legend-item">
+      <div class="km-legend-dot testing"></div>
+      <span>测试评估 (22%)</span>
+    </div>
+    <div class="km-legend-item">
+      <div class="km-legend-dot management"></div>
+      <span>组织管理 (12%)</span>
+    </div>
+  </div>
+
+  <div class="km-flow">
+    <!-- 训练方案设计 Domain -->
+    <div class="km-domain">
+      <div class="km-domain-header">
+        <div class="km-domain-icon design">📋</div>
+        <div class="km-domain-info">
+          <h2>训练方案设计</h2>
+          <div class="domain-weight">占考试权重 33%</div>
+        </div>
+      </div>
+      <div class="km-lessons">
+        <a href="lessons/0001-cscs-overview.html" class="km-lesson-card design">
+          <div class="km-lesson-num">Lesson 01</div>
+          <div class="km-lesson-title">CSCS 考试总览</div>
+          <div class="km-lesson-desc">理解考试结构、四大领域权重，制定高效备考策略</div>
+          <div class="km-lesson-tags">
+            <span class="km-lesson-tag">考试结构</span>
+            <span class="km-lesson-tag">备考计划</span>
+            <span class="km-lesson-tag">时间管理</span>
+          </div>
+        </a>
+        <a href="lessons/0002-program-design.html" class="km-lesson-card design">
+          <div class="km-lesson-num">Lesson 02</div>
+          <div class="km-lesson-title">训练方案设计</div>
+          <div class="km-lesson-desc">掌握训练变量、周期化原则、运动员训练阶段划分</div>
+          <div class="km-lesson-tags">
+            <span class="km-lesson-tag">训练变量</span>
+            <span class="km-lesson-tag">周期化</span>
+            <span class="km-lesson-tag">训练原则</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 科学基础 Domain -->
+    <div class="km-domain">
+      <div class="km-domain-header">
+        <div class="km-domain-icon science">🔬</div>
+        <div class="km-domain-info">
+          <h2>科学基础</h2>
+          <div class="domain-weight">占考试权重 33%</div>
+        </div>
+      </div>
+      <div class="km-lessons">
+        <a href="lessons/0003-resistance-training.html" class="km-lesson-card science">
+          <div class="km-lesson-num">Lesson 03</div>
+          <div class="km-lesson-title">力量训练技术</div>
+          <div class="km-lesson-desc">肌肉收缩类型、训练动作分类、增强式训练与SAQ训练</div>
+          <div class="km-lesson-tags">
+            <span class="km-lesson-tag">肌肉收缩</span>
+            <span class="km-lesson-tag">SSC原理</span>
+            <span class="km-lesson-tag">OKC/CKC</span>
+          </div>
+        </a>
+        <a href="lessons/0004-cardiovascular.html" class="km-lesson-card science">
+          <div class="km-lesson-num">Lesson 04</div>
+          <div class="km-lesson-title">心血管与呼吸系统</div>
+          <div class="km-lesson-desc">三大能量系统、心率训练区间、有氧与无氧训练适应</div>
+          <div class="km-lesson-tags">
+            <span class="km-lesson-tag">能量系统</span>
+            <span class="km-lesson-tag">心率区间</span>
+            <span class="km-lesson-tag">肌纤维类型</span>
+          </div>
+        </a>
+        <a href="lessons/0005-nutrition.html" class="km-lesson-card science">
+          <div class="km-lesson-num">Lesson 05</div>
+          <div class="km-lesson-title">运动营养与补剂</div>
+          <div class="km-lesson-desc">宏量营养素、营养时机、水分补充、运动补剂评估</div>
+          <div class="km-lesson-tags">
+            <span class="km-lesson-tag">蛋白质</span>
+            <span class="km-lesson-tag">碳水时机</span>
+            <span class="km-lesson-tag">补剂等级</span>
+          </div>
+        </a>
+        <a href="lessons/0006-sport-psychology.html" class="km-lesson-card science">
+          <div class="km-lesson-num">Lesson 06</div>
+          <div class="km-lesson-title">运动心理学</div>
+          <div class="km-lesson-desc">动机理论、目标设定、心理技能训练、唤醒调节</div>
+          <div class="km-lesson-tags">
+            <span class="km-lesson-tag">SDT理论</span>
+            <span class="km-lesson-tag">SMART目标</span>
+            <span class="km-lesson-tag">倒U型假说</span>
+          </div>
+        </a>
+        <a href="lessons/0008-injury-prevention.html" class="km-lesson-card science">
+          <div class="km-lesson-num">Lesson 08</div>
+          <div class="km-lesson-title">损伤预防与康复</div>
+          <div class="km-lesson-desc">损伤机制、风险因素、康复原则、重返训练策略</div>
+          <div class="km-lesson-tags">
+            <span class="km-lesson-tag">PEACE&LOVE</span>
+            <span class="km-lesson-tag">ACWR</span>
+            <span class="km-lesson-tag">重返训练</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 测试评估 Domain -->
+    <div class="km-domain">
+      <div class="km-domain-header">
+        <div class="km-domain-icon testing">📊</div>
+        <div class="km-domain-info">
+          <h2>测试评估</h2>
+          <div class="domain-weight">占考试权重 22%</div>
+        </div>
+      </div>
+      <div class="km-lessons">
+        <a href="lessons/0007-testing-evaluation.html" class="km-lesson-card testing">
+          <div class="km-lesson-num">Lesson 07</div>
+          <div class="km-lesson-title">体能测试与评估</div>
+          <div class="km-lesson-desc">测试原则、力量测试、心肺测试、身体成分评估</div>
+          <div class="km-lesson-tags">
+            <span class="km-lesson-tag">RM预测</span>
+            <span class="km-lesson-tag">FMS</span>
+            <span class="km-lesson-tag">亚极量测试</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 组织管理 Domain -->
+    <div class="km-domain">
+      <div class="km-domain-header">
+        <div class="km-domain-icon management">👥</div>
+        <div class="km-domain-info">
+          <h2>组织管理 + 特殊人群</h2>
+          <div class="domain-weight">占考试权重 12%</div>
+        </div>
+      </div>
+      <div class="km-lessons">
+        <a href="lessons/0009-special-populations.html" class="km-lesson-card management">
+          <div class="km-lesson-num">Lesson 09</div>
+          <div class="km-lesson-title">特殊人群与运动专项</div>
+          <div class="km-lesson-desc">青少年、女性运动员、老年运动员；运动专项体能需求</div>
+          <div class="km-lesson-tags">
+            <span class="km-lesson-tag">LTAD模型</span>
+            <span class="km-lesson-tag">三联征</span>
+            <span class="km-lesson-tag">ACL预防</span>
+          </div>
+        </a>
+        <a href="lessons/0010-exam-practice.html" class="km-lesson-card" style="border: 2px solid var(--accent);">
+          <div class="km-lesson-num" style="color: var(--accent);">Lesson 10 · FINAL</div>
+          <div class="km-lesson-title">模拟考试与综合复习</div>
+          <div class="km-lesson-desc">50题综合模拟考试 + 全领域复习 + 考试策略</div>
+          <div class="km-lesson-tags">
+            <span class="km-lesson-tag">50题模拟</span>
+            <span class="km-lesson-tag">分领域评分</span>
+            <span class="km-lesson-tag">错题回顾</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Connections -->
+  <div class="km-connections">
+    <h2 class="km-conn-title">核心知识关联</h2>
+    <div class="km-conn-grid">
+      <div class="km-conn-card">
+        <div class="conn-header">
+          <div class="conn-icon">🔗</div>
+          <div class="conn-title">力量训练 ↔ 心血管系统</div>
+        </div>
+        <div class="conn-body">
+          第3章的<strong>肌肉收缩类型</strong>和第4章的<strong>能量系统</strong>直接相关。短时间高强度力量训练主要依赖ATP-CP系统（0-10秒），而高次数耐力训练则涉及糖酵解和有氧系统。
+        </div>
+        <a href="lessons/0003-resistance-training.html" class="conn-link">查看力量训练 →</a>
+      </div>
+      <div class="km-conn-card">
+        <div class="conn-header">
+          <div class="conn-icon">🔗</div>
+          <div class="conn-title">训练方案 ↔ 营养时机</div>
+        </div>
+        <div class="conn-body">
+          第2章的<strong>训练变量</strong>（组数、次数、休息）直接影响第5章的<strong>营养需求</strong>。高容量训练需要更多碳水化合物补充，力量训练后30分钟内是蛋白质合成的黄金窗口。
+        </div>
+        <a href="lessons/0002-program-design.html" class="conn-link">查看训练方案 →</a>
+      </div>
+      <div class="km-conn-card">
+        <div class="conn-header">
+          <div class="conn-icon">🔗</div>
+          <div class="conn-title">损伤预防 ↔ 训练负荷</div>
+        </div>
+        <div class="conn-body">
+          第8章的<strong>ACWR</strong>（急慢性训练负荷比）需要第2章的<strong>训练变量</strong>知识。理解如何量化训练负荷是预防过度训练综合征的关键。
+        </div>
+        <a href="lessons/0008-injury-prevention.html" class="conn-link">查看损伤预防 →</a>
+      </div>
+      <div class="km-conn-card">
+        <div class="conn-header">
+          <div class="conn-icon">🔗</div>
+          <div class="conn-title">运动心理学 ↔ 测试评估</div>
+        </div>
+        <div class="conn-body">
+          第6章的<strong>心理技能训练</strong>影响第7章的<strong>测试表现</strong>。焦虑水平过高会降低测试准确性，动机类型影响运动员的训练依从性。
+        </div>
+        <a href="lessons/0006-sport-psychology.html" class="conn-link">查看运动心理 →</a>
+      </div>
+      <div class="km-conn-card">
+        <div class="conn-header">
+          <div class="conn-icon">🔗</div>
+          <div class="conn-title">特殊人群 ↔ 所有领域</div>
+        </div>
+        <div class="conn-body">
+          第9章是所有知识的<strong>综合应用</strong>。青少年的LTAD模型需要理解训练变量，女性运动员三联征需要营养知识，老年运动员需要特殊测试方法。
+        </div>
+        <a href="lessons/0009-special-populations.html" class="conn-link">查看特殊人群 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Learning Paths -->
+  <div class="km-paths">
+    <h2 class="km-paths-title">推荐学习路径</h2>
+    <div class="km-paths-grid">
+      <a href="lessons/0001-cscs-overview.html" class="km-path-card">
+        <div class="km-path-icon">🎯</div>
+        <div class="km-path-title">快速通关路径</div>
+        <div class="km-path-desc">适合有运动科学背景的考生，快速过一遍核心知识点</div>
+        <div class="km-path-lessons">
+          <span class="km-path-tag">01 总览</span>
+          <span class="km-path-tag">02 方案设计</span>
+          <span class="km-path-tag">07 测试</span>
+          <span class="km-path-tag">10 模拟</span>
+        </div>
+      </a>
+      <a href="lessons/0003-resistance-training.html" class="km-path-card">
+        <div class="km-path-icon">📚</div>
+        <div class="km-path-title">科学基础路径</div>
+        <div class="km-path-desc">从解剖和生理学基础开始，逐步深入训练科学</div>
+        <div class="km-path-lessons">
+          <span class="km-path-tag">03 力量训练</span>
+          <span class="km-path-tag">04 心血管</span>
+          <span class="km-path-tag">05 营养</span>
+          <span class="km-path-tag">08 损伤</span>
+        </div>
+      </a>
+      <a href="lessons/0002-program-design.html" class="km-path-card">
+        <div class="km-path-icon">🏋️</div>
+        <div class="km-path-title">训练设计路径</div>
+        <div class="km-path-desc">重点掌握训练方案设计和周期化理论</div>
+        <div class="km-path-lessons">
+          <span class="km-path-tag">02 方案设计</span>
+          <span class="km-path-tag">03 力量训练</span>
+          <span class="km-path-tag">09 特殊人群</span>
+          <span class="km-path-tag">10 模拟</span>
+        </div>
+      </a>
+      <a href="lessons/0007-testing-evaluation.html" class="km-path-card">
+        <div class="km-path-icon">📊</div>
+        <div class="km-path-title">测试评估路径</div>
+        <div class="km-path-desc">专注于体能测试方法和结果解读</div>
+        <div class="km-path-lessons">
+          <span class="km-path-tag">07 测试评估</span>
+          <span class="km-path-tag">03 力量测试</span>
+          <span class="km-path-tag">04 心肺测试</span>
+          <span class="km-path-tag">10 模拟</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Quick Reference -->
+  <div class="km-quickref">
+    <h2 class="km-quickref-title">快速参考</h2>
+    <div class="km-quickref-grid">
+      <a href="reference/quick-reference.html" class="km-quickref-card">
+        <div class="qr-icon">📋</div>
+        <div class="qr-title">核心速查表</div>
+      </a>
+      <a href="reference/anatomy-reference.html" class="km-quickref-card">
+        <div class="qr-icon">🦴</div>
+        <div class="qr-title">解剖速查</div>
+      </a>
+      <a href="reference/anatomy-detailed.html" class="km-quickref-card">
+        <div class="qr-icon">📖</div>
+        <div class="qr-title">解剖详解</div>
+      </a>
+      <a href="reference/nutrition-detailed.html" class="km-quickref-card">
+        <div class="qr-icon">🍎</div>
+        <div class="qr-title">营养详解</div>
+      </a>
+      <a href="reference/rehabilitation-detailed.html" class="km-quickref-card">
+        <div class="qr-icon">🩹</div>
+        <div class="qr-title">康复详解</div>
+      </a>
+      <a href="reference/recovery-detailed.html" class="km-quickref-card">
+        <div class="qr-icon">😴</div>
+        <div class="qr-title">恢复详解</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>NSCA-CSCS 认证考试备考平台 · 知识图谱</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,752 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>损伤预防与康复 — CSCS备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 损伤预防与康复 — CSCS备考指南">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">`n  <link rel="stylesheet" href="../assets/components.css">`n  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .rehab-phase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .rehab-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .rehab-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+    }
+    .rehab-card:nth-child(1)::before { background: var(--danger); }
+    .rehab-card:nth-child(2)::before { background: var(--warning); }
+    .rehab-card:nth-child(3)::before { background: var(--accent); }
+    .rehab-card:nth-child(4)::before { background: var(--success); }
+    .rehab-card:nth-child(5)::before { background: var(--success); }
+    .rehab-card h4 { margin-top: 0.5rem; font-size: 0.95rem; }
+    .rehab-card .detail { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.3rem; }
+    .risk-factor {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.75rem;
+      background: var(--bg-alt);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      margin: 0.25rem;
+    }
+    .risk-factor .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .dot-modifiable { background: var(--success); }
+    .dot-nonmodifiable { background: var(--danger); }
+    .protocol-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .protocol-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .protocol-card h4 { margin-top: 0; }
+    .injury-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 700px) { .injury-detail { grid-template-columns: 1fr; } }
+    .injury-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+    }
+    .injury-item h4 { margin-top: 0; color: var(--danger); }
+    .timeline-bar {
+      display: flex;
+      align-items: stretch;
+      margin: 1.5rem 0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: white;
+      text-align: center;
+    }
+    .timeline-bar > div { padding: 0.6rem 0.5rem; }
+    .tb-1 { background: var(--danger); flex: 1; }
+    .tb-2 { background: var(--warning); flex: 2; }
+    .tb-3 { background: var(--accent); flex: 2; }
+    .tb-4 { background: var(--success); flex: 1.5; }
+    .tb-5 { background: #8b5cf6; flex: 1; }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 08 / 10</span>
+    <h1>损伤预防与康复</h1>
+    <p class="subtitle">损伤机制、风险因素、康复协议、重返训练策略</p>
+  </div>
+
+  <div class="container">
+    <div class="card card-accent animate-in">
+      <h3>CSCS的角色边界 — 必考考点</h3>
+      <p>CSCS不是物理治疗师或运动医学医生。CSCS的角色是<strong>预防损伤</strong>和在医疗团队监督下<strong>协助康复训练</strong>。理解这个边界是考试的重要考点。</p>
+      <ul>
+        <li><strong>CSCS可以做：</strong>设计预防性训练方案、进行功能性动作筛查、在医生/治疗师监督下执行康复训练计划、监控训练负荷</li>
+        <li><strong>CSCS不可以做：</strong>诊断损伤、开处方、进行手法治疗、决定运动员何时重返赛场（需医生批准）</li>
+      </ul>
+    </div>
+
+    <h2>损伤分类与机制</h2>
+    <div class="card animate-in">
+      <h3>急性损伤 vs 过劳损伤</h3>
+      <table>
+        <thead>
+          <tr><th>特征</th><th>急性损伤 (Acute Injury)</th><th>过劳损伤 (Overuse Injury)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>机制</strong></td>
+            <td>单次创伤事件，超过组织承受能力</td>
+            <td>反复微创伤累积，超过组织修复速度</td>
+          </tr>
+          <tr>
+            <td><strong>发生方式</strong></td>
+            <td>突然发生，症状明确</td>
+            <td>逐渐发展，症状隐匿</td>
+          </tr>
+          <tr>
+            <td><strong>典型例子</strong></td>
+            <td>踝扭伤、肌肉拉伤、骨折、脱臼</td>
+            <td>应力性骨折、肌腱炎、筋膜室综合征</td>
+          </tr>
+          <tr>
+            <td><strong>常见原因</strong></td>
+            <td>接触性碰撞、落地不当、急停急转</td>
+            <td>训练量过大、恢复不足、技术错误</td>
+          </tr>
+          <tr>
+            <td><strong>预防重点</strong></td>
+            <td>护具使用、技术训练、环境安全</td>
+            <td>训练负荷监控、渐进增加训练量</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>过劳损伤的"乌鸦模型" (Monismus/MSM)</h3>
+      <p>现代观点认为大多数运动损伤是<strong>多因素</strong>的——单一组织的急性失效往往是多个系统功能不足的最终表现。考试中要注意：不要把损伤归因于单一原因。</p>
+      <ul>
+        <li><strong>内部因素：</strong>生物力学、解剖结构、肌力平衡、柔韧性、疲劳状态</li>
+        <li><strong>外部因素：</strong>训练负荷、场地条件、装备、环境温度</li>
+      </ul>
+    </div>
+
+    <h2>损伤风险因素</h2>
+    <div class="animate-in" style="margin: 1.5rem 0;">
+      <h4>可修改风险因素 (Modifiable Risk Factors)</h4>
+      <div style="margin-bottom:1.25rem;">
+        <span class="risk-factor"><span class="dot dot-modifiable"></span> 肌力不平衡</span>
+        <span class="risk-factor"><span class="dot dot-modifiable"></span> 柔韧性不足</span>
+        <span class="risk-factor"><span class="dot dot-modifiable"></span> 核心稳定性差</span>
+        <span class="risk-factor"><span class="dot dot-modifiable"></span> 训练负荷过大</span>
+        <span class="risk-factor"><span class="dot dot-modifiable"></span> 技术动作错误</span>
+        <span class="risk-factor"><span class="dot dot-modifiable"></span> 恢复不足</span>
+        <span class="risk-factor"><span class="dot dot-modifiable"></span> 装备不当</span>
+        <span class="risk-factor"><span class="dot dot-modifiable"></span> 场地条件差</span>
+        <span class="risk-factor"><span class="dot dot-modifiable"></span> 营养不良</span>
+        <span class="risk-factor"><span class="dot dot-modifiable"></span> 睡眠不足</span>
+        <span class="risk-factor"><span class="dot dot-modifiable"></span> 心理压力</span>
+        <span class="risk-factor"><span class="dot dot-modifiable"></span> 热身不充分</span>
+      </div>
+
+      <h4>不可修改风险因素 (Non-Modifiable Risk Factors)</h4>
+      <div>
+        <span class="risk-factor"><span class="dot dot-nonmodifiable"></span> 年龄</span>
+        <span class="risk-factor"><span class="dot dot-nonmodifiable"></span> 性别</span>
+        <span class="risk-factor"><span class="dot dot-nonmodifiable"></span> 遗传因素</span>
+        <span class="risk-factor"><span class="dot dot-nonmodifiable"></span> 既往损伤史</span>
+        <span class="risk-factor"><span class="dot dot-nonmodifiable"></span> 解剖结构异常</span>
+        <span class="risk-factor"><span class="dot dot-nonmodifiable"></span> 生物力学缺陷</span>
+      </div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      考试重点：CSCS能控制的是<strong>可修改风险因素</strong>。既往损伤史是最强的预测因子——受过伤的运动员再次受伤的风险是未受伤者的<strong>2-4倍</strong>。女性运动员ACL损伤风险是男性的2-8倍。
+    </div>
+
+    <h2>急性损伤处理协议</h2>
+    <div class="protocol-compare animate-in">
+      <div class="protocol-card" style="border-color: var(--danger);">
+        <h4 style="color: var(--danger);">PRICE 原则</h4>
+        <p><strong>传统急性期处理（前48-72小时）</strong></p>
+        <ul>
+          <li><strong>P (Protection)：</strong>保护受伤部位</li>
+          <li><strong>R (Rest)：</strong>完全休息</li>
+          <li><strong>I (Ice)：</strong>冰敷15-20分钟/次</li>
+          <li><strong>C (Compression)：</strong>加压包扎</li>
+          <li><strong>E (Elevation)：</strong>抬高患肢</li>
+        </ul>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.5rem;"><strong>局限：</strong>完全休息可能导致肌肉萎缩和组织修复质量下降。</p>
+      </div>
+      <div class="protocol-card" style="border-color: var(--warning);">
+        <h4 style="color: var(--warning);">POLICE 原则</h4>
+        <p><strong>改进版（PRICE的进化）</strong></p>
+        <ul>
+          <li><strong>P (Protection)：</strong>保护受伤部位</li>
+          <li><strong>OL (Optimal Loading)：</strong>最优负荷——在疼痛允许范围内早期活动</li>
+          <li><strong>I (Ice)：</strong>冰敷</li>
+          <li><strong>C (Compression)：</strong>加压</li>
+          <li><strong>E (Elevation)：</strong>抬高</li>
+        </ul>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.5rem;"><strong>关键进步：</strong>"最优负荷"取代"休息"，鼓励在安全范围内早期活动以促进组织修复。</p>
+      </div>
+      <div class="protocol-card" style="border-color: var(--success);">
+        <h4 style="color: var(--success);">PEACE & LOVE 原则</h4>
+        <p><strong>最新推荐（2019年后）</strong></p>
+        <ul>
+          <li><strong>P (Protection)：</strong>保护1-3天</li>
+          <li><strong>E (Elevation)：</strong>抬高患肢</li>
+          <li><strong>A (Avoid anti-inflammatories)：</strong>避免抗炎药物（适度炎症有助于修复）</li>
+          <li><strong>C (Compression)：</strong>加压</li>
+          <li><strong>E (Education)：</strong>教育患者正确理解损伤</li>
+        </ul>
+        <hr style="margin: 0.5rem 0; border-color: var(--border);">
+        <ul>
+          <li><strong>L (Load)：</strong>渐进负荷</li>
+          <li><strong>O (Optimism)：</strong>积极心态</li>
+          <li><strong>V (Vascularisation)：</strong>促进血液循环</li>
+          <li><strong>E (Exercise)：</strong>主动运动</li>
+        </ul>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.5rem;"><strong>核心理念：</strong>适度炎症是修复所必需的，避免过度使用抗炎药物。</p>
+      </div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      考试高频考点：PEACE & LOVE是最新推荐。关键区别是<strong>避免抗炎药物</strong>（A）和<strong>教育患者</strong>（E）。完全休息已被"最优负荷"取代。冰敷在急性期仍有争议——最新证据表明冰敷可能延缓修复。
+    </div>
+
+    <h2>康复阶段与时间线</h2>
+    <div class="timeline-bar animate-in">
+      <div class="tb-1">急性期<br>0-72h</div>
+      <div class="tb-2">亚急性期<br>3天-2周</div>
+      <div class="tb-3">重塑期<br>2-12周</div>
+      <div class="tb-4">功能恢复期<br>6周-6月</div>
+      <div class="tb-5">重返训练<br>视损伤而定</div>
+    </div>
+    <div class="rehab-phase animate-in">
+      <div class="rehab-card">
+        <h4>阶段1：急性期</h4>
+        <div class="detail">
+          <strong>时间：</strong>0-72小时<br>
+          <strong>目标：</strong>控制炎症和疼痛<br>
+          <strong>方法：</strong>PEACE原则<br>
+          <strong>禁忌：</strong>热敷、酒精、按摩、跑跳<br>
+          <strong>注意：</strong>适度炎症有益，避免过度抑制
+        </div>
+      </div>
+      <div class="rehab-card">
+        <h4>阶段2：亚急性期</h4>
+        <div class="detail">
+          <strong>时间：</strong>3天-2周<br>
+          <strong>目标：</strong>促进组织修复<br>
+          <strong>方法：</strong>LOVE原则——渐进负荷、有氧运动<br>
+          <strong>评估：</strong>疼痛反应监控<br>
+          <strong>注意：</strong>不超过疼痛评分4/10
+        </div>
+      </div>
+      <div class="rehab-card">
+        <h4>阶段3：重塑期</h4>
+        <div class="detail">
+          <strong>时间：</strong>2-12周<br>
+          <strong>目标：</strong>组织重塑、恢复力量<br>
+          <strong>方法：</strong>渐进力量训练、本体感觉训练<br>
+          <strong>评估：</strong>等速肌力测试、功能性测试<br>
+          <strong>注意：</strong>患侧达到健侧80%以上
+        </div>
+      </div>
+      <div class="rehab-card">
+        <h4>阶段4：功能恢复期</h4>
+        <div class="detail">
+          <strong>时间：</strong>6周-6个月<br>
+          <strong>目标：</strong>恢复运动功能<br>
+          <strong>方法：</strong>SAQ训练、增强式训练、专项训练<br>
+          <strong>评估：</strong>功能性动作测试<br>
+          <strong>注意：</strong>渐进增加速度和复杂度
+        </div>
+      </div>
+      <div class="rehab-card">
+        <h4>阶段5：重返训练</h4>
+        <div class="detail">
+          <strong>时间：</strong>视损伤而定<br>
+          <strong>目标：</strong>安全回归完全训练<br>
+          <strong>方法：</strong>全参与训练、监控反应<br>
+          <strong>前提：</strong>通过重返训练标准<br>
+          <strong>注意：</strong>需医生/治疗师批准
+        </div>
+      </div>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>重返训练标准 (Return-to-Play Criteria)</h3>
+      <p>运动员必须满足以下所有条件才能安全回归训练/比赛：</p>
+      <ol>
+        <li><strong>无痛完成所有功能性动作</strong>——包括跑步、跳跃、急停、旋转</li>
+        <li><strong>患侧肌力达到健侧的≥90%</strong>——通过等速肌力测试确认</li>
+        <li><strong>通过功能性动作测试</strong>——如单腿跳跃测试（hop test）、Y-Balance测试</li>
+        <li><strong>通过心理准备评估</strong>——运动员对回归有信心，无恐惧心理</li>
+        <li><strong>医生/治疗师批准</strong>——最终决定权在医疗团队</li>
+      </ol>
+    </div>
+
+    <h2>过度训练综合征</h2>
+    <div class="card card-danger animate-in">
+      <h3>过度训练综合征 (Overtraining Syndrome, OTS)</h3>
+      <p>OTS是训练负荷长期超过恢复能力导致的<strong>.performance下降和生理功能紊乱</strong>。分为三个阶段：</p>
+      <table>
+        <thead>
+          <tr><th>阶段</th><th>名称</th><th>特征</th><th>恢复时间</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>急性疲劳</strong></td>
+            <td>短期表现下降，正常训练反应</td>
+            <td>几天到一周</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>过度训练</strong></td>
+            <td>持续表现下降，HRV降低，情绪波动</td>
+            <td>1-4周</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>过度训练综合征</strong></td>
+            <td>严重表现下降，内分泌/免疫紊乱，持续疲劳</td>
+            <td>数月到一年</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>OTS的识别信号</h3>
+      <ul>
+        <li><strong>表现指标：</strong>最大力量下降、爆发力降低、耐力下降、动作协调性变差</li>
+        <li><strong>生理指标：</strong>静息心率升高(>7bpm)、HRV降低、睡眠质量下降、食欲下降</li>
+        <li><strong>生化指标：</strong>皮质醇升高、睾酮降低、肌酸激酶升高</li>
+        <li><strong>心理指标：</strong>情绪低落、易怒、注意力不集中、训练动力下降</li>
+        <li><strong>免疫指标：</strong>上呼吸道感染频率增加</li>
+      </ul>
+      <p style="margin-top:1rem;"><strong>处理原则：</strong>减少训练负荷70-90%、增加恢复时间、改善营养和睡眠、必要时完全休息1-2周。预防优于治疗——监控训练负荷和恢复指标。</p>
+    </div>
+
+    <div class="exam-tip animate-in">
+      考试注意区分：功能性过度训练（Functional Overreaching, FOR）是短期的、可逆的，用于超量恢复；非功能性过度训练（Non-Functional Overreaching, NOR）持续更久；OTS是最严重的阶段。考试常考这三者的区别。
+    </div>
+
+    <h2>训练负荷监控</h2>
+    <div class="key-concept animate-in">
+      <h3>急慢性负荷比 (Acute:Chronic Workload Ratio, ACWR)</h3>
+      <p><strong>ACWR = 急性训练负荷（最近1周）÷ 慢性训练负荷（过去4周平均）</strong></p>
+      <table>
+        <thead>
+          <tr><th>ACWR范围</th><th>状态</th><th>受伤风险</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>&lt;0.8</strong></td>
+            <td>训练不足</td>
+            <td>较低，但体能下降</td>
+          </tr>
+          <tr>
+            <td><strong>0.8-1.3</strong></td>
+            <td>安全范围</td>
+            <td>最低风险</td>
+          </tr>
+          <tr>
+            <td><strong>1.3-1.5</strong></td>
+            <td>警戒范围</td>
+            <td>风险开始增加</td>
+          </tr>
+          <tr>
+            <td><strong>&gt;1.5</strong></td>
+            <td>危险范围</td>
+            <td>受伤风险显著增加(2-4倍)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem;"><strong>慢性负荷的保护作用：</strong>慢性训练负荷较高的运动员即使ACWR较高，受伤风险也较低。这说明长期建立的训练基础具有保护作用。</p>
+      <p><strong>测量方法：</strong>可用RPE×训练时间(分钟)计算急性和慢性训练负荷，也可以用GPS、加速度计等设备客观测量。</p>
+    </div>
+
+    <div class="exam-tip animate-in">
+      ACWR是高频考点。记住三个关键数字：<strong>0.8</strong>（下限）、<strong>1.3</strong>（安全上限）、<strong>1.5</strong>（危险阈值）。每周训练量增加不应超过<strong>10%</strong>的原则与ACWR概念一致。
+    </div>
+
+    <h2>常见运动损伤详解</h2>
+    <div class="injury-detail animate-in">
+      <div class="injury-item">
+        <h4>前交叉韧带损伤 (ACL)</h4>
+        <ul>
+          <li><strong>机制：</strong>膝外翻+胫骨内旋，非接触性损伤最常见</li>
+          <li><strong>高危人群：</strong>女性运动员（2-8倍风险）</li>
+          <li><strong>预防：</strong>神经肌肉训练、增强式训练、核心稳定性</li>
+          <li><strong>重建后康复：</strong>通常需要9-12个月</li>
+          <li><strong>重返标准：</strong>等速肌力≥健侧90%，通过跳跃测试</li>
+        </ul>
+      </div>
+      <div class="injury-item">
+        <h4>踝关节扭伤 (Ankle Sprain)</h4>
+        <ul>
+          <li><strong>机制：</strong>内翻+跖屈，外侧韧带最常受伤</li>
+          <li><strong>分级：</strong>I级（轻微拉伸）、II级（部分撕裂）、III级（完全撕裂）</li>
+          <li><strong>并发症：</strong>慢性踝关节不稳（CAI）、本体感觉丧失</li>
+          <li><strong>预防：</strong>本体感觉训练（单腿站立）、平衡板训练</li>
+          <li><strong>关键：</strong>康复后必须进行本体感觉训练防止反复扭伤</li>
+        </ul>
+      </div>
+      <div class="injury-item">
+        <h4>应力性骨折 (Stress Fracture)</h4>
+        <ul>
+          <li><strong>机制：</strong>反复微创伤超过骨骼修复能力</li>
+          <li><strong>高危部位：</strong>胫骨、跖骨、股骨颈、腰椎（后者需注意）</li>
+          <li><strong>风险因素：</strong>训练量突然增加、女性三联征、维生素D缺乏</li>
+          <li><strong>处理：</strong>完全休息4-8周，渐进恢复训练</li>
+          <li><strong>预防：</strong>渐进增加训练量、注意营养和能量可用性</li>
+        </ul>
+      </div>
+      <div class="injury-item">
+        <h4>肌腱病 (Tendinopathy)</h4>
+        <ul>
+          <li><strong>机制：</strong>肌腱反复超负荷导致退行性改变（非炎症）</li>
+          <li><strong>常见部位：</strong>髌腱、跟腱、肩袖肌腱</li>
+          <li><strong>分期：</strong>反应性肌腱病→退变性肌腱病→肌腱断裂</li>
+          <li><strong>治疗：</strong>离心训练是金标准（如阿尔弗雷德森方案）</li>
+          <li><strong>注意：</strong>避免完全休息——肌腱需要适当负荷刺激修复</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      关键区分：肌腱炎（Tendinitis）是急性炎症，肌腱病（Tendinopathy）是慢性退变。现代观点认为大多数慢性肌腱问题属于<strong>肌腱病</strong>而非肌腱炎。治疗上，离心训练比完全休息更有效。
+    </div>
+
+    <h2>预防策略总结</h2>
+    <div class="card card-success animate-in">
+      <h3>损伤预防金字塔</h3>
+      <ol>
+        <li><strong>基础层：</strong>正确的热身和整理活动（动态热身、PNF拉伸）</li>
+        <li><strong>第二层：</strong>神经肌肉控制训练（平衡训练、本体感觉）</li>
+        <li><strong>第三层：</strong>核心稳定性训练（平板支撑、抗旋转训练）</li>
+        <li><strong>第四层：</strong>肌力平衡训练（拮抗肌群比例、单侧训练）</li>
+        <li><strong>第五层：</strong>功能性训练（运动专项动作模式）</li>
+        <li><strong>顶层：</strong>训练负荷监控（ACWR、RPE、恢复指标）</li>
+      </ol>
+    </div>
+
+    <h2>知识检查 — 测验</h2>
+    <div class="quiz-widget" data-correct="B" data-explanation="CSCS的角色是预防损伤和协助康复训练，但诊断和治疗应由医疗专业人员（物理治疗师、运动医学医生）负责。CSCS不能独立诊断或开处方。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">关于CSCS在损伤预防和康复中的角色，以下哪项描述正确？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. CSCS可以独立诊断和治疗运动损伤</button></li>
+        <li><button class="quiz-option" data-value="B">B. CSCS应专注于预防损伤并协助康复训练</button></li>
+        <li><button class="quiz-option" data-value="C">C. CSCS不应参与任何损伤相关工作</button></li>
+        <li><button class="quiz-option" data-value="D">D. CSCS可以开处方药</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="既往损伤史是最强的损伤预测因子。受过伤的运动员再次受伤的风险是未受伤者的2-4倍。这在踝关节扭伤和ACL损伤中尤为明显。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">以下哪个因素是运动损伤最强的预测因子？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 年龄</button></li>
+        <li><button class="quiz-option" data-value="B">B. 训练量</button></li>
+        <li><button class="quiz-option" data-value="C">C. 既往损伤史</button></li>
+        <li><button class="quiz-option" data-value="D">D. 性别</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="ACWR的安全范围是0.8-1.3。超过1.5时受伤风险显著增加2-4倍。每周训练量增加不应超过10%。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">急慢性负荷比（ACWR）的安全范围是多少？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 0.5-0.8</button></li>
+        <li><button class="quiz-option" data-value="B">B. 1.0-2.0</button></li>
+        <li><button class="quiz-option" data-value="C">C. 1.5-2.5</button></li>
+        <li><button class="quiz-option" data-value="D">D. 0.8-1.3</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="PEACE & LOVE是最新的急性损伤处理协议。关键区别是避免抗炎药物（A）——适度炎症有助于组织修复，以及教育患者正确理解损伤。冰敷在急性期存在争议。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">PEACE & LOVE原则与传统PRICE原则的主要区别是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 不需要保护受伤部位</button></li>
+        <li><button class="quiz-option" data-value="B">B. 避免使用抗炎药物，允许早期活动</button></li>
+        <li><button class="quiz-option" data-value="C">C. 完全休息是最佳选择</button></li>
+        <li><button class="quiz-option" data-value="D">D. 不需要冰敷</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="过度训练综合征（OTS）分为三个阶段：急性疲劳（几天到一周）、过度训练（1-4周）、OTS（数月到一年）。早期识别和干预是关键。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">过度训练综合征（OTS）的严重阶段可能需要多长时间恢复？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 数月到一年</button></li>
+        <li><button class="quiz-option" data-value="B">B. 1-2周</button></li>
+        <li><button class="quiz-option" data-value="C">C. 1-4周</button></li>
+        <li><button class="quiz-option" data-value="D">D. 72小时内</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="踝关节扭伤后必须进行本体感觉训练以预防反复扭伤。慢性踝关节不稳（CAI）是常见并发症，平衡板训练和单腿站立是有效的预防方法。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">踝关节扭伤康复后最重要的预防措施是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 立即恢复完全训练</button></li>
+        <li><button class="quiz-option" data-value="B">B. 佩戴护踝即可</button></li>
+        <li><button class="quiz-option" data-value="C">C. 进行本体感觉训练</button></li>
+        <li><button class="quiz-option" data-value="D">D. 避免所有下肢训练</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="女性运动员ACL损伤风险是男性的2-8倍。原因包括：解剖因素（Q角较大）、激素因素（雌激素影响韧带松弛度）、神经肌肉因素（着地时膝外翻、股四头肌主导）。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">女性运动员ACL损伤风险增高的主要原因是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 肌肉量更大</button></li>
+        <li><button class="quiz-option" data-value="B">B. 训练量更大</button></li>
+        <li><button class="quiz-option" data-value="C">C. 激素水平无差异</button></li>
+        <li><button class="quiz-option" data-value="D">D. 解剖、激素和神经肌肉因素共同作用</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="离心训练是治疗肌腱病的金标准。阿尔弗雷德森方案（Alfredson protocol）每天进行3×15次离心训练，持续12周。完全休息反而不利于肌腱修复。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">肌腱病（Tendinopathy）的最佳治疗方法是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 完全休息不动</button></li>
+        <li><button class="quiz-option" data-value="B">B. 离心训练</button></li>
+        <li><button class="quiz-option" data-value="C">C. 热敷和按摩</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只使用止痛药</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== 对比模块 ==================== -->
+    <div class="compare-section animate-in">
+      <div class="compare-title">
+        <span class="icon">⚖️</span> 急性损伤处理协议对比
+      </div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>PRICE</th>
+            <th>POLICE</th>
+            <th>PEACE & LOVE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>年代</strong></td>
+            <td>传统（1970s）</td>
+            <td>改进版（2010s）</td>
+            <td>最新推荐（2019+）</td>
+          </tr>
+          <tr>
+            <td><strong>核心变化</strong></td>
+            <td>完全休息(Rest)</td>
+            <td>最优负荷(Optimal Loading)</td>
+            <td>避免抗炎药 + 教育</td>
+          </tr>
+          <tr>
+            <td><strong>炎症态度</strong></td>
+            <td>抑制炎症</td>
+            <td>允许适度炎症</td>
+            <td>适度炎症有益修复</td>
+          </tr>
+          <tr>
+            <td><strong>冰敷</strong></td>
+            <td>推荐</td>
+            <td>推荐</td>
+            <td>有争议（可能延缓修复）</td>
+          </tr>
+          <tr>
+            <td><strong>考试重点</strong></td>
+            <td>了解传统方法</td>
+            <td>理解"最优负荷"概念</td>
+            <td>最新推荐，高频考点</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== 记忆技巧 ==================== -->
+    <div class="memory-section animate-in">
+      <div class="compare-title">
+        <span class="icon">🧠</span> 记忆技巧
+      </div>
+      <div class="memory-grid">
+        <div class="memory-card">
+          <div class="memory-icon">🕊️</div>
+          <div class="memory-title">PEACE & LOVE 记忆法</div>
+          <div class="memory-content">
+            <span class="mnemonic">PEACE = 急性期（前72小时）</span><br>
+            P(保护) E(抬高) A(避免抗炎) C(加压) E(教育)<br><br>
+            <span class="mnemonic">LOVE = 恢复期（72小时后）</span><br>
+            L(负荷) O(乐观) V(血液循环) E(运动)<br><br>
+            <strong>联想：</strong>受伤后先"和平"(PEACE)，再"爱"(LOVE)自己
+          </div>
+        </div>
+        <div class="memory-card">
+          <div class="memory-icon">⚠️</div>
+          <div class="memory-title">风险因素记忆口诀</div>
+          <div class="memory-content">
+            <span class="mnemonic">可修改 = "肌柔核训恢技装场营睡心热"</span><br>
+            肌力不平衡、柔韧性、核心、训练、恢复、技术、装备、场地、营养、睡眠、心理、热身<br><br>
+            <span class="mnemonic">不可修改 = "年性遗既解生"</span><br>
+            年龄、性别、遗传、既往损伤、解剖、生物力学
+          </div>
+        </div>
+        <div class="memory-card">
+          <div class="memory-icon">🔄</div>
+          <div class="memory-title">ACWR 危险区间</div>
+          <div class="memory-content">
+            <span class="mnemonic">0.8-1.3 = 安全区</span><br>
+            <span class="mnemonic">&gt;1.5 = 高风险</span><br>
+            <span class="mnemonic">&lt;0.8 = 训练不足</span><br><br>
+            <strong>联想：</strong>ACWR像开车速度，太快(>1.5)会出事，太慢(<0.8)到不了目的地
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 案例分析 ==================== -->
+    <div class="case-study animate-in">
+      <div class="case-study-header">
+        <span class="icon">📋</span> 案例分析
+      </div>
+      <div class="case-study-body">
+        <div class="case-study-scenario">
+          <div class="label">场景</div>
+          <p>一名22岁女性足球运动员在比赛中扭伤右踝，现场评估为II度踝关节扭伤。作为体能教练，你会如何处理？制定怎样的康复计划？</p>
+        </div>
+        <div class="case-study-questions">
+          <div class="question-label">思考问题：</div>
+          <ol>
+            <li>急性期（前72小时）应该采用哪个处理协议？为什么？</li>
+            <li>康复阶段如何划分？每个阶段的目标是什么？</li>
+            <li>重返训练的标准是什么？</li>
+            <li>如何预防再次受伤？</li>
+          </ol>
+        </div>
+        <button class="case-study-toggle" onclick="this.nextElementSibling.classList.toggle('show')">查看分析 →</button>
+        <div class="case-study-analysis">
+          <h4>参考分析</h4>
+          <p><strong>急性期处理（0-72小时）：采用PEACE原则</strong></p>
+          <ul>
+            <li><strong>保护：</strong>使用护具或支具，避免负重行走</li>
+            <li><strong>抬高：</strong>患肢高于心脏水平</li>
+            <li><strong>避免抗炎药：</strong>适度炎症有助于组织修复</li>
+            <li><strong>加压：</strong>弹性绷带减少肿胀</li>
+            <li><strong>教育：</strong>告知运动员恢复预期，避免过度治疗</li>
+          </ul>
+          <p><strong>亚急性期（3天-2周）：</strong>开始轻度活动，本体感觉训练</p>
+          <p><strong>重塑期（2-12周）：</strong>渐进负荷训练，力量恢复</p>
+          <p><strong>功能恢复期（6周-6月）：</strong>运动专项训练，重返赛场</p>
+          <p><strong>重返训练标准：</strong>无痛完成全部功能测试，力量达到健侧90%以上，本体感觉恢复正常。</p>
+          <p><strong>预防再伤：</strong>持续本体感觉训练、踝关节力量训练、平衡板练习。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 关联知识 ==================== -->
+    <div class="related-section animate-in">
+      <h3>🔗 关联知识</h3>
+      <div class="related-grid">
+        <a href="0002-program-design.html" class="related-card">
+          <div class="related-icon">📋</div>
+          <div class="related-info">
+            <div class="related-type">训练方案</div>
+            <div class="related-title">训练方案设计</div>
+            <div class="related-reason">ACWR需要理解训练变量来量化负荷</div>
+          </div>
+        </a>
+        <a href="0003-resistance-training.html" class="related-card">
+          <div class="related-icon">🏋️</div>
+          <div class="related-info">
+            <div class="related-type">力量训练</div>
+            <div class="related-title">力量训练技术</div>
+            <div class="related-reason">康复训练中的力量训练方法</div>
+          </div>
+        </a>
+        <a href="0005-nutrition.html" class="related-card">
+          <div class="related-icon">🍎</div>
+          <div class="related-info">
+            <div class="related-type">营养</div>
+            <div class="related-title">运动营养与补剂</div>
+            <div class="related-reason">营养支持对组织修复至关重要</div>
+          </div>
+        </a>
+        <a href="0009-special-populations.html" class="related-card">
+          <div class="related-icon">👥</div>
+          <div class="related-info">
+            <div class="related-type">特殊人群</div>
+            <div class="related-title">特殊人群与专项</div>
+            <div class="related-reason">女性运动员ACL损伤风险更高</div>
+          </div>
+        </a>
+        <a href="../reference/rehabilitation-detailed.html" class="related-card">
+          <div class="related-icon">📖</div>
+          <div class="related-info">
+            <div class="related-type">深度参考</div>
+            <div class="related-title">损伤康复详解</div>
+            <div class="related-reason">14种常见损伤的详细康复方案</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="0007-testing-evaluation.html">← 上一课</a>
+      <a href="0009-special-populations.html">下一课 →</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
+
+

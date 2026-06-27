@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运动解剖与生物力学详解 — CSCS考试参考</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 运动解剖与生物力学详解">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .section-divider { border-top: 3px solid var(--accent); margin: 3rem 0 2rem; padding-top: 1rem; }
+    .annotation {
+      background: var(--bg-alt);
+      border-left: 3px solid var(--success);
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .annotation strong { color: var(--success); }
+    .anatomy-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.93rem; }
+    .anatomy-table td:first-child { font-weight: 600; white-space: nowrap; color: var(--accent-dark); }
+    .anatomy-table th { text-align: left; }
+    .sub-table { margin: 1rem 0 1rem 1.5rem; font-size: 0.88rem; }
+    .sub-table td:first-child { font-weight: 500; color: var(--text); }
+    .muscle-detail { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.25rem; margin: 1rem 0; background: var(--bg-card); }
+    .muscle-detail h4 { margin: 0 0 0.5rem; color: var(--accent); }
+    .muscle-detail .meta { display: grid; grid-template-columns: 80px 1fr; gap: 0.25rem 0.75rem; font-size: 0.88rem; margin-bottom: 0.5rem; }
+    .muscle-detail .meta dt { font-weight: 600; color: var(--text-muted); }
+    .muscle-detail .meta dd { margin: 0; }
+    .toc { background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem 2rem; margin: 1.5rem 0; }
+    .toc h3 { margin-top: 0; font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .toc ol { margin: 0.5rem 0 0 1.25rem; }
+    .toc li { margin-bottom: 0.3rem; }
+    .plane-table td:nth-child(2) { font-family: var(--font-mono); font-size: 0.85rem; }
+    .lever-diagram { font-family: var(--font-mono); background: var(--bg-alt); padding: 0.75rem 1rem; border-radius: var(--radius-xs); margin: 0.5rem 0; font-size: 0.85rem; white-space: pre; line-height: 1.4; }
+  </style>
+  <link rel="stylesheet" href="../../assets/nav.css">
+  <script src="../../assets/progress.js" defer></script>
+</head>
+<body>
+
+<div class="lesson-header">
+  <span class="lesson-tag">CSCS Reference</span>
+  <h1>运动解剖与生物力学详解</h1>
+  <p class="subtitle">Anatomy &amp; Biomechanics — 系统级教科书参考 · NSCA考试核心知识</p>
+</div>
+
+<div class="container">
+
+  <!-- TOC -->
+  <nav class="toc animate-in">
+    <h3>目录 Table of Contents</h3>
+    <ol>
+      <li><a href="#skeletal">骨骼系统 Skeletal System</a></li>
+      <li><a href="#joints">关节系统 Joint System</a></li>
+      <li><a href="#muscles">肌肉系统详解 Muscular System — Detailed</a></li>
+      <li><a href="#physiology">肌肉收缩生理学 Muscle Contraction Physiology</a></li>
+      <li><a href="#biomechanics">生物力学基础 Biomechanics Fundamentals</a></li>
+      <li><a href="#planes">运动平面与关节运动详解 Planes &amp; Joint Motions</a></li>
+    </ol>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 1: SKELETAL SYSTEM -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="skeletal" class="section-divider animate-in">
+    <h2>1. 骨骼系统 Skeletal System</h2>
+
+    <h3>1.1 骨的分类 Bone Types</h3>
+    <p>人体共有206块骨头，按形状分为五类：</p>
+    <table class="anatomy-table">
+      <thead><tr><th>类型</th><th>英文</th><th>特征</th><th>典型骨骼</th></tr></thead>
+      <tbody>
+        <tr><td>长骨</td><td>Long bones</td><td>骨干（diaphysis）+ 骨骺（epiphysis）；含髓腔；杠杆功能</td><td>肱骨、股骨、胫骨、桡骨</td></tr>
+        <tr><td>短骨</td><td>Short bones</td><td>近似立方形；提供稳定性和细微运动</td><td>腕骨（carpals）、跗骨（tarsals）</td></tr>
+        <tr><td>扁骨</td><td>Flat bones</td><td>薄而宽；保护内脏；提供大面积肌肉附着</td><td>颅骨、胸骨、肋骨、肩胛骨</td></tr>
+        <tr><td>不规则骨</td><td>Irregular bones</td><td>形状复杂；功能多样</td><td>椎骨、骶骨、颌骨</td></tr>
+        <tr><td>籽骨</td><td>Sesamoid bones</td><td>嵌入肌腱内；减少摩擦、改变力的方向</td><td>髌骨（patella）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.2 骨的组成 Bone Composition</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>成分</th><th>比例/特性</th><th>功能</th></tr></thead>
+      <tbody>
+        <tr><td>有机质（Organic）</td><td>约35%；主要为I型胶原蛋白</td><td>提供韧性和弹性</td></tr>
+        <tr><td>无机质（Inorganic）</td><td>约65%；羟基磷灰石晶体</td><td>提供硬度和抗压强度</td></tr>
+        <tr><td>密质骨 Compact bone</td><td>外层致密；骨单位（osteon）构成</td><td>承受压缩和弯曲力</td></tr>
+        <tr><td>松质骨 Spongy bone</td><td>内部网状；骨小梁（trabeculae）</td><td>减轻重量；沿应力线排列</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.3 骨的形成 Bone Formation</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>方式</th><th>英文</th><th>过程</th><th>典型骨骼</th></tr></thead>
+      <tbody>
+        <tr><td>软骨内成骨</td><td>Endochondral ossification</td><td>软骨模型→钙化→血管侵入→成骨细胞替代</td><td>长骨、椎骨、骨盆</td></tr>
+        <tr><td>膜内成骨</td><td>Intramembranous ossification</td><td>间充质细胞→直接分化为成骨细胞→骨化</td><td>颅骨、锁骨</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.4 骨的重塑 Bone Remodeling — Wolff's Law</h3>
+    <div class="key-concept animate-in">
+      <h3>沃尔夫定律 Wolff's Law</h3>
+      <p><strong>骨会根据其所受的机械应力（mechanical stress）进行适应性重塑。</strong>受力增加→骨密度增加（骨形成 &gt; 骨吸收）；受力减少→骨密度降低（骨吸收 &gt; 骨形成）。</p>
+      <p>重塑过程由<strong>破骨细胞（osteoclasts）</strong>吸收旧骨、<strong>成骨细胞（osteoblasts）</strong>形成新骨，二者协调完成。</p>
+    </div>
+
+    <div class="annotation">
+      <strong>🎓 实际应用 Annotation:</strong> Wolff's Law是力量训练增加骨密度的理论基础。负重训练（如深蹲、硬拉）对骨骼施加机械负荷，刺激成骨细胞活性，增加骨矿物质密度（BMD）。反之，卧床休息或太空微重力环境会导致快速骨质流失。运动员需通过渐进式负重训练维持和增强骨骼强度。绝经后女性尤其需要注意负重训练以预防骨质疏松。
+    </div>
+
+    <h3>1.5 应力性骨折 Stress Fractures</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>方面</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>机制</td><td>反复微损伤（microdamage）超过骨重塑修复能力；疲劳性骨折</td></tr>
+        <tr><td>高危因素</td><td>训练量突增、骨密度低、女性运动员三联征（能量不足+闭经+骨质疏松）、营养缺乏（钙/VD）</td></tr>
+        <tr><td>常见部位</td><td>跖骨、胫骨、股骨颈、骶骨</td></tr>
+        <tr><td>预防</td><td>渐进式增量（≤10%规则）、充足营养、适当恢复、交叉训练</td></tr>
+      </tbody>
+    </table>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>NSCA常考Wolff's Law与运动的关系。记住：机械负荷刺激骨形成（Wolff's Law），而失用导致骨吸收。应力性骨折的预防核心是"渐进增量+充足恢复"。
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 2: JOINT SYSTEM -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="joints" class="section-divider animate-in">
+    <h2>2. 关节系统 Joint System</h2>
+
+    <h3>2.1 结构分类 Structural Classification</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>类型</th><th>英文</th><th>特征</th><th>示例</th></tr></thead>
+      <tbody>
+        <tr><td>纤维性关节</td><td>Fibrous joints</td><td>骨间以纤维结缔组织连接；几乎无运动</td><td>颅缝（sutures）、胫腓联合</td></tr>
+        <tr><td>软骨性关节</td><td>Cartilaginous joints</td><td>骨间以软骨连接；有限运动</td><td>椎间盘（纤维软骨）、耻骨联合</td></tr>
+        <tr><td>滑膜性关节</td><td>Synovial joints</td><td>有关节腔、滑膜、滑液；自由运动</td><td>肩、肘、髋、膝、踝</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2.2 功能分类 Functional Classification</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>类型</th><th>英文</th><th>运动程度</th><th>对应结构分类</th></tr></thead>
+      <tbody>
+        <tr><td>不动关节</td><td>Synarthrosis</td><td>无运动</td><td>纤维性关节</td></tr>
+        <tr><td>微动关节</td><td>Amphiarthrosis</td><td>有限运动</td><td>软骨性关节</td></tr>
+        <tr><td>动关节</td><td>Diarthrosis</td><td>自由运动</td><td>滑膜性关节</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2.3 滑膜关节类型 Synovial Joint Types</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>类型</th><th>英文</th><th>运动轴</th><th>示例关节</th><th>允许运动</th></tr></thead>
+      <tbody>
+        <tr><td>铰链关节</td><td>Hinge (Ginglymus)</td><td>单轴（屈/伸）</td><td>肘关节（肱尺）、指间关节</td><td>屈曲、伸展</td></tr>
+        <tr><td>车轴关节</td><td>Pivot (Trochoid)</td><td>单轴（旋转）</td><td>桡尺近端、寰枢关节</td><td>旋内/旋外</td></tr>
+        <tr><td>球窝关节</td><td>Ball-and-socket (Spheroid)</td><td>多轴</td><td>肩关节、髋关节</td><td>屈/伸、内收/外展、旋内/旋外、环转</td></tr>
+        <tr><td>椭圆关节</td><td>Condyloid (Ellipsoidal)</td><td>双轴</td><td>腕关节、掌指关节</td><td>屈/伸、内收/外展、环转</td></tr>
+        <tr><td>鞍状关节</td><td>Saddle (Sellar)</td><td>双轴</td><td>拇指腕掌关节</td><td>屈/伸、内收/外展、对掌</td></tr>
+        <tr><td>平面关节</td><td>Plane (Gliding)</td><td>多轴（滑动）</td><td>腕骨间关节、椎间关节</td><td>轻微滑动</td></tr>
+      </tbody>
+    </table>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>球窝关节（肩/髋）运动范围最大；铰链关节（肘/膝）只允许屈伸。考试常问特定关节的类型和允许的运动。注意肩关节是全身最灵活的关节（但稳定性最差）。
+    </div>
+
+    <h3>2.4 关节结构 Joint Structures</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>结构</th><th>功能</th></tr></thead>
+      <tbody>
+        <tr><td>关节囊 Articular capsule</td><td>外层纤维膜（fibrous membrane）+内层滑膜（synovial membrane）；分泌滑液</td></tr>
+        <tr><td>韧带 Ligaments</td><td>连接骨与骨；提供被动稳定性；限制异常运动</td></tr>
+        <tr><td>半月板 Menisci</td><td>纤维软骨垫；减震、增加接触面积、改善关节匹配（膝关节）</td></tr>
+        <tr><td>滑液囊 Bursae</td><td>充满滑液的囊；减少肌腱与骨之间的摩擦</td></tr>
+        <tr><td>关节软骨 Articular cartilage</td><td>透明软骨；减少摩擦、吸收冲击</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2.5 稳定性 vs 灵活性权衡</h3>
+    <div class="key-concept animate-in">
+      <h3>稳定性-灵活性权衡 Stability-Mobility Trade-off</h3>
+      <p>关节结构在稳定性和灵活性之间取得平衡：<strong>稳定性越高，灵活性越低；灵活性越高，稳定性越差。</strong></p>
+      <table class="sub-table">
+        <tr><td>肩关节</td><td>最灵活（多轴运动）→ 稳定性最差 → 最易脱位</td></tr>
+        <tr><td>髋关节</td><td>球窝关节但深髋臼 + 强韧韧带 → 稳定性高 → 活动范围小于肩</td></tr>
+        <tr><td>膝关节</td><td>铰链关节 + 复杂半月板/交叉韧带 → 稳定性高 → 仅屈伸为主</td></tr>
+      </table>
+    </div>
+
+    <h3>2.6 常见关节损伤</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>损伤</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>脱位 Dislocation</td><td>关节面完全分离；肩关节最常见</td></tr>
+        <tr><td>半脱位 Subluxation</td><td>关节面部分分离</td></tr>
+        <tr><td>韧带扭伤 Sprain</td><td>韧带过度拉伸或撕裂；分I/II/III度</td></tr>
+        <tr><td>半月板损伤</td><td>扭转力导致撕裂；膝关节常见</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 3: MUSCULAR SYSTEM DETAILED -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="muscles" class="section-divider animate-in">
+    <h2>3. 肌肉系统详解 Muscular System — Detailed</h2>
+
+    <!-- ─── UPPER BODY ─── -->
+    <h3>3.1 上肢肌群 Upper Body Muscles</h3>
+
+    <div class="muscle-detail animate-in">
+      <h4>胸大肌 Pectoralis Major</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>锁骨内侧半、胸骨前面、第1-6肋软骨</dd>
+        <dt>止点</dt><dd>肱骨大结节嵴（lateral lip of intertubercular groove）</dd>
+        <dt>功能</dt><dd>主要：肩关节水平内屈（horizontal adduction）；次要：内收、内旋</dd>
+        <dt>神经</dt><dd>胸内侧神经（medial pectoral nerve, C8-T1）、胸外侧神经（lateral pectoral nerve, C5-C7）</dd>
+        <dt>训练</dt><dd>卧推（bench press）、俯卧撑（push-up）、飞鸟（fly）、双杠臂屈伸</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>胸小肌 Pectoralis Minor</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>第3-5肋前面</dd>
+        <dt>止点</dt><dd>肩胛骨喙突（coracoid process）</dd>
+        <dt>功能</dt><dd>主要：拉肩胛骨前伸和下回旋；辅助呼吸（提肋）</dd>
+        <dt>神经</dt><dd>胸内侧神经（C8-T1）</dd>
+        <dt>临床</dt><dd>过紧可导致圆肩体态（rounded shoulders）和胸廓出口综合征</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>背阔肌 Latissimus Dorsi</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>T7-L5棘突、骶骨、髂嵴后部、下3-4肋</dd>
+        <dt>止点</dt><dd>肱骨小结节嵴（medial lip of intertubercular groove）</dd>
+        <dt>功能</dt><dd>主要：肩关节伸展、内收、内旋；"游泳肌"</dd>
+        <dt>神经</dt><dd>胸背神经（thoracodorsal nerve, C6-C8）</dd>
+        <dt>训练</dt><dd>引体向上（pull-up）、高位下拉（lat pulldown）、划船（row）、硬拉</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>三角肌 Deltoid（三束）</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>前束：锁骨外侧1/3；中束：肩峰；后束：肩胛冈</dd>
+        <dt>止点</dt><dd>三角肌粗隆（deltoid tuberosity）</dd>
+        <dt>功能</dt><dd>前束：肩屈曲、水平内屈；中束：肩外展（主要）；后束：肩伸展、水平外展</dd>
+        <dt>神经</dt><dd>腋神经（axillary nerve, C5-C6）</dd>
+        <dt>训练</dt><dd>推举（press）、侧平举（lateral raise）、前平举、反向飞鸟</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>斜方肌 Trapezius（三部分）</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>枕外隆凸、项韧带、C1-T12棘突</dd>
+        <dt>止点</dt><dd>锁骨外侧1/3、肩峰、肩胛冈</dd>
+        <dt>功能</dt><dd>上部：上提肩胛骨（耸肩）；中部：后缩肩胛骨；下部：下压肩胛骨、上回旋</dd>
+        <dt>神经</dt><dd>副神经（spinal accessory nerve, CN XI）+ C3-C4本体感觉</dd>
+        <dt>训练</dt><dd>耸肩（shrug）、划船、引体向上、直立划船</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>菱形肌 Rhomboid Major &amp; Minor</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>小菱形肌：C7-T1棘突；大菱形肌：T2-T5棘突</dd>
+        <dt>止点</dt><dd>肩胛骨内侧缘（ medial border）</dd>
+        <dt>功能</dt><dd>后缩并上回旋肩胛骨；固定肩胛骨于胸壁</dd>
+        <dt>神经</dt><dd>肩胛背神经（dorsal scapular nerve, C4-C5）</dd>
+        <dt>临床</dt><dd>菱形肌无力导致翼状肩胛（winged scapula）</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>肩胛提肌 Levator Scapulae</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>C1-C4横突后结节</dd>
+        <dt>止点</dt><dd>肩胛骨上角（superior angle）</dd>
+        <dt>功能</dt><dd>上提肩胛骨；下回旋</dd>
+        <dt>神经</dt><dd>肩胛背神经（C3-C5）、颈丛（C3-C4）</dd>
+        <dt>临床</dt><dd>紧张可导致颈部疼痛和活动受限</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>肩袖肌群 Rotator Cuff (SITS)</h4>
+      <div class="card card-accent" style="margin:0.75rem 0;">
+        <strong>SITS记忆法：</strong>Supraspinatus（冈上肌）= S, Infraspinatus（冈下肌）= I, Teres minor（小圆肌）= T, Subscapularis（肩胛下肌）= S
+      </div>
+      <table class="anatomy-table">
+        <thead><tr><th>肌肉</th><th>起点</th><th>止点</th><th>功能</th><th>神经</th></tr></thead>
+        <tbody>
+          <tr><td>冈上肌</td><td>冈上窝</td><td>肱骨大结节上部</td><td>肩外展（启动0-15°）</td><td>肩胛上神经（C5-C6）</td></tr>
+          <tr><td>冈下肌</td><td>冈下窝</td><td>肱骨大结节中部</td><td>肩外旋</td><td>肩胛上神经（C5-C6）</td></tr>
+          <tr><td>小圆肌</td><td>肩胛骨外侧缘上2/3</td><td>肱骨大结节下部</td><td>肩外旋</td><td>腋神经（C5-C6）</td></tr>
+          <tr><td>肩胛下肌</td><td>肩胛下窝</td><td>肱骨小结节</td><td>肩内旋</td><td>肩胛下神经（C5-C6）</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.9rem;color:var(--text-muted);">注：冈上肌是肩袖损伤最常见的肌肉，因为它在肩外展时承受最大应力（肩峰下间隙狭窄）。</p>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>肱二头肌 Biceps Brachii</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>长头：肩胛骨盂上结节（supraglenoid tubercle）；短头：喙突（coracoid process）</dd>
+        <dt>止点</dt><dd>桡骨粗隆（radial tuberosity）</dd>
+        <dt>功能</dt><dd>主要：肘关节屈曲、前臂旋后（supination）；次要：肩关节屈曲</dd>
+        <dt>神经</dt><dd>肌皮神经（musculocutaneous nerve, C5-C6）</dd>
+        <dt>训练</dt><dd>弯举（curl）、引体向上、锤式弯举</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>肱肌 Brachialis</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>肱骨前面远端2/3</dd>
+        <dt>止点</dt><dd>尺骨粗隆（tuberosity）和冠突（coronoid process）</dd>
+        <dt>功能</dt><dd>肘关节屈曲（纯屈肘肌，不受前臂旋前旋后影响）</dd>
+        <dt>神经</dt><dd>肌皮神经（C5-C6）；部分由桡神经分支支配</dd>
+        <dt>临床</dt><dd>被称为"肘关节的股四头肌"；是肘屈的主力肌</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>肱桡肌 Brachioradialis</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>肱骨外侧髁上嵴（lateral supracondylar ridge）</dd>
+        <dt>止点</dt><dd>桡骨茎突（styloid process）</dd>
+        <dt>功能</dt><dd>肘关节屈曲（半旋前位最有效）</dd>
+        <dt>神经</dt><dd>桡神经（radial nerve, C5-C6）</dd>
+        <dt>训练</dt><dd>锤式弯举（hammer curl）、反握弯举</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>肱三头肌 Triceps Brachii</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>长头：肩胛骨盂下结节（infraglenoid tubercle）；外侧头：肱骨后面桡神经沟外上方；内侧头：肱骨后面桡神经沟内下方</dd>
+        <dt>止点</dt><dd>尺骨鹰嘴（olecranon process）</dd>
+        <dt>功能</dt><dd>主要：肘关节伸展；长头辅助：肩关节伸展和内收</dd>
+        <dt>神经</dt><dd>桡神经（C6-C8）</dd>
+        <dt>训练</dt><dd>窄距卧推、臂屈伸（extension）、绳索下压（pushdown）、双杠臂屈伸</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>肘肌 Anconeus</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>肱骨外上髁</dd>
+        <dt>止点</dt><dd>尺骨鹰嘴外侧</dd>
+        <dt>功能</dt><dd>辅助肘关节伸展；稳定肘关节</dd>
+        <dt>神经</dt><dd>桡神经（C7-C8）</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>前臂屈/伸肌群</h4>
+      <table class="anatomy-table">
+        <thead><tr><th>肌肉</th><th>起点</th><th>功能</th><th>神经</th></tr></thead>
+        <tbody>
+          <tr><td>桡侧腕屈肌</td><td>肱骨内上髁</td><td>腕屈曲、桡偏</td><td>正中神经（C6-C7）</td></tr>
+          <tr><td>尺侧腕屈肌</td><td>肱骨内上髁 + 鹰嘴</td><td>腕屈曲、尺偏</td><td>尺神经（C7-T1）</td></tr>
+          <tr><td>桡侧腕长伸肌</td><td>肱骨外上髁</td><td>腕伸展、桡偏</td><td>桡神经（C6-C7）</td></tr>
+          <tr><td>桡侧腕短伸肌</td><td>肱骨外上髁</td><td>腕伸展</td><td>骨间后神经（C7-C8）</td></tr>
+          <tr><td>尺侧腕伸肌</td><td>肱骨外上髁</td><td>腕伸展、尺偏</td><td>骨间后神经（C7-C8）</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.88rem;color:var(--text-muted);">注：肱骨内上髁是前臂屈肌群总腱起点（common flexor tendon），外上髁是伸肌群总腱起点。反复腕部用力可导致"高尔夫球肘"（内上髁炎）或"网球肘"（外上髁炎）。</p>
+    </div>
+
+    <!-- ─── CORE ─── -->
+    <h3>3.2 核心肌群 Core Muscles</h3>
+
+    <div class="muscle-detail animate-in">
+      <h4>腹直肌 Rectus Abdominis</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>耻骨联合和耻骨嵴</dd>
+        <dt>止点</dt><dd>剑突（xiphoid process）和第5-7肋软骨</dd>
+        <dt>功能</dt><dd>主要：脊柱屈曲（trunk flexion）；次要：骨盆后倾、压缩腹腔（增加腹内压）</dd>
+        <dt>神经</dt><dd>肋间神经（intercostal nerves, T7-T12）</dd>
+        <dt>训练</dt><dd>卷腹（crunch）、悬垂举腿、仰卧起坐</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>腹外斜肌 External Oblique</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>下8肋外面（第5-12肋）</dd>
+        <dt>止点</dt><dd>髂嵴（iliac crest）、腹白线（linea alba）、耻骨结节</dd>
+        <dt>功能</dt><dd>主要：脊柱侧屈和对侧旋转；压缩腹腔</dd>
+        <dt>神经</dt><dd>肋间神经（T7-T12）+ 髂腹下神经（T12-L1）</dd>
+        <dt>训练</dt><dd>俄罗斯转体、侧卷腹、伐木动作（woodchop）</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>腹内斜肌 Internal Oblique</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>胸腰筋膜（thoracolumbar fascia）、髂嵴、腹股沟韧带外侧1/2</dd>
+        <dt>止点</dt><dd>第10-12肋下缘、腹白线、耻骨嵴</dd>
+        <dt>功能</dt><dd>主要：脊柱侧屈和同侧旋转；辅助脊柱屈曲</dd>
+        <dt>神经</dt><dd>肋间神经（T7-T12）、髂腹下神经、髂腹股沟神经</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>腹横肌 Transversus Abdominis</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>下6肋内面、胸腰筋膜、髂嵴、腹股沟韧带外侧1/3</dd>
+        <dt>止点</dt><dd>腹白线</dd>
+        <dt>功能</dt><dd>压缩腹腔、增加腹内压（核心稳定的关键）；不产生明显的脊柱运动</dd>
+        <dt>神经</dt><dd>肋间神经（T7-T12）、髂腹下神经</dd>
+        <dt>临床</dt><dd>核心稳定性训练的首要目标肌；激活顺序：腹横肌→多裂肌→膈肌→盆底肌</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>竖脊肌 Erector Spinae（三柱）</h4>
+      <table class="anatomy-table">
+        <thead><tr><th>肌肉</th><th>位置</th><th>起点</th><th>止点</th><th>功能</th></tr></thead>
+        <tbody>
+          <tr><td>髂肋肌 Iliocostalis</td><td>最外侧</td><td>髂嵴、下6肋</td><td>上6肋、C4-C6横突</td><td>脊柱伸展、侧屈</td></tr>
+          <tr><td>最长肌 Longissimus</td><td>中间</td><td>骶骨、髂嵴、L1-L4横突</td><td>乳突（mastoid process）、C2-T12横突</td><td>脊柱伸展</td></tr>
+          <tr><td>棘肌 Spinalis</td><td>最内侧</td><td>T11-L2棘突</td><td>T2-T8棘突</td><td>脊柱伸展</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.88rem;color:var(--text-muted);">神经支配：脊神经后支（dorsal rami）。竖脊肌是维持直立姿势的主要抗重力肌。</p>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>多裂肌 Multifidus</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>骶骨后表面、髂后上棘、腰椎乳突、胸椎横突</dd>
+        <dt>止点</dt><dd>上方2-4节椎骨棘突</dd>
+        <dt>功能</dt><dd>脊柱伸展和对侧旋转；节段性稳定（segmental stability）</dd>
+        <dt>神经</dt><dd>脊神经后支</dd>
+        <dt>临床</dt><dd>腰痛患者多裂肌常萎缩和脂肪浸润；是腰椎稳定性训练的关键目标</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>腰方肌 Quadratus Lumborum</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>髂嵴后部</dd>
+        <dt>止点</dt><dd>第12肋下缘、L1-L4横突</dd>
+        <dt>功能</dt><dd>脊柱侧屈；固定第12肋（辅助深呼气）；骨盆侧倾</dd>
+        <dt>神经</dt><dd>腰丛前支（T12-L3）</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>膈肌 Diaphragm</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>剑突后面、下6肋软骨内面、L1-L3椎体</dd>
+        <dt>止点</dt><dd>中心腱（central tendon）</dd>
+        <dt>功能</dt><dd>主要吸气肌；收缩时膈顶下降→胸腔容积增大→吸气；增加腹内压</dd>
+        <dt>神经</dt><dd>膈神经（phrenic nerve, C3-C5）</dd>
+        <dt>临床</dt><dd>"C3, 4, 5 keeps the diaphragm alive"；膈肌是核心稳定的"屋顶"</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>盆底肌 Pelvic Floor Muscles</h4>
+      <dl class="meta">
+        <dt>主要肌肉</dt><dd>提肛肌（levator ani）：耻骨直肠肌、耻骨尾骨肌、髂尾骨肌；尾骨肌（coccygeus）</dd>
+        <dt>功能</dt><dd>支撑盆腔脏器；控制排尿排便；核心稳定的"地板"</dd>
+        <dt>神经</dt><dd>阴部神经（pudendal nerve, S2-S4）</dd>
+        <dt>临床</dt><dd>盆底功能障碍可导致尿失禁、盆腔器官脱垂；与核心训练密切相关</dd>
+      </dl>
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>核心稳定性 = 腹横肌（前壁）+ 多裂肌（后壁）+ 膈肌（顶）+ 盆底肌（底）协同收缩，形成"腹内压气缸"。NSCA常考核心肌群的协同激活顺序和功能。
+    </div>
+
+    <!-- ─── LOWER BODY ─── -->
+    <h3>3.3 下肢肌群 Lower Body Muscles</h3>
+
+    <div class="muscle-detail animate-in">
+      <h4>臀大肌 Gluteus Maximus</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>髂骨翼外面后部、骶骨和尾骨后面、骶结节韧带</dd>
+        <dt>止点</dt><dd>髂胫束（IT band）和股骨臀肌粗隆</dd>
+        <dt>功能</dt><dd>主要：髋关节伸展和外旋；上部纤维协助外展，下部纤维协助内收</dd>
+        <dt>神经</dt><dd>臀下神经（inferior gluteal nerve, L5-S2）</dd>
+        <dt>训练</dt><dd>深蹲、硬拉、臀推（hip thrust）、髋屈伸（hip extension）、弓步</dd>
+        <dt>临床</dt><dd>人体最大最有力的肌肉之一；久坐可导致"臀肌失忆症"（gluteal amnesia）</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>臀中肌 Gluteus Medius &amp; 臀小肌 Gluteus Minimus</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>髂骨翼外面（髂前上棘和髂嵴之间）</dd>
+        <dt>止点</dt><dd>股骨大转子外侧面</dd>
+        <dt>功能</dt><dd>主要：髋关节外展；前部纤维协助内旋；稳定骨盆（单腿站立时防止对侧骨盆下垂）</dd>
+        <dt>神经</dt><dd>臀上神经（superior gluteal nerve, L4-S1）</dd>
+        <dt>训练</dt><dd>侧卧髋外展、弹力带行走（monster walk）、单腿硬拉</dd>
+        <dt>临床</dt><dd>无力导致Trendelenburg征（单腿站立时对侧骨盆下垂）</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>梨状肌 Piriformis</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>骶骨前面（S2-S4）</dd>
+        <dt>止点</dt><dd>股骨大转子上缘</dd>
+        <dt>功能</dt><dd>髋关节外旋、外展（髋伸展位时）；屈髋位时协助外旋</dd>
+        <dt>神经</dt><dd>骶丛神经（L5-S2）</dd>
+        <dt>临床</dt><dd>梨状肌紧张可压迫坐骨神经→梨状肌综合征（piriformis syndrome）</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>髂腰肌 Iliopsoas (Psoas Major + Iliacus)</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>腰大肌：T12-L5椎体侧面和横突；髂肌：髂窝</dd>
+        <dt>止点</dt><dd>股骨小转子（lesser trochanter）</dd>
+        <dt>功能</dt><dd>主要：髋关节屈曲；腰大肌协助脊柱屈曲和侧屈</dd>
+        <dt>神经</dt><dd>股神经（femoral nerve, L2-L4）</dd>
+        <dt>训练</dt><dd>悬垂举腿、高抬腿、登山者（mountain climber）</dd>
+        <dt>临床</dt><dd>久坐导致髂腰肌缩短→骨盆前倾→腰椎过伸→下背痛</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>股四头肌 Quadriceps Femoris（四头）</h4>
+      <table class="anatomy-table">
+        <thead><tr><th>肌肉</th><th>起点</th><th>止点</th><th>功能</th></tr></thead>
+        <tbody>
+          <tr><td>股直肌 Rectus femoris</td><td>髂前下棘（AIIS）</td><td rowspan="4">通过髌韧带止于胫骨粗隆</td><td rowspan="4">膝关节伸展；股直肌协助髋关节屈曲</td></tr>
+          <tr><td>股外侧肌 Vastus lateralis</td><td>股骨大转子、粗线外侧唇</td></tr>
+          <tr><td>股内侧肌 Vastus medialis</td><td>粗线内侧唇</td></tr>
+          <tr><td>股中间肌 Vastus intermedius</td><td>股骨前面</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.88rem;">神经支配：股神经（L2-L4）。训练：深蹲、腿举（leg press）、腿屈伸（leg extension）、弓步。</p>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>腘绳肌 Hamstrings（三头）</h4>
+      <table class="anatomy-table">
+        <thead><tr><th>肌肉</th><th>起点</th><th>止点</th><th>功能</th></tr></thead>
+        <tbody>
+          <tr><td>股二头肌 Biceps femoris</td><td>长头：坐骨结节；短头：股骨粗线外侧唇</td><td>腓骨头</td><td>膝屈曲、髋伸展（长头）；膝外旋</td></tr>
+          <tr><td>半腱肌 Semitendinosus</td><td>坐骨结节</td><td>胫骨粗隆内侧</td><td>膝屈曲、髋伸展；膝内旋</td></tr>
+          <tr><td>半膜肌 Semimembranosus</td><td>坐骨结节</td><td>胫骨内侧髁后面</td><td>膝屈曲、髋伸展；膝内旋</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.88rem;">神经支配：坐骨神经（sciatic nerve, L5-S2）。训练：硬拉、腿弯举（leg curl）、GHR（glute-ham raise）。</p>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>内收肌群 Adductors</h4>
+      <table class="anatomy-table">
+        <thead><tr><th>肌肉</th><th>起点</th><th>止点</th><th>功能</th></tr></thead>
+        <tbody>
+          <tr><td>长收肌 Adductor longus</td><td>耻骨体</td><td>股骨粗线内侧唇中部</td><td>髋内收、屈曲</td></tr>
+          <tr><td>短收肌 Adductor brevis</td><td>耻骨下支</td><td>股骨粗线内侧唇上部</td><td>髋内收</td></tr>
+          <tr><td>大收肌 Adductor magnus</td><td>耻骨下支、坐骨支</td><td>股骨粗线内侧唇、内收肌结节</td><td>髋内收、伸展（后部纤维）</td></tr>
+          <tr><td>股薄肌 Gracilis</td><td>耻骨联合下方</td><td>胫骨粗隆内侧</td><td>髋内收、膝屈曲</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.88rem;">神经支配：闭孔神经（obturator nerve, L2-L4）。大收肌后部纤维受坐骨神经支配。内收肌拉伤在足球、冰球等运动中常见。</p>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>阔筋膜张肌 Tensor Fasciae Latae (TFL)</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>髂前上棘（ASIS）外侧、髂嵴前部</dd>
+        <dt>止点</dt><dd>髂胫束（iliotibial band, ITB）</dd>
+        <dt>功能</dt><dd>髋关节屈曲、外展、内旋；协助膝关节伸展</dd>
+        <dt>神经</dt><dd>臀上神经（L4-L5）</dd>
+        <dt>临床</dt><dd>TFL过紧→髂胫束紧张→ITB综合征（跑步者膝）</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>腓肠肌 Gastrocnemius</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>内侧头：股骨内侧髁；外侧头：股骨外侧髁</dd>
+        <dt>止点</dt><dd>跟骨（calcaneus）通过跟腱（Achilles tendon）</dd>
+        <dt>功能</dt><dd>主要：踝关节跖屈（plantarflexion）；次要：膝关节屈曲</dd>
+        <dt>神经</dt><dd>胫神经（tibial nerve, S1-S2）</dd>
+        <dt>训练</dt><dd>提踵（calf raise）、跳绳、跑步</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>比目鱼肌 Soleus</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>胫骨和腓骨后面（膝关节下方）</dd>
+        <dt>止点</dt><dd>跟骨通过跟腱</dd>
+        <dt>功能</dt><dd>踝关节跖屈（慢肌纤维为主；维持站立姿势的抗重力肌）</dd>
+        <dt>神经</dt><dd>胫神经（S1-S2）</dd>
+        <dt>临床</dt><dd>膝关节伸展位时比目鱼肌更活跃（腓肠肌跨膝关节）</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>胫骨前肌 Tibialis Anterior</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>胫骨外侧髁和外侧面上2/3</dd>
+        <dt>止点</dt><dd>内侧楔骨内侧面、第一跖骨底</dd>
+        <dt>功能</dt><dd>踝关节背屈（dorsiflexion）、足内翻（inversion）</dd>
+        <dt>神经</dt><dd>腓深神经（deep peroneal nerve, L4-L5）</dd>
+        <dt>临床</dt><dd>胫骨前肌无力→足下垂（foot drop）；跑步者可发生胫骨前肌综合征</dd>
+      </dl>
+    </div>
+
+    <div class="muscle-detail animate-in">
+      <h4>腓骨肌 Peroneus (Fibularis) Longus &amp; Brevis</h4>
+      <dl class="meta">
+        <dt>起点</dt><dd>腓骨长肌：腓骨外侧面上2/3；腓骨短肌：腓骨外侧面下2/3</dd>
+        <dt>止点</dt><dd>长肌：内侧楔骨、第一跖骨底；短肌：第五跖骨粗隆</dd>
+        <dt>功能</dt><dd>踝关节跖屈、足外翻（eversion）</dd>
+        <dt>神经</dt><dd>腓浅神经（superficial peroneal nerve, L5-S1）</dd>
+        <dt>临床</dt><dd>第五跖骨基底部骨折（Jones fracture）与腓骨短肌牵拉有关</dd>
+      </dl>
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>膝关节伸展=股四头肌；膝关节屈曲=腘绳肌+腓肠肌。髋关节伸展=臀大肌+腘绳肌。踝关节跖屈=腓肠肌+比目鱼肌。踝关节背屈=胫骨前肌。
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 4: MUSCLE CONTRACTION PHYSIOLOGY -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="physiology" class="section-divider animate-in">
+    <h2>4. 肌肉收缩生理学 Muscle Contraction Physiology</h2>
+
+    <h3>4.1 滑动丝理论 Sliding Filament Theory</h3>
+    <div class="key-concept animate-in">
+      <h3>肌丝滑动机制</h3>
+      <p><strong>肌丝滑动理论</strong>（Huxley &amp; Niedergerke, 1954）描述了肌肉收缩的分子机制：</p>
+      <ol>
+        <li><strong>神经冲动到达</strong>神经肌肉接头（neuromuscular junction）→释放乙酰胆碱（ACh）</li>
+        <li><strong>动作电位传播</strong>至肌膜→经横小管（T-tubules）→触发肌浆网（sarcoplasmic reticulum）释放Ca²⁺</li>
+        <li><strong>Ca²⁺与肌钙蛋白C（troponin C）结合</strong>→构象变化→原肌球蛋白（tropomyosin）移位→暴露肌动蛋白（actin）上的结合位点</li>
+        <li><strong>横桥（cross-bridge）形成</strong>：肌球蛋白头部（myosin head）与肌动蛋白结合→构象变化（power stroke）→拉动细丝向M线滑动</li>
+        <li><strong>ATP水解</strong>→横桥脱离→肌球蛋白头部复位→可再次与新的肌动蛋白结合（横桥循环）</li>
+        <li><strong>舒张</strong>：Ca²⁺被泵回肌浆网→肌钙蛋白-原肌球蛋白复合体复位→遮蔽结合位点→横桥无法形成</li>
+      </ol>
+    </div>
+
+    <div class="annotation">
+      <strong>🎓 Annotation:</strong> 肌丝本身并不缩短——粗丝（myosin）和细丝（actin）长度不变，而是细丝被拉过粗丝之间的空间，使肌节（sarcomere）缩短。这就是"滑动"的含义。肌肉产生的最大力取决于同时形成的横桥数量，这与肌节长度有关（长度-张力关系）。
+    </div>
+
+    <h3>4.2 运动单位 Motor Unit</h3>
+    <div class="key-concept animate-in">
+      <h3>运动单位结构</h3>
+      <p><strong>运动单位</strong>（motor unit）= 一个α运动神经元（alpha motor neuron）+ 其支配的所有肌纤维。</p>
+      <table class="anatomy-table">
+        <thead><tr><th>特征</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>运动神经元</td><td>胞体位于脊髓前角；轴突延伸至肌肉</td></tr>
+          <tr><td>神经肌肉接头</td><td>突触结构；ACh释放→终板电位→肌纤维动作电位</td></tr>
+          <tr><td>运动单位大小</td><td>运动单位比率（motor unit ratio）：一个神经元支配的肌纤维数（眼外肌约3:1，腓肠肌约2000:1）</td></tr>
+          <tr><td>运动单位类型</td><td>小型运动单位（S型）：慢肌纤维，精细控制；大型运动单位（FF型）：快肌纤维，力量输出</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.3 运动单位募集 Motor Unit Recruitment — Size Principle</h3>
+    <div class="key-concept animate-in">
+      <h3>亨内曼大小原则 Henneman's Size Principle</h3>
+      <p><strong>运动单位按照从小到大的顺序被募集：</strong></p>
+      <ol>
+        <li><strong>小运动单位</strong>（S型）：阈值最低→最先被激活→慢肌纤维→低力量、高耐力</li>
+        <li><strong>中等运动单位</strong>（FR型）：中等阈值→中间被激活→快氧化纤维</li>
+        <li><strong>大运动单位</strong>（FF型）：阈值最高→最后被激活→快糖酵解纤维→高力量、低耐力</li>
+      </ol>
+      <p>这意味着<strong>低强度收缩时只激活小运动单位</strong>，随着力量需求增加，逐渐募集更大的运动单位。</p>
+    </div>
+
+    <div class="annotation">
+      <strong>🎓 Annotation:</strong> 大小原则的训练意义：要训练最大力量，必须以足够大的负荷（通常≥60% 1RM）来激活最大的运动单位。低负荷高次数训练主要训练小运动单位（慢肌纤维），对大运动单位的刺激不足。这就是为什么最大力量训练需要大负荷。
+    </div>
+
+    <h3>4.4 频率编码 Rate Coding</h3>
+    <p><strong>频率编码</strong>（rate coding / frequency coding）是指通过改变运动神经元发放动作电位的<strong>频率</strong>来调节力量输出：</p>
+    <table class="anatomy-table">
+      <thead><tr><th>机制</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>频率增加</td><td>动作电位间隔缩短→强直收缩（tetanus）→力量增大</td></tr>
+        <tr><td>不完全强直</td><td>频率足够高但有微小波动→力量输出增加</td></tr>
+        <tr><td>完全强直</td><td>频率极高→Ca²⁺持续高水平→横桥全部参与→最大力量</td></tr>
+        <tr><td>力量调节</td><td>神经肌肉系统同时使用募集和频率编码来精确调节力量</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.5 肌纤维类型 Muscle Fiber Types</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>特征</th><th>Type I (慢氧化)</th><th>Type IIa (快氧化糖酵解)</th><th>Type IIx (快糖酵解)</th></tr></thead>
+      <tbody>
+        <tr><td>收缩速度</td><td>慢</td><td>快</td><td>最快</td></tr>
+        <tr><td>抗疲劳性</td><td>高</td><td>中等</td><td>低</td></tr>
+        <tr><td>力量输出</td><td>低-中</td><td>中-高</td><td>高</td></tr>
+        <tr><td>线粒体密度</td><td>高</td><td>中等</td><td>低</td></tr>
+        <tr><td>毛细血管密度</td><td>高</td><td>中等</td><td>低</td></tr>
+        <tr><td>肌红蛋白</td><td>高（红色）</td><td>中等</td><td>低（白色）</td></tr>
+        <tr><td>糖原储备</td><td>低</td><td>高</td><td>高</td></tr>
+        <tr><td>主要代谢途径</td><td>有氧氧化</td><td>有氧+无氧</td><td>无氧糖酵解</td></tr>
+        <tr><td>肌球蛋白重链</td><td>MHC I</td><td>MHC IIa</td><td>MHC IIx</td></tr>
+        <tr><td>运动单位类型</td><td>S（小）</td><td>FR（中）</td><td>FF（大）</td></tr>
+        <tr><td>典型分布</td><td>比目鱼肌、竖脊肌</td><td>混合分布</td><td>眼外肌</td></tr>
+        <tr><td>功能</td><td>耐力、姿势维持</td><td>中等力量+耐力</td><td>爆发力、最大力量</td></tr>
+      </tbody>
+    </table>
+
+    <div class="annotation">
+      <strong>🎓 Annotation:</strong> 人类肌纤维类型呈连续谱（continuum），而非离散类别。Type IIa和Type IIx之间可以相互转化（通过训练）。Type I→Type IIa的转化非常困难（需要极端训练）。阻力训练可使Type IIx→IIa转化（增加氧化能力）。耐力训练增加Type I的有氧能力。IIa纤维兼具I型的抗疲劳性和IIx的力量特性，是理想的"全能型"纤维。
+    </div>
+
+    <h3>4.6 力量-速度关系 Force-Velocity Relationship</h3>
+    <div class="key-concept animate-in">
+      <h3>力量-速度曲线</h3>
+      <table class="anatomy-table">
+        <thead><tr><th>收缩类型</th><th>关系</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>向心收缩 Concentric</td><td>速度↑ → 力量↓</td><td>收缩速度越快，产生的最大力越小（横桥形成时间减少）</td></tr>
+          <tr><td>离心收缩 Eccentric</td><td>速度↑ → 力量↑（有限度）</td><td>离心收缩可产生比向心更大的力（约1.5-1.8倍），但有上限</td></tr>
+          <tr><td>等长收缩 Isometric</td><td>速度=0时的最大力</td><td>力量-速度曲线的交点</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.7 长度-张力关系 Length-Tension Relationship</h3>
+    <div class="key-concept animate-in">
+      <h3>长度-张力曲线</h3>
+      <p><strong>肌肉产生的主动张力取决于其收缩时的长度：</strong></p>
+      <ul>
+        <li><strong>最适长度（optimal length）</strong>：肌节长度约2.0-2.2μm时，粗丝和细丝重叠最佳→横桥数量最多→力量最大</li>
+        <li><strong>过短</strong>：细丝相互重叠→横桥形成受阻→力量下降</li>
+        <li><strong>过长</strong>：粗丝和细丝重叠减少→横桥数量减少→力量下降</li>
+      </ul>
+      <p><strong>被动张力</strong>（来自肌节内蛋白质如titin和结缔组织）在肌肉被拉长时增加，叠加在主动张力上。</p>
+    </div>
+
+    <h3>4.8 肌肉肥大机制 Muscle Hypertrophy Mechanisms</h3>
+    <div class="key-concept animate-in">
+      <h3>三大肥大机制</h3>
+      <table class="anatomy-table">
+        <thead><tr><th>机制</th><th>说明</th><th>训练变量</th></tr></thead>
+        <tbody>
+          <tr><td>机械张力 Mechanical Tension</td><td>肌肉承受的机械负荷→激活mTOR通路→蛋白质合成增加</td><td>大负荷（≥60% 1RM）</td></tr>
+          <tr><td>代谢压力 Metabolic Stress</td><td>无氧代谢产物堆积（乳酸、H⁺等）→细胞肿胀→激素反应</td><td>中等负荷+短休息+高容量</td></tr>
+          <tr><td>肌肉损伤 Muscle Damage</td><td>离心收缩导致肌纤维微损伤→修复过程→肌纤维增粗</td><td>离心训练、新颖动作</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.9 神经适应 Neural Adaptations</h3>
+    <p>阻力训练早期（前4-8周）的力量增长主要来自<strong>神经适应</strong>而非肌肉肥大：</p>
+    <table class="anatomy-table">
+      <thead><tr><th>适应</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>运动单位募集增加</td><td>更多运动单位被激活，尤其是大运动单位</td></tr>
+        <tr><td>频率编码增加</td><td>发放频率提高→强直收缩→力量增加</td></tr>
+        <tr><td>运动单位同步化</td><td>更多运动单位同时激活→协调性提高</td></tr>
+        <tr><td>拮抗肌共激活减少</td><td>拮抗肌放松→净力矩增加</td></tr>
+        <tr><td>反射敏感性改变</td><td>肌梭和高尔基腱器官的反应阈值改变</td></tr>
+      </tbody>
+    </table>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>力量-速度曲线：向心收缩速度↑→力量↓；离心收缩可产生更大力量。长度-张力关系：最适肌节长度=最大力量。Size Principle：从小到大募集。神经适应先于肌肉肥大。三大肥大机制：机械张力+代谢压力+肌肉损伤。
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 5: BIOMECHANICS FUNDAMENTALS -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="biomechanics" class="section-divider animate-in">
+    <h2>5. 生物力学基础 Biomechanics Fundamentals</h2>
+
+    <h3>5.1 杠杆系统 Lever Systems</h3>
+    <p>人体运动系统利用三种杠杆类型：</p>
+    <table class="anatomy-table">
+      <thead><tr><th>类型</th><th>排列</th><th>机械优势</th><th>人体示例</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>第一类杠杆<br>First-class</td>
+          <td>支点在中间<br>动力—支点—阻力</td>
+          <td>取决于力臂比</td>
+          <td>头部在寰枕关节的屈伸（斜方肌/胸锁乳突肌向上拉，头部重量向下）</td>
+        </tr>
+        <tr>
+          <td>第二类杠杆<br>Second-class</td>
+          <td>阻力在中间<br>动力—阻力—支点</td>
+          <td>机械优势 &gt;1<br>省力</td>
+          <td>提踵（跖趾关节为支点，体重为阻力，小腿三头肌为动力）</td>
+        </tr>
+        <tr>
+          <td>第三类杠杆<br>Third-class</td>
+          <td>动力在中间<br>阻力—动力—支点</td>
+          <td>机械优势 &lt;1<br>费力但速度快</td>
+          <td>肘关节屈曲（肱二头肌在中间，手部重量为阻力）；绝大多数人体杠杆</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="annotation">
+      <strong>🎓 Annotation:</strong> 人体绝大多数关节运动属于第三类杠杆——动力作用点在支点和阻力之间。这意味着我们牺牲力（需要更大力量）来换取速度和运动范围。例如：肘关节屈曲时，肱二头肌的力臂只有约5cm，而前臂+手的力臂约30cm。机械优势=5/30≈0.17，意味着需要约6倍于阻力的肌肉力。
+    </div>
+
+    <h3>5.2 力与矢量 Force and Vectors</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>概念</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>力 Force</td><td>使物体加速或变形的物理量；单位：牛顿（N）</td></tr>
+        <tr><td>矢量 Vector</td><td>有大小和方向的量（如力、速度、加速度）</td></tr>
+        <tr><td>标量 Scalar</td><td>只有大小的量（如质量、时间、距离）</td></tr>
+        <tr><td>力的分解</td><td>将力分解为垂直分量和水平分量（如踢球时的垂直和水平力）</td></tr>
+        <tr><td>合力 Resultant force</td><td>多个力的矢量和</td></tr>
+        <tr><td>力的合成</td><td>平行四边形法则或三角形法则</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.3 力臂与力矩 Moment Arms and Torque</h3>
+    <div class="key-concept animate-in">
+      <h3>力矩方程</h3>
+      <p><strong>力矩（Torque / Moment of Force）= 力 × 力臂</strong></p>
+      <p style="font-family:var(--font-mono);font-size:1.1rem;text-align:center;margin:1rem 0;">τ = F × d</p>
+      <p>其中：τ = 力矩（N·m），F = 力（N），d = 力臂（moment arm）= 从旋转中心到力的作用线的垂直距离。</p>
+    </div>
+    <table class="anatomy-table">
+      <thead><tr><th>因素</th><th>对力矩的影响</th></tr></thead>
+      <tbody>
+        <tr><td>力增大</td><td>力矩成正比增大</td></tr>
+        <tr><td>力臂增大</td><td>力矩成正比增大</td></tr>
+        <tr><td>力臂为0</td><td>力矩为0（力的作用线通过旋转中心）</td></tr>
+      </tbody>
+    </table>
+
+    <div class="annotation">
+      <strong>🎓 Annotation:</strong> 训练应用：宽握卧推比窄握卧推的力臂更大（杠铃到肩关节的距离更远），因此需要更大的胸肌力量。同样，深蹲时杠铃放在背部越高（高杠位），躯干前倾越少，力臂越短，对竖脊肌的需求越小。理解力矩有助于分析不同训练动作的力学难度。
+    </div>
+
+    <h3>5.4 重心与支撑面 Center of Gravity &amp; Base of Support</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>概念</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>重心 Center of Gravity (COG)</td><td>物体各部分所受重力的合力作用点；人体约在脐下（直立时第2骶椎前方）</td></tr>
+        <tr><td>支撑面 Base of Support (BOS)</td><td>身体与支撑面接触点围成的区域</td></tr>
+        <tr><td>稳定性条件</td><td>重心投影落在支撑面内；支撑面越大、重心越低→稳定性越高</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.5 稳定性原则 Stability Principles</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>原则</th><th>应用</th></tr></thead>
+      <tbody>
+        <tr><td>增大支撑面</td><td>双脚分开站立比双脚并拢更稳定</td></tr>
+        <tr><td>降低重心</td><td>深蹲姿势比直立姿势更稳定</td></tr>
+        <tr><td>增加质量</td><td>体重较大的人更难被推动</td></tr>
+        <tr><td>重心投影在支撑面中心</td><td>偏离中心→稳定性降低</td></tr>
+        <tr><td>摩擦力</td><td>增加摩擦力可提高稳定性（如穿防滑鞋）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.6 运动链 Kinetic Chain</h3>
+    <div class="key-concept animate-in">
+      <h3>开链 vs 闭链运动 Open vs Closed Kinetic Chain</h3>
+      <table class="anatomy-table">
+        <thead><tr><th>特征</th><th>开链 Open Kinetic Chain (OKC)</th><th>闭链 Closed Kinetic Chain (CKC)</th></tr></thead>
+        <tbody>
+          <tr><td>定义</td><td>远端肢体自由运动（不固定）</td><td>远端肢体固定在支撑面上</td></tr>
+          <tr><td>关节剪切力</td><td>较大（尤其是膝关节前剪切力）</td><td>较小（压缩力为主）</td></tr>
+          <tr><td>肌肉激活模式</td><td>单关节/孤立肌肉训练</td><td>多关节/多肌肉协同</td></tr>
+          <tr><td>功能性</td><td>较低（与大多数运动模式不同）</td><td>较高（模拟运动和日常活动）</td></tr>
+          <tr><td>示例</td><td>腿屈伸、腿弯举、飞鸟、弯举</td><td>深蹲、弓步、俯卧撑、引体向上</td></tr>
+          <tr><td>康复应用</td><td>早期隔离训练、特定肌肉强化</td><td>后期功能训练、本体感觉训练</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.7 功率方程 Power Equation</h3>
+    <div class="key-concept animate-in">
+      <h3>功率 = 力 × 速度</h3>
+      <p style="font-family:var(--font-mono);font-size:1.1rem;text-align:center;margin:1rem 0;">Power (W) = Force (N) × Velocity (m/s)</p>
+      <p><strong>功率</strong>是做功的速率。在力量训练中，功率输出取决于在多快的速度下移动多大的负荷。</p>
+      <table class="sub-table">
+        <tr><td>高力量+低速度</td><td>= 低功率（如慢速深蹲）</td></tr>
+        <tr><td>低力量+高速度</td><td>= 低功率（如快速空手动作）</td></tr>
+        <tr><td>高力量+高速度</td><td>= 高功率（如爆发力训练、奥林匹克举）</td></tr>
+      </table>
+    </div>
+
+    <h3>5.8 拉伸-缩短周期 Stretch-Shortening Cycle (SSC)</h3>
+    <div class="key-concept animate-in">
+      <h3>SSC机制</h3>
+      <p><strong>拉伸-缩短周期</strong>是指肌肉在向心收缩前先进行离心预拉伸，从而产生更大的力量输出。</p>
+      <ol>
+        <li><strong>离心阶段（Eccentric phase）</strong>：肌肉被拉长→弹性势能储存于肌腱和肌肉内→肌梭被激活→牵张反射</li>
+        <li><strong>摊还期（Amortization phase）</strong>：离心到向心的转换期→越短越好（能量泄漏最小化）</li>
+        <li><strong>向心阶段（Concentric phase）</strong>：储存的弹性势能释放+牵张反射增强→力量输出增加（约增加15-25%）</li>
+      </ol>
+    </div>
+
+    <div class="annotation">
+      <strong>🎓 Annotation:</strong> SSC在几乎所有快速运动中都存在：跑步（地面反作用力）、跳跃（下蹲-起跳）、投掷（预拉伸-加速）。训练SSC的最佳方式是增强式训练（plyometrics）：跳深（depth jump）、跳跃蹲（jump squat）等。摊还期的缩短是SSC效率的关键——这就是为什么快速反向动作比慢速预拉伸更有效。
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>第三类杠杆是人体最常见的杠杆类型（费力但省距离/增速度）。力矩=力×力臂。功率=力×速度。SSC三阶段：离心→摊还→向心。CKC比OKC更功能性，关节剪切力更小。
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 6: PLANES AND JOINT MOTIONS -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="planes" class="section-divider animate-in">
+    <h2>6. 运动平面与关节运动详解 Planes &amp; Joint Motions</h2>
+
+    <h3>6.1 矢状面运动 Sagittal Plane Motions</h3>
+    <table class="anatomy-table plane-table">
+      <thead><tr><th>运动</th><th>英文</th><th>关节</th><th>主要肌肉</th></tr></thead>
+      <tbody>
+        <tr><td>屈曲</td><td>Flexion</td><td>肩关节、肘关节、髋关节、膝关节、脊柱</td><td>三角肌前束、肱二头肌、髂腰肌、股四头肌、腹直肌</td></tr>
+        <tr><td>伸展</td><td>Extension</td><td>肩关节、肘关节、髋关节、膝关节、脊柱</td><td>三角肌后束、肱三头肌、臀大肌+腘绳肌、股四头肌、竖脊肌</td></tr>
+        <tr><td>过伸</td><td>Hyperextension</td><td>脊柱、膝关节</td><td>竖脊肌（腰椎过伸）、股四头肌（膝过伸）</td></tr>
+        <tr><td>背屈</td><td>Dorsiflexion</td><td>踝关节</td><td>胫骨前肌、趾长伸肌</td></tr>
+        <tr><td>跖屈</td><td>Plantarflexion</td><td>踝关节</td><td>腓肠肌、比目鱼肌、胫骨后肌</td></tr>
+      </tbody>
+    </table>
+
+    <h3>6.2 额状面运动 Frontal Plane Motions</h3>
+    <table class="anatomy-table plane-table">
+      <thead><tr><th>运动</th><th>英文</th><th>关节</th><th>主要肌肉</th></tr></thead>
+      <tbody>
+        <tr><td>外展</td><td>Abduction</td><td>肩关节、髋关节、脊柱</td><td>三角肌中束、臀中肌/臀小肌、腰方肌</td></tr>
+        <tr><td>内收</td><td>Adduction</td><td>肩关节、髋关节</td><td>胸大肌、背阔肌、大收肌、长收肌</td></tr>
+        <tr><td>侧屈</td><td>Lateral flexion</td><td>脊柱</td><td>腹外斜肌、腹内斜肌、腰方肌、竖脊肌</td></tr>
+        <tr><td>内翻</td><td>Inversion</td><td>距下关节</td><td>胫骨前肌、胫骨后肌</td></tr>
+        <tr><td>外翻</td><td>Eversion</td><td>距下关节</td><td>腓骨长肌、腓骨短肌</td></tr>
+      </tbody>
+    </table>
+
+    <h3>6.3 水平面运动 Transverse Plane Motions</h3>
+    <table class="anatomy-table plane-table">
+      <thead><tr><th>运动</th><th>英文</th><th>关节</th><th>主要肌肉</th></tr></thead>
+      <tbody>
+        <tr><td>内旋</td><td>Internal (medial) rotation</td><td>肩关节、髋关节</td><td>肩胛下肌、胸大肌、阔筋膜张肌、臀中肌前部纤维</td></tr>
+        <tr><td>外旋</td><td>External (lateral) rotation</td><td>肩关节、髋关节</td><td>冈下肌、小圆肌、梨状肌、臀大肌</td></tr>
+        <tr><td>旋前</td><td>Pronation</td><td>前臂（桡尺关节）</td><td>旋前圆肌、旋前方肌</td></tr>
+        <tr><td>旋后</td><td>Supination</td><td>前臂（桡尺关节）</td><td>旋后肌、肱二头肌</td></tr>
+        <tr><td>水平外展</td><td>Horizontal abduction</td><td>肩关节</td><td>三角肌后束、冈下肌、小圆肌</td></tr>
+        <tr><td>水平内收</td><td>Horizontal adduction</td><td>肩关节</td><td>三角肌前束、胸大肌</td></tr>
+        <tr><td>脊柱旋转</td><td>Rotation</td><td>脊柱</td><td>腹外斜肌（对侧）、腹内斜肌（同侧）、多裂肌</td></tr>
+      </tbody>
+    </table>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>矢状面=屈伸（侧面看的动作）；额状面=外展内收（正面看的动作）；水平面=旋转（从上往下看的动作）。脊柱旋转：腹外斜肌→对侧旋转，腹内斜肌→同侧旋转。这个对侧/同侧的关系是常考考点。
+    </div>
+
+    <div class="annotation">
+      <strong>🎓 Annotation:</strong> 大多数运动是多平面的（multiplanar）。例如：棒球挥棒涉及矢状面（躯干屈曲）、额状面（躯干侧屈）和水平面（躯干旋转）。功能性训练应覆盖所有三个运动平面。羽毛球中的杀球动作：矢状面（肩屈曲、肘伸展）+额状面（躯干侧屈）+水平面（躯干旋转、肩内旋），是典型的三维运动。
+    </div>
+
+    <h3>6.4 运动平面对照总表</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>运动平面</th><th>运动轴</th><th>主要运动</th><th>典型动作示例</th></tr></thead>
+      <tbody>
+        <tr><td>矢状面 Sagittal</td><td>额状轴（前后方向）</td><td>屈曲、伸展、背屈、跖屈</td><td>深蹲、卧推、跑步</td></tr>
+        <tr><td>额状面 Frontal</td><td>矢状轴（左右方向）</td><td>外展、内收、侧屈</td><td>侧平举、侧弓步</td></tr>
+        <tr><td>水平面 Transverse</td><td>垂直轴（上下方向）</td><td>旋转、旋前、旋后</td><td>俄罗斯转体、挥拍</td></tr>
+      </tbody>
+    </table>
+
+    <div class="exam-tip animate-in">
+      <strong>考试总结：</strong>本文档覆盖了NSCA-CSCS考试的核心解剖与生物力学知识。重点掌握：Wolff's Law、Size Principle、力量-速度/长度-张力关系、SSC机制、开链vs闭链运动、第三类杠杆、以及每块主要肌肉的起止点和功能。建议结合实际训练场景复习，以加深理解。
+    </div>
+  </section>
+
+  <!-- Navigation -->
+  <nav class="lesson-nav animate-in">
+    <a href="anatomy-reference.html">← 解剖速查表</a>
+    <a href="quick-reference.html">速查参考 →</a>
+  </nav>
+
+</div>
+
+</body>
+</html>

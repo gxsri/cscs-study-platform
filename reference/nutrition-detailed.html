@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运动营养学详解 — CSCS考试参考</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 运动营养学详解">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .section-divider { border-top: 3px solid var(--accent); margin: 3rem 0 2rem; padding-top: 1rem; }
+    .annotation {
+      background: var(--bg-alt);
+      border-left: 3px solid var(--warning);
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .annotation strong { color: var(--warning); }
+    .toc { background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem 2rem; margin: 1.5rem 0; }
+    .toc h3 { margin-top: 0; font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .toc ol { margin: 0.5rem 0 0 1.25rem; }
+    .toc li { margin-bottom: 0.3rem; }
+    .reaction-box { font-family: var(--font-mono); background: var(--bg-alt); border: 1px solid var(--border); padding: 0.75rem 1rem; border-radius: var(--radius-xs); margin: 0.75rem 0; font-size: 0.85rem; line-height: 1.6; white-space: pre-wrap; }
+    .grade-badge { display: inline-block; padding: 0.15em 0.5em; border-radius: var(--radius-xs); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.05em; }
+    .grade-a { background: var(--success-light); color: #065f46; border: 1px solid var(--success); }
+    .grade-b { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+    .grade-c { background: var(--warning-light); color: #92400e; border: 1px solid var(--warning); }
+    .grade-d { background: var(--danger-light); color: #991b1b; border: 1px solid var(--danger); }
+    .metabolism-pathway { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; margin: 0.75rem 0; background: var(--bg-card); }
+    .metabolism-pathway h4 { margin: 0 0 0.5rem; color: var(--accent); }
+    .formula-box { font-family: var(--font-mono); background: linear-gradient(135deg, var(--bg-alt), var(--bg-card)); border: 2px solid var(--accent); border-radius: var(--radius-sm); padding: 1rem 1.25rem; margin: 1rem 0; font-size: 0.95rem; text-align: center; }
+    .supplement-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1rem 0; }
+    .supplement-card { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.25rem; background: var(--bg-card); }
+    .supplement-card h4 { margin: 0 0 0.5rem; color: var(--accent-dark); }
+  </style>
+  <link rel="stylesheet" href="../../assets/nav.css">
+  <script src="../../assets/progress.js" defer></script>
+</head>
+<body>
+
+<div class="lesson-header">
+  <span class="lesson-tag">CSCS Reference</span>
+  <h1>运动营养学详解</h1>
+  <p class="subtitle">Sports Nutrition — 系统级教科书参考 · NSCA考试核心知识 · CSCS备考必备</p>
+</div>
+
+<div class="container">
+
+  <!-- TOC -->
+  <nav class="toc animate-in">
+    <h3>目录 Table of Contents</h3>
+    <ol>
+      <li><a href="#energy">能量系统与代谢 Energy Systems &amp; Metabolism</a></li>
+      <li><a href="#macronutrients">宏量营养素详解 Macronutrients — Detailed</a></li>
+      <li><a href="#micronutrients">微量营养素详解 Micronutrients — Detailed</a></li>
+      <li><a href="#hydration">水合科学 Hydration Science</a></li>
+      <li><a href="#timing">营养时机详解 Nutrient Timing — Detailed</a></li>
+      <li><a href="#supplements">运动补剂详解 Sports Supplements — Detailed</a></li>
+      <li><a href="#athlete">运动员特殊营养需求 Athlete-Specific Nutrition</a></li>
+      <li><a href="#positions">NSCA/ISSN立场声明 Position Statements</a></li>
+    </ol>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 1: ENERGY SYSTEMS & METABOLISM -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="energy" class="section-divider animate-in">
+    <h2>1. 能量系统与代谢 Energy Systems &amp; Metabolism</h2>
+
+    <h3>1.1 ATP — 能量货币 Adenosine Triphosphate</h3>
+    <div class="key-concept animate-in">
+      <h3>ATP的结构与功能</h3>
+      <p><strong>ATP（三磷酸腺苷）</strong>是肌肉收缩的直接能量来源。由腺嘌呤（adenine）+ 核糖（ribose）+ 三个磷酸基团组成。高能磷酸键水解时释放能量：</p>
+      <div class="reaction-box">ATP + H₂O → ADP + Pi + 能量 (7.3 kcal/mol)
+ATP → AMP + PPi + 能量 (更强，但不常用)</div>
+      <p>人体仅储存约80-100g ATP（仅够1-2秒全力运动），因此必须持续再生。</p>
+    </div>
+
+    <h3>1.2 ATP-CP系统（磷酸原系统） Phosphagen System</h3>
+    <p>最快的ATP再生方式，不需要氧气，不产生乳酸，供能持续时间约6-10秒。</p>
+
+    <div class="metabolism-pathway animate-in">
+      <h4>反应1：磷酸肌酸分解 Phosphocreatine (PCr) Breakdown</h4>
+      <div class="reaction-box">PCr + ADP → Cr + ATP
+酶：肌酸激酶 (Creatine Kinase, CK)
+底物：磷酸肌酸 (PCr) + ADP
+产物：肌酸 (Cr) + ATP
+速率：极快（无需氧、无中间步骤）
+位置：肌浆 (sarcoplasm)</div>
+    </div>
+
+    <div class="metabolism-pathway animate-in">
+      <h4>反应2：腺苷酸激酶反应 Adenylate Kinase Reaction</h4>
+      <div class="reaction-box">ADP + ADP → ATP + AMP
+酶：腺苷酸激酶 (Adenylate Kinase / Myokinase)
+底物：2个ADP
+产物：ATP + AMP
+意义：当PCr耗竭后继续供能；AMP累积激活AMPK→促进糖酵解和脂肪氧化
+位置：肌浆</div>
+    </div>
+
+    <div class="metabolism-pathway animate-in">
+      <h4>反应3：肌激酶反应 Myokinase Reaction</h4>
+      <div class="reaction-box">AMP + 2H₂O → NH₃ + IMP
+酶：AMP脱氨酶 (AMP Deaminase)
+产物：次黄嘌呤核苷酸 (IMP) + 氨 (NH₃)
+意义：移除AMP防止腺苷酸降解；氨可导致中枢疲劳</div>
+    </div>
+
+    <div class="annotation">
+      <strong>🎓 Annotation:</strong> 肌酸激酶（CK）是ATP-CP系统最关键的酶。CK在肌肉中以两种同工酶存在：肌型CK（CK-MM，主要在骨骼肌）和脑型CK（CK-BB）。血清CK水平升高是肌肉损伤的标志（也用于诊断心肌梗死）。运动后CK活性升高可持续数天，这也是"延迟性肌肉酸痛（DOMS）"的生化基础之一。
+    </div>
+
+    <h3>1.3 糖酵解系统 Glycolytic System</h3>
+    <p>中等速度的ATP再生方式，不需要氧气，产生乳酸，供能持续约1-3分钟。</p>
+
+    <div class="metabolism-pathway animate-in">
+      <h4>快速糖酵解（无氧糖酵解）Anaerobic Glycolysis</h4>
+      <div class="reaction-box">葡萄糖 (Glucose) 或糖原 (Glycogen) → 2 丙酮酸 (Pyruvate) + 2 ATP (或3 ATP from glycogen)
+净产ATP：葡萄糖→2 ATP；糖原→3 ATP (少1步磷酸化)
+关键限速酶：磷酸果糖激酶-1 (PFK-1)
+辅酶：NAD⁺ → NADH + H⁺
+位置：细胞质 (cytosol)</div>
+    </div>
+
+    <div class="metabolism-pathway animate-in">
+      <h4>乳酸发酵 Lactate Fermentation</h4>
+      <div class="reaction-box">丙酮酸 + NADH + H⁺ → 乳酸 (Lactate) + NAD⁺
+酶：乳酸脱氢酶 (LDH)
+意义：再生NAD⁺使糖酵解持续进行
+产物：乳酸（不是"废物"，是重要的能量中间体）</div>
+    </div>
+
+    <table class="anatomy-table">
+      <thead><tr><th>步骤</th><th>关键酶</th><th>底物 → 产物</th><th>ATP变化</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>己糖激酶 (Hexokinase)</td><td>葡萄糖 → 葡萄糖-6-磷酸 (G6P)</td><td>-1 ATP</td></tr>
+        <tr><td>3</td><td>磷酸果糖激酶-1 (PFK-1)</td><td>果糖-6-磷酸 → 果糖-1,6-二磷酸</td><td>-1 ATP</td></tr>
+        <tr><td>6</td><td>甘油醛-3-磷酸脱氢酶</td><td>G3P → 1,3-二磷酸甘油酸</td><td>产生NADH</td></tr>
+        <tr><td>7</td><td>磷酸甘油酸激酶</td><td>1,3-BPG → 3-磷酸甘油酸</td><td>+2 ATP</td></tr>
+        <tr><td>10</td><td>丙酮酸激酶 (Pyruvate Kinase)</td><td>磷酸烯醇式丙酮酸 → 丙酮酸</td><td>+2 ATP</td></tr>
+      </tbody>
+    </table>
+
+    <div class="annotation">
+      <strong>🎓 Annotation:</strong> 磷酸果糖激酶-1（PFK-1）是糖酵解最关键的限速酶。它受到多种代谢物的变构调节：ATP和柠檬酸抑制PFK-1（当能量充足时减慢糖酵解），AMP和果糖-2,6-二磷酸激活PFK-1（当能量不足时加速糖酵解）。这个酶也是训练中"代谢适应"的核心——耐力训练可增加PFK-1活性，提高糖酵解效率。
+    </div>
+
+    <h3>1.4 有氧氧化系统 Oxidative System</h3>
+    <p>最慢但产能最多的ATP再生方式，需要氧气，不产生乳酸，可持续数小时。</p>
+
+    <div class="metabolism-pathway animate-in">
+      <h4>丙酮酸氧化脱羧 Pyruvate Oxidation</h4>
+      <div class="reaction-box">丙酮酸 + CoA + NAD⁺ → 乙酰CoA + CO₂ + NADH
+酶：丙酮酸脱氢酶复合体 (PDH Complex)
+位置：线粒体基质 (mitochondrial matrix)</div>
+    </div>
+
+    <div class="metabolism-pathway animate-in">
+      <h4>柠檬酸循环（三羧酸循环）Krebs Cycle / TCA Cycle</h4>
+      <div class="reaction-box">乙酰CoA + 3NAD⁺ + FAD + GDP + Pi + 2H₂O → 2CO₂ + 3NADH + FADH₂ + GTP + CoA
+酶：柠檬酸合酶、异柠檬酸脱氢酶、α-酮戊二酸脱氢酶等
+每轮产ATP：1 GTP (= 1 ATP)
+位置：线粒体基质
+调控：ATP/NADH抑制，ADP/NAD⁺激活</div>
+    </div>
+
+    <div class="metabolism-pathway animate-in">
+      <h4>电子传递链与氧化磷酸化 ETC &amp; Oxidative Phosphorylation</h4>
+      <div class="reaction-box">NADH + H⁺ + ½O₂ → NAD⁺ + H₂O (产2.5 ATP)
+FADH₂ + ½O₂ → FAD + H₂O (产1.5 ATP)
+总产ATP：1分子葡萄糖完全氧化 → 30-32 ATP
+复合体：I (NADH脱氢酶) → II (琥珀酸脱氢酶) → III (细胞色素bc1) → IV (细胞色素c氧化酶) → V (ATP合酶)</div>
+    </div>
+
+    <div class="metabolism-pathway animate-in">
+      <h4>β-氧化 Beta-Oxidation (脂肪酸分解)</h4>
+      <div class="reaction-box">脂肪酸 (Fatty Acid) → 乙酰CoA → 进入Krebs Cycle
+每轮β-氧化：切下1个乙酰CoA + 产生1 NADH + 1 FADH₂
+长链脂肪酸需肉碱穿梭 (Carnitine Shuttle) 进入线粒体
+软脂酸 (C16:0) → 8 乙酰CoA → 约106 ATP (净产)
+位置：线粒体基质
+调控：丙二酰CoA (malonyl-CoA) 抑制CPT-1（运动时下降，促进脂肪氧化）</div>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>能量系统交互 Energy System Interaction</h3>
+      <p>三大能量系统<strong>始终同时运作</strong>，只是供能比例不同：</p>
+      <table class="anatomy-table">
+        <thead><tr><th>运动类型</th><th>ATP-CP%</th><th>糖酵解%</th><th>有氧%</th><th>持续时间</th></tr></thead>
+        <tbody>
+          <tr><td>100m冲刺</td><td>60%</td><td>35%</td><td>5%</td><td>~10秒</td></tr>
+          <tr><td>400m跑</td><td>30%</td><td>55%</td><td>15%</td><td>~60秒</td></tr>
+          <tr><td>1500m跑</td><td>15%</td><td>35%</td><td>50%</td><td>~4分钟</td></tr>
+          <tr><td>马拉松</td><td>3%</td><td>5%</td><td>92%</td><td>~2-5小时</td></tr>
+          <tr><td>力量训练 (组间)</td><td>85%</td><td>10%</td><td>5%</td><td>10-30秒</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>1.5 运动的代谢适应 Metabolic Adaptations to Training</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>训练类型</th><th>代谢适应</th></tr></thead>
+      <tbody>
+        <tr><td>耐力训练</td><td>线粒体密度↑、毛细血管密度↑、氧化酶活性↑、脂肪氧化能力↑、乳酸阈提高</td></tr>
+        <tr><td>阻力训练</td><td>糖原储存↑、糖酵解酶活性↑、肌酸磷酸储备↑、肌肉肥大（ATP总量↑）</td></tr>
+        <tr><td>HIIT</td><td>有氧+无氧能力均↑、缓冲能力↑、EPOC↑</td></tr>
+        <tr><td>综合训练</td><td>同时发展有氧和无氧酶系统</td></tr>
+      </tbody>
+    </table>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>ATP-CP系统供能6-10秒；糖酵解供能1-3分钟；有氧系统供能>3分钟。三大系统同时工作，只是比例不同。PFK-1是糖酵解限速酶。1分子葡萄糖完全氧化产30-32 ATP。β-氧化需要肉碱穿梭。
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 2: MACRONUTRIENTS - DETAILED -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="macronutrients" class="section-divider animate-in">
+    <h2>2. 宏量营养素详解 Macronutrients — Detailed</h2>
+
+    <!-- ─── CARBOHYDRATES ─── -->
+    <h3>2.1 碳水化合物 Carbohydrates</h3>
+
+    <h4>2.1.1 分类 Classification</h4>
+    <table class="anatomy-table">
+      <thead><tr><th>类型</th><th>英文</th><th>结构</th><th>消化速度</th><th>示例</th></tr></thead>
+      <tbody>
+        <tr><td>单糖</td><td>Monosaccharides</td><td>1个糖分子</td><td>最快</td><td>葡萄糖 (glucose)、果糖 (fructose)、半乳糖 (galactose)</td></tr>
+        <tr><td>双糖</td><td>Disaccharides</td><td>2个糖分子</td><td>中等</td><td>蔗糖 (sucrose)、乳糖 (lactose)、麦芽糖 (maltose)</td></tr>
+        <tr><td>寡糖</td><td>Oligosaccharides</td><td>3-10个糖分子</td><td>慢</td><td>低聚果糖、棉子糖</td></tr>
+        <tr><td>多糖</td><td>Polysaccharides</td><td>>10个糖分子</td><td>最慢</td><td>淀粉 (starch)、糖原 (glycogen)、纤维素 (cellulose)</td></tr>
+      </tbody>
+    </table>
+
+    <h4>2.1.2 血糖指数与血糖负荷 Glycemic Index &amp; Glycemic Load</h4>
+    <div class="key-concept animate-in">
+      <h3>GI与GL的定义</h3>
+      <table class="anatomy-table">
+        <thead><tr><th>指标</th><th>定义</th><th>计算</th><th>分类标准</th></tr></thead>
+        <tbody>
+          <tr><td>血糖指数 (GI)</td><td>含50g碳水的某种食物与等量葡萄糖相比的血糖反应曲线下面积</td><td>GI = (某食物AUC / 葡萄糖AUC) × 100</td><td>低GI: ≤55；中GI: 56-69；高GI: ≥70</td></tr>
+          <tr><td>血糖负荷 (GL)</td><td>综合考虑GI和碳水量的实际血糖影响</td><td>GL = (GI × 该食物碳水克数) / 100</td><td>低GL: ≤10；中GL: 11-19；高GL: ≥20</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="annotation">
+      <strong>🎓 Annotation — GI与训练决策：</strong>
+      • <strong>训练前（>60分钟）</strong>：低GI食物（燕麦、全麦面包）→持续供能，避免胰岛素飙升后血糖下降
+      • <strong>训练前（<60分钟）</strong>：高GI食物（白面包、运动饮料）→快速升糖，但需确保训练已开始
+      • <strong>训练后</strong>：高GI食物→快速补充糖原、刺激胰岛素分泌→促进恢复
+      • <strong>比赛日</strong>：赛前3-4小时低GI；赛前30-60分钟高GI；比赛期间每小时30-60g碳水
+      胰岛素是"合成代谢激素"——训练后高GI碳水+蛋白质=最大化糖原再合成和肌肉修复
+    </div>
+
+    <h4>2.1.3 糖原储存 Glycogen Storage</h4>
+    <table class="anatomy-table">
+      <thead><tr><th>储存位置</th><th>容量</th><th>特点</th></tr></thead>
+      <tbody>
+        <tr><td>肝脏糖原</td><td>80-100g (约320-400 kcal)</td><td>维持血糖水平；空腹12-24小时后基本耗尽；可在禁食时释放入血</td></tr>
+        <tr><td>肌糖原</td><td>300-500g (约1200-2000 kcal)</td><td>仅供本肌纤维使用（不能释放入血）；总量取决于肌肉质量和训练状态</td></tr>
+        <tr><td>血糖</td><td>~5g (约20 kcal)</td><td>浓度维持在70-100 mg/dL；大脑每天消耗约120g葡萄糖</td></tr>
+      </tbody>
+    </table>
+
+    <h4>2.1.4 糖原耗竭与超补偿 Glycogen Depletion &amp; Supercompensation</h4>
+    <div class="key-concept animate-in">
+      <h3>糖原超补偿（碳水负荷）Carbohydrate Loading</h3>
+      <p><strong>经典方案（7天）：</strong></p>
+      <ol>
+        <li><strong>第1-3天（耗竭期）</strong>：低碳水饮食（<50g/天）+ 高强度训练 → 激活糖原合酶</li>
+        <li><strong>第4-7天（超补偿期）</strong>：高碳水饮食（8-12 g/kg/天）+ 逐步减量 → 糖原储量超过正常水平150-200%</li>
+      </ol>
+      <p><strong>现代方案（简化）：</strong>赛前3天正常训练+高碳水饮食（10-12 g/kg/天），无需完全耗竭。</p>
+    </div>
+
+    <div class="annotation">
+      <strong>🎓 Annotation:</strong> 超补偿的机制：长时间运动耗竭糖原后，糖原合酶（glycogen synthase）活性持续升高24-48小时。此时摄入大量碳水，糖原合酶以超常速率合成糖原，使储存量超过基线水平。超补偿的时机至关重要——赛前3天进行，赛前1天停止过量碳水以避免体重增加和胃肠不适。超补偿主要增加肌糖原（每克糖原结合约3g水）。
+    </div>
+
+    <h4>2.1.5 纤维 Fiber</h4>
+    <table class="anatomy-table">
+      <thead><tr><th>类型</th><th>英文</th><th>特性</th><th>食物来源</th><th>功能</th></tr></thead>
+      <tbody>
+        <tr><td>可溶性纤维</td><td>Soluble fiber</td><td>溶于水形成凝胶</td><td>燕麦、豆类、苹果、柑橘</td><td>降低胆固醇、调节血糖、喂养肠道有益菌</td></tr>
+        <tr><td>不可溶性纤维</td><td>Insoluble fiber</td><td>不溶于水</td><td>全麦、蔬菜、坚果、麦麸</td><td>增加粪便体积、促进肠道蠕动、预防便秘</td></tr>
+      </tbody>
+    </table>
+    <p><strong>推荐摄入量</strong>：一般人群25-30g/天；运动员可能需要更多（高能量摄入伴随更多纤维）。</p>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>GI分类（低≤55，中56-69，高≥70）。糖原储存：肝80-100g、肌300-500g。糖原超补偿的关键是激活糖原合酶。纤维推荐25-30g/天。训练后高GI碳水利于糖原恢复。
+    </div>
+
+    <!-- ─── PROTEIN ─── -->
+    <h3>2.2 蛋白质 Protein</h3>
+
+    <h4>2.2.1 氨基酸分类 Amino Acid Classification</h4>
+    <table class="anatomy-table">
+      <thead><tr><th>类别</th><th>英文</th><th>氨基酸</th></tr></thead>
+      <tbody>
+        <tr><td>必需氨基酸 (EAA)</td><td>Essential</td><td>亮氨酸 (Leu)、异亮氨酸 (Ile)、缬氨酸 (Val)、赖氨酸 (Lys)、蛋氨酸 (Met)、苯丙氨酸 (Phe)、苏氨酸 (Thr)、色氨酸 (Trp)、组氨酸 (His)</td></tr>
+        <tr><td>非必需氨基酸</td><td>Non-essential</td><td>丙氨酸 (Ala)、天冬氨酸 (Asp)、天冬酰胺 (Asn)、谷氨酸 (Glu)、谷氨酰胺 (Gln)、甘氨酸 (Gly)、脯氨酸 (Pro)、丝氨酸 (Ser)、酪氨酸 (Tyr)、半胱氨酸 (Cys)</td></tr>
+        <tr><td>条件必需氨基酸</td><td>Conditionally essential</td><td>精氨酸 (Arg)、半胱氨酸 (Cys)、谷氨酰胺 (Gln)、酪氨酸 (Tyr)、甘氨酸 (Gly)、脯氨酸 (Pro) — 在应激/疾病/生长期间需求增加</td></tr>
+      </tbody>
+    </table>
+
+    <h4>2.2.2 支链氨基酸 BCAAs (Branched-Chain Amino Acids)</h4>
+    <div class="key-concept animate-in">
+      <h3>BCAAs详解</h3>
+      <p><strong>BCAAs</strong> = 亮氨酸 (Leucine) + 异亮氨酸 (Isoleucine) + 缬氨酸 (Valine)</p>
+      <table class="anatomy-table">
+        <thead><tr><th>氨基酸</th><th>独特功能</th><th>比例</th></tr></thead>
+        <tbody>
+          <tr><td>亮氨酸 Leucine</td><td>最强的mTOR激活剂→触发肌肉蛋白合成（MPS）；"合成代谢开关"</td><td>~40%</td></tr>
+          <tr><td>异亮氨酸 Isoleucine</td><td>促进葡萄糖摄取和氧化；辅助脂肪燃烧</td><td>~30%</td></tr>
+          <tr><td>缬氨酸 Valine</td><td>在大脑中与色氨酸竞争→减少中枢疲劳；维持氮平衡</td><td>~30%</td></tr>
+        </tbody>
+      </table>
+      <p><strong>BCAAs vs EAA</strong>：BCAAs仅含3种EAA，单独补充BCAAs不如完整EAA有效（因为合成新蛋白质需要全部EAA）。现代研究表明EAA补充在促进MPS方面优于BCAAs。</p>
+    </div>
+
+    <h4>2.2.3 蛋白质消化吸收 Protein Digestion &amp; Absorption</h4>
+    <table class="anatomy-table">
+      <thead><tr><th>部位</th><th>酶</th><th>底物</th><th>产物</th></tr></thead>
+      <tbody>
+        <tr><td>胃 Stomach</td><td>胃蛋白酶 (Pepsin)</td><td>蛋白质</td><td>多肽 (polypeptides)</td></tr>
+        <tr><td>小肠 (十二指肠)</td><td>胰蛋白酶 (Trypsin)、胰凝乳蛋白酶 (Chymotrypsin)</td><td>多肽</td><td>小肽 (oligopeptides)</td></tr>
+        <tr><td>小肠 (刷状缘)</td><td>肽酶 (Peptidases)</td><td>小肽</td><td>二肽、三肽、游离氨基酸</td></tr>
+        <tr><td>小肠 (肠上皮)</td><td>PepT1转运体</td><td>二肽、三肽</td><td>进入肠上皮细胞→水解为氨基酸→入血</td></tr>
+      </tbody>
+    </table>
+
+    <h4>2.2.4 肌肉蛋白合成 vs 分解 MPS vs MPB</h4>
+    <div class="key-concept animate-in">
+      <h3>蛋白质平衡模型</h3>
+      <div class="formula-box">净蛋白质平衡 = 肌肉蛋白合成 (MPS) − 肌肉蛋白分解 (MPB)</div>
+      <table class="anatomy-table">
+        <thead><tr><th>条件</th><th>MPS</th><th>MPB</th><th>净平衡</th></tr></thead>
+        <tbody>
+          <tr><td>进食后（餐后）</td><td>↑↑↑</td><td>↑</td><td>正平衡（合成代谢）</td></tr>
+          <tr><td>空腹（禁食）</td><td>↓</td><td>↑</td><td>负平衡（分解代谢）</td></tr>
+          <tr><td>抗阻训练+蛋白质</td><td>↑↑↑↑</td><td>→</td><td>最大正平衡</td></tr>
+          <tr><td>久卧床/太空</td><td>↓↓</td><td>↑↑↑</td><td>严重负平衡</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>2.2.5 亮氨酸阈 Leucine Threshold</h4>
+    <div class="key-concept animate-in">
+      <h3>亮氨酸阈概念</h3>
+      <p><strong>亮氨酸阈</strong>是指血液中亮氨酸浓度达到激活mTORC1（哺乳动物雷帕霉素靶蛋白复合物1）所需的最低浓度。达到此阈值后，MPS才会被充分激活。</p>
+      <div class="formula-box">亮氨酸阈 ≈ 2.5-3.0g 亮氨酸 / 餐（约25-30g乳清蛋白）</div>
+      <p>年龄影响：老年人可能需要更高亮氨酸（3.5-4.0g/餐）才能达到相同MPS响应（"合成代谢抵抗"）。</p>
+    </div>
+
+    <div class="annotation">
+      <strong>🎓 Annotation — 为什么亮氨酸是MPS的"触发器"：</strong>
+      亮氨酸通过以下信号通路激活MPS：
+      1. 直接结合并激活mTORC1（通过Sestrin2和GATOR2通路）
+      2. mTORC1磷酸化p70S6K和4E-BP1→启动翻译（蛋白质合成的起始）
+      3. 抑制自噬（autophagy）→减少蛋白质分解
+      亮氨酸是唯一能"独立"激活mTORC1的氨基酸。这就是为什么乳清蛋白（亮氨酸含量~11%）比酪蛋白（亮氨酸含量~8%）在激活MPS方面更有效。
+    </div>
+
+    <h4>2.2.6 蛋白质质量评估 Protein Quality</h4>
+    <table class="anatomy-table">
+      <thead><tr><th>评估方法</th><th>全称</th><th>计算基础</th><th>满分</th><th>局限性</th></tr></thead>
+      <tbody>
+        <tr><td>PDCAAS</td><td>Protein Digestibility Corrected Amino Acid Score</td><td>氨基酸组成 + 消化率</td><td>1.0 (100%)</td><td>上限截断为1.0；不能区分>1.0的蛋白质</td></tr>
+        <tr><td>DIAAS</td><td>Digestible Indispensable Amino Acid Score</td><td>可消化氨基酸 + 回肠消化率</td><td>无上限</td><td>更精确；FAO推荐取代PDCAAS</td></tr>
+      </tbody>
+    </table>
+
+    <h4>2.2.7 蛋白质时机与分布 Protein Timing &amp; Distribution</h4>
+    <table class="anatomy-table">
+      <thead><tr><th>策略</th><th>说明</th><th>证据</th></tr></thead>
+      <tbody>
+        <tr><td>均匀分布</td><td>每餐0.25-0.4g/kg（约20-40g/餐），分4-5餐</td><td>优于集中摄入（"脉冲式"刺激MPS更频繁）</td></tr>
+        <tr><td>训练后补充</td><td>训练后1-2小时内摄入20-40g蛋白质</td><td>增加MPS和恢复；"合成代谢窗口"比碳水更宽松</td></tr>
+        <tr><td>睡前补充</td><td>酪蛋白30-40g睡前</td><td>夜间持续释放氨基酸→减少夜间MPB</td></tr>
+        <tr><td>总量优先</td><td>1.6-2.2g/kg/天（运动员）</td><td>总量比时机更重要；时机是在总量充足基础上的优化</td></tr>
+      </tbody>
+    </table>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>亮氨酸阈≈2.5-3.0g/餐。EAA比BCAAs更有效。PDCAAS已过时，DIAAS是新标准。运动员蛋白质需求1.6-2.2g/kg/天。均匀分布优于集中摄入。训练后窗口比碳水更宽。
+    </div>
+
+    <!-- ─── FAT ─── -->
+    <h3>2.3 脂肪 Fat</h3>
+
+    <h4>2.3.1 脂肪酸分类 Fatty Acid Classification</h4>
+    <table class="anatomy-table">
+      <thead><tr><th>类别</th><th>结构</th><th>熔点</th><th>健康影响</th><th>食物来源</th></tr></thead>
+      <tbody>
+        <tr><td>饱和脂肪 (SFA)</td><td>无双键</td><td>室温固态</td><td>升高LDL-C；适量摄入可接受</td><td>黄油、椰子油、棕榈油、红肉</td></tr>
+        <tr><td>单不饱和脂肪 (MUFA)</td><td>1个双键</td><td>室温液态</td><td>降低LDL-C、维持HDL-C</td><td>橄榄油、牛油果、坚果</td></tr>
+        <tr><td>多不饱和脂肪 (PUFA)</td><td>>1个双键</td><td>室温液态</td><td>抗炎/促炎取决于类型</td><td>鱼油、亚麻籽油、葵花籽油</td></tr>
+        <tr><td>反式脂肪 (Trans)</td><td>人造不饱和脂肪</td><td>固态</td><td>强烈有害：升高LDL-C、降低HDL-C</td><td>人造黄油、氢化植物油</td></tr>
+      </tbody>
+    </table>
+
+    <h4>2.3.2 必需脂肪酸 Essential Fatty Acids</h4>
+    <div class="key-concept animate-in">
+      <h3>Omega-3 vs Omega-6</h3>
+      <table class="anatomy-table">
+        <thead><tr><th>类别</th><th>代表</th><th>功能</th><th>食物来源</th><th>摄入建议</th></tr></thead>
+        <tbody>
+          <tr><td>Omega-3 (n-3)</td><td>EPA (二十碳五烯酸)<br>DHA (二十二碳六烯酸)<br>ALA (α-亚麻酸)</td><td>抗炎、抗血栓、降甘油三酯、支持大脑和视网膜功能</td><td>深海鱼（三文鱼、鲭鱼）、亚麻籽、核桃</td><td>EPA+DHA: 1-2g/天；ALA: 1.1-1.6g/天</td></tr>
+          <tr><td>Omega-6 (n-6)</td><td>亚油酸 (LA)<br>花生四烯酸 (AA)</td><td>促炎（适度）、细胞膜结构、信号分子前体</td><td>葵花籽油、玉米油、大豆油</td><td>LA: 11-17g/天（现代饮食通常过量）</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Omega-6:Omega-3比例</strong>：理想<4:1（现代西方饮食高达15-20:1，促炎状态）。</p>
+    </div>
+
+    <h4>2.3.3 脂肪氧化与交叉概念 Fat Oxidation &amp; Crossover Concept</h4>
+    <div class="key-concept animate-in">
+      <h3>交叉概念 Crossover Concept (Brooks, 1994)</h3>
+      <p>随运动强度增加，碳水化合物氧化逐渐取代脂肪氧化成为主要燃料。</p>
+      <table class="anatomy-table">
+        <thead><tr><th>运动强度 (%VO₂max)</th><th>主要燃料</th><th>脂肪氧化</th><th>碳水氧化</th></tr></thead>
+        <tbody>
+          <tr><td>25-45%</td><td>脂肪为主</td><td>最大</td><td>较低</td></tr>
+          <tr><td>45-65%</td><td>混合</td><td>逐渐下降</td><td>逐渐上升</td></tr>
+          <tr><td>65-75%</td><td>碳水为主（交叉点）</td><td>急剧下降</td><td>急剧上升</td></tr>
+          <tr><td>>75%</td><td>几乎全部碳水</td><td>最低</td><td>最高</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="annotation">
+      <strong>🎓 Annotation — 交叉概念的训练应用：</strong>
+      <strong>交叉点</strong>（crossover point）约在60-75% VO₂max处：低于此强度以脂肪供能为主，高于此强度以碳水供能为主。耐力训练可右移交叉点（在更高强度下仍能利用脂肪）→节约糖原→延缓疲劳。这就是"zone 2训练"的生理学基础：在交叉点以下训练，最大化脂肪氧化能力。空腹训练（fasted training）可进一步增加脂肪氧化，但不一定增加长期脂肪损失。
+    </div>
+
+    <h4>2.3.4 脂溶性维生素交互 Fat-Soluble Vitamin Interaction</h4>
+    <p>脂肪摄入影响脂溶性维生素（A、D、E、K）的吸收。极低脂饮食（<20g/天脂肪）可导致这些维生素吸收不良。运动后摄入适量脂肪有助于脂溶性维生素的吸收利用。</p>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>交叉概念：低强度→脂肪为主，高强度→碳水为主。Omega-6:Omega-3理想比例<4:1。反式脂肪最有害。运动员脂肪需求：总能量的20-35%。
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 3: MICRONUTRIENTS - DETAILED -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="micronutrients" class="section-divider animate-in">
+    <h2>3. 微量营养素详解 Micronutrients — Detailed</h2>
+
+    <h3>3.1 脂溶性维生素 Fat-Soluble Vitamins</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>维生素</th><th>功能</th><th>RDA</th><th>缺乏影响</th><th>高危人群</th><th>食物来源</th></tr></thead>
+      <tbody>
+        <tr><td>维生素A<br>Retinol</td><td>视觉（视紫红质合成）、免疫功能、上皮细胞分化、抗氧化</td><td>700-900 μg RAE/天</td><td>夜盲症、干眼症、免疫功能下降</td><td>限制脂肪摄入的运动员</td><td>肝脏、鱼肝油、蛋黄、胡萝卜（β-胡萝卜素）</td></tr>
+        <tr><td>维生素D<br>Calciferol</td><td>钙吸收、骨代谢、肌肉功能、免疫调节</td><td>15-20 μg (600-800 IU)/天</td><td>儿童佝偻病、成人骨软化、肌肉无力、应激性骨折</td><td>室内运动员、北方居住者、深色皮肤、老年运动员</td><td>日光照射（主要）、脂肪鱼、蛋黄、强化乳制品</td></tr>
+        <tr><td>维生素E<br>Tocopherol</td><td>抗氧化（保护细胞膜免受脂质过氧化）、免疫功能</td><td>15 mg α-TE/天</td><td>神经病变、肌肉无力、免疫功能下降</td><td>低脂饮食运动员</td><td>坚果、种子、植物油、绿叶蔬菜</td></tr>
+        <tr><td>维生素K<br>Phylloquinone</td><td>凝血因子合成（II、VII、IX、X）、骨代谢（骨钙素羧化）</td><td>90-120 μg/天</td><td>凝血障碍、骨密度降低</td><td>抗生素长期使用者（破坏肠道菌群合成K2）</td><td>K1：绿叶蔬菜；K2：纳豆、发酵食品</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.2 水溶性维生素 — B族维生素 Water-Soluble B-Complex</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>维生素</th><th>辅酶形式</th><th>主要功能</th><th>RDA</th><th>缺乏表现</th><th>高危人群</th></tr></thead>
+      <tbody>
+        <tr><td>B1 (硫胺素)<br>Thiamine</td><td>TPP</td><td>碳水代谢（丙酮酸脱氢酶、α-酮戊二酸脱氢酶）</td><td>1.1-1.2 mg/天</td><td>脚气病（beriberi）、Wernicke脑病</td><td>高碳水摄入运动员、酗酒者</td></tr>
+        <tr><td>B2 (核黄素)<br>Riboflavin</td><td>FAD、FMN</td><td>能量代谢（ETC复合体I和II）、脂肪酸β-氧化</td><td>1.1-1.3 mg/天</td><td>口角炎、舌炎、贫血</td><td>素食运动员（核黄素来源受限）</td></tr>
+        <tr><td>B3 (烟酸)<br>Niacin</td><td>NAD⁺、NADP⁺</td><td>能量代谢（Krebs Cycle、ETC）、DNA修复</td><td>14-16 mg NE/天</td><td>糙皮病（pellagra）：皮炎、腹泻、痴呆</td><td>色氨酸摄入不足者</td></tr>
+        <tr><td>B5 (泛酸)<br>Pantothenic Acid</td><td>CoA</td><td>脂肪酸合成与氧化、Krebs Cycle</td><td>5 mg/天</td><td>罕见；"灼足综合征"</td><td>极少见</td></tr>
+        <tr><td>B6 (吡哆醇)<br>Pyridoxine</td><td>PLP</td><td>氨基酸代谢、糖原磷酸化酶（糖原分解）、血红蛋白合成</td><td>1.3-1.7 mg/天</td><td>贫血、周围神经病变、皮炎</td><td>高蛋白饮食运动员</td></tr>
+        <tr><td>B7 (生物素)<br>Biotin</td><td>生物素羧化酶</td><td>脂肪酸合成、糖异生、氨基酸分解</td><td>30 μg/天</td><td>脱发、皮炎、神经症状</td><td>长期生食蛋白（蛋清含抗生物素蛋白）</td></tr>
+        <tr><td>B9 (叶酸)<br>Folate</td><td>THF</td><td>DNA合成、氨基酸代谢、红细胞生成</td><td>400 μg DFE/天</td><td>巨幼红细胞贫血、神经管缺陷</td><td>孕妇运动员、酗酒者</td></tr>
+        <tr><td>B12 (钴胺素)<br>Cobalamin</td><td>甲基钴胺素</td><td>DNA合成、髓鞘维持、红细胞生成</td><td>2.4 μg/天</td><td>恶性贫血、神经病变、疲劳</td><td>纯素食运动员（B12几乎只存在于动物性食品）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.3 维生素C Vitamin C (Ascorbic Acid)</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>方面</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>功能</td><td>抗氧化、胶原合成（脯氨酸羟化酶辅因子）、铁吸收促进、免疫功能</td></tr>
+        <tr><td>RDA</td><td>75-90 mg/天；运动员可能需要100-200 mg/天</td></tr>
+        <tr><td>缺乏</td><td>坏血病（scurvy）：牙龈出血、伤口愈合延迟、关节痛</td></tr>
+        <tr><td>高危人群</td><td>限制水果蔬菜摄入的运动员、高强度训练者（氧化应激增加消耗）</td></tr>
+        <tr><td>食物来源</td><td>柑橘、草莓、猕猴桃、彩椒、西兰花</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.4 主要矿物质 Major Minerals</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>矿物质</th><th>功能</th><th>RDA</th><th>缺乏影响</th><th>高危人群</th><th>食物来源</th></tr></thead>
+      <tbody>
+        <tr><td>钙<br>Calcium</td><td>骨骼构成、肌肉收缩、神经传导、血液凝固、激素分泌</td><td>1000-1200 mg/天</td><td>骨密度降低、应力性骨折、肌肉痉挛</td><td>女性运动员、乳糖不耐受者、低能量可用性</td><td>乳制品、强化豆奶、绿叶蔬菜、杏仁</td></tr>
+        <tr><td>磷<br>Phosphorus</td><td>骨骼构成、ATP组成、缓冲系统、酸碱平衡</td><td>700 mg/天</td><td>肌无力、骨痛</td><td>较少见（广泛存在于食物中）</td><td>肉类、乳制品、坚果、全谷物</td></tr>
+        <tr><td>镁<br>Magnesium</td><td>300+酶促反应（能量代谢、蛋白质合成、肌肉/神经功能）、糖酵解</td><td>310-420 mg/天</td><td>肌肉痉挛、心律失常、疲劳、胰岛素抵抗</td><td>大量出汗运动员、高能量消耗者</td><td>绿叶蔬菜、坚果、种子、全谷物</td></tr>
+        <tr><td>钠<br>Sodium</td><td>体液平衡、神经传导、肌肉收缩、葡萄糖吸收</td><td><2300 mg/天（一般）；运动员可需更多</td><td>低钠血症、肌肉痉挛、疲劳</td><td>大量出汗的耐力运动员、"淡水过量饮用"</td><td>食盐、加工食品</td></tr>
+        <tr><td>钾<br>Potassium</td><td>细胞内主要阳离子、心肌功能、神经传导、肌肉收缩</td><td>2600-3400 mg/天</td><td>肌无力、心律失常、横纹肌溶解</td><td>大量出汗者、呕吐/腹泻</td><td>香蕉、土豆、橙汁、菠菜</td></tr>
+        <tr><td>氯<br>Chloride</td><td>胃酸成分、体液平衡</td><td>2300 mg/天</td><td>代谢性碱中毒</td><td>大量出汗者</td><td>食盐</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.5 微量元素 Trace Minerals</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>矿物质</th><th>功能</th><th>RDA</th><th>缺乏影响</th><th>高危人群</th></tr></thead>
+      <tbody>
+        <tr><td>铁<br>Iron</td><td>血红蛋白和肌红蛋白合成、电子传递链（细胞色素）、氧运输</td><td>男：8 mg/天<br>女：18 mg/天</td><td>缺铁性贫血、疲劳、运动耐力下降</td><td>女性运动员（月经失血）、耐力运动员（足底溶血、汗液丢失、GI出血）</td></tr>
+        <tr><td>锌<br>Zinc</td><td>免疫功能、蛋白质合成、伤口愈合、味觉、睾酮合成</td><td>8-11 mg/天</td><td>免疫功能下降、伤口愈合延迟、味觉丧失</td><td>素食运动员（植酸影响吸收）、大量出汗者</td></tr>
+        <tr><td>铜<br>Copper</td><td>铁代谢、结缔组织合成、ETC（细胞色素c氧化酶）</td><td>900 μg/天</td><td>贫血、骨质疏松</td><td>高锌补充者（锌干扰铜吸收）</td></tr>
+        <tr><td>硒<br>Selenium</td><td>谷胱甘肽过氧化物酶（抗氧化防御）、甲状腺功能</td><td>55 μg/天</td><td>克山病（心肌病）、免疫力下降</td><td>土壤硒含量低地区居民</td></tr>
+        <tr><td>铬<br>Chromium</td><td>胰岛素信号增强（葡萄糖耐量因子）</td><td>25-35 μg/天</td><td>葡萄糖耐量受损（罕见）</td><td>补充争议大，实际需求不明</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.6 运动员铁缺乏 Iron Deficiency in Athletes</h3>
+    <div class="key-concept animate-in">
+      <h3>运动诱导性贫血 vs 真性贫血</h3>
+      <table class="anatomy-table">
+        <thead><tr><th>类型</th><th>血红蛋白</th><th>血清铁蛋白</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>假性贫血（运动性血液稀释）</td><td>↓（但相对正常）</td><td>正常</td><td>血浆容量增加（训练适应）→血红蛋白浓度相对下降</td></tr>
+          <tr><td>铁缺乏（非贫血性）</td><td>正常</td><td>↓ (<30 μg/L)</td><td>铁储备耗竭但尚未贫血</td></tr>
+          <tr><td>缺铁性贫血</td><td>↓↓ (<12 g/dL女, <13 g/dL男)</td><td>↓↓</td><td>血红蛋白合成不足→携氧能力下降</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="annotation">
+      <strong>🎓 Annotation — 为什么女性运动员和耐力运动员是铁缺乏高危群体：</strong>
+      <strong>女性运动员</strong>：月经失血（每月约1-2mg铁）+ 铁需求本身高于男性 + 限制饮食摄入（减肥/素食）= 铁缺乏高风险。
+      <strong>耐力运动员</strong>：(1) 足底溶血（hemolysis）：跑步时脚反复撞击地面→红细胞机械性破裂；(2) 汗液铁丢失：汗液含铁约0.3mg/L；(3) 消化道微出血：长时间运动导致肠道缺血→GI出血；(4) 铁调素（hepcidin）升高：运动后24小时内铁调素升高→抑制铁吸收。
+      建议：每3-6个月监测血清铁蛋白；铁蛋白<30 μg/L时考虑补充。
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>铁缺乏是运动员最常见的营养缺乏之一。女性运动员月经失血+耐力运动=高危。血清铁蛋白<30 μg/L提示铁储备不足。钙RDA 1000-1200mg/天。维生素D缺乏导致应激性骨折。镁参与300+酶促反应。
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 4: HYDRATION SCIENCE -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="hydration" class="section-divider animate-in">
+    <h2>4. 水合科学 Hydration Science</h2>
+
+    <h3>4.1 体液分布 Total Body Water Compartments</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>隔室</th><th>英文</th><th>占体重%</th><th>主要成分</th></tr></thead>
+      <tbody>
+        <tr><td>细胞内液 (ICF)</td><td>Intracellular Fluid</td><td>约40%</td><td>钾、镁、磷酸盐、蛋白质</td></tr>
+        <tr><td>细胞外液 (ECF)</td><td>Extracellular Fluid</td><td>约20%</td><td>钠、氯、碳酸氢盐</td></tr>
+        <tr><td>└ 血浆</td><td>Plasma</td><td>约5%</td><td>钠、蛋白质</td></tr>
+        <tr><td>└ 组织间液</td><td>Interstitial Fluid</td><td>约15%</td><td>钠、营养物质</td></tr>
+        <tr><td>└ 跨细胞液</td><td>Transcellular</td><td>约1-2%</td><td>脑脊液、滑液、消化液</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.2 口渴机制 Thirst Mechanism</h3>
+    <div class="key-concept animate-in">
+      <h3>口渴调节</h3>
+      <p><strong>口渴</strong>由以下因素触发：</p>
+      <ol>
+        <li><strong>血浆渗透压升高</strong>（↑1-2%）→下丘脑渗透压感受器→产生渴感</li>
+        <li><strong>血容量减少</strong>（↓5-10%）→肾脏释放肾素→血管紧张素II→刺激口渴中枢</li>
+        <li><strong>口腔干燥</strong>→局部感受器→主观渴感</li>
+      </ol>
+      <p><strong>口渴机制的局限</strong>：口渴滞后于实际脱水约1-2%体重；老年人口渴感减弱；运动中口渴可能被抑制。</p>
+    </div>
+
+    <h3>4.3 出汗率计算 Sweat Rate Calculation</h3>
+    <div class="formula-box">
+出汗率 (L/h) = (运动前体重 − 运动后体重 + 饮水量 − 尿量) / 运动时间(小时)
+    </div>
+    <table class="anatomy-table">
+      <thead><tr><th>出汗率</th><th>分类</th><th>补水策略</th></tr></thead>
+      <tbody>
+        <tr><td><0.5 L/h</td><td>低</td><td>按口渴饮水即可</td></tr>
+        <tr><td>0.5-1.0 L/h</td><td>中等</td><td>计划性补液</td></tr>
+        <tr><td>1.0-2.0 L/h</td><td>高</td><td>严格计划补液+电解质</td></tr>
+        <tr><td>>2.0 L/h</td><td>极高</td><td>需要个性化方案；考虑肠道训练</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.4 电解质平衡 Electrolyte Balance</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>电解质</th><th>汗液浓度</th><th>功能</th><th>缺乏风险</th></tr></thead>
+      <tbody>
+        <tr><td>钠 (Na⁺)</td><td>20-80 mmol/L (约0.5-2g/L)</td><td>维持渗透压、神经传导、肌肉收缩</td><td>低钠血症、肌肉痉挛</td></tr>
+        <tr><td>钾 (K⁺)</td><td>3-6 mmol/L</td><td>细胞内主要阳离子、心肌功能</td><td>肌无力、心律失常</td></tr>
+        <tr><td>氯 (Cl⁻)</td><td>与钠等量</td><td>酸碱平衡、渗透压</td><td>代谢性碱中毒</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.5 低钠血症 Hyponatremia</h3>
+    <div class="key-concept animate-in">
+      <h3>低钠血症机制与预防</h3>
+      <p><strong>运动性低钠血症</strong>是耐力运动中严重的、可能致命的并发症。</p>
+      <table class="anatomy-table">
+        <thead><tr><th>方面</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>定义</td><td>血清钠 <135 mmol/L；严重时 <120 mmol/L</td></tr>
+          <tr><td>机制</td><td>大量出汗（失钠）+ 过量饮用纯水（稀释）→ 血钠浓度下降</td></tr>
+          <tr><td>症状</td><td>恶心、头痛、意识模糊、癫痫、脑水肿（严重时致死）</td></tr>
+          <tr><td>高危人群</td><td>慢速跑者、女性、体重轻者、饮用过多纯水者</td></tr>
+          <tr><td>预防</td><td>不要超过出汗率的补液量；含钠运动饮料；按口渴感饮水；监测尿色</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.6 补水策略 Hydration Strategies</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>阶段</th><th>策略</th><th>具体建议</th></tr></thead>
+      <tbody>
+        <tr><td>运动前<br>(Pre-exercise)</td><td>预水合</td><td>运动前4小时：5-7 mL/kg；运动前2小时：3-5 mL/kg；尿色浅黄即可</td></tr>
+        <tr><td>运动中<br>(During)</td><td>维持水合</td><td>0.4-0.8 L/h（根据出汗率）；含电解质饮料；避免超过出汗率</td></tr>
+        <tr><td>运动后<br>(Post-exercise)</td><td>完全恢复</td><td>补液量 = 失汗量的150%（额外50%补偿持续尿液丢失）；含钠饮料促进水潴留</td></tr>
+      </tbody>
+    </table>
+
+    <div class="annotation">
+      <strong>🎓 Annotation — 为什么推荐按口渴感饮水：</strong>
+      "Drink to thirst"（按口渴感饮水）是ACSM和IOC的官方立场，原因：
+      1. 口渴机制虽然滞后1-2%，但可防止过度饮水（低钠血症风险更低）
+      2. 每个人出汗率差异巨大（0.5-2.5 L/h），统一建议不合理
+      3. "按计划饮水"可能导致过量补液（尤其对慢速跑者）
+      4. 口渴感考虑了实际需求（环境、运动强度、个体差异）
+      例外：极端高温或高强度运动中可能需要超越口渴感的主动补液
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>体液分布：ICF 40%、ECF 20%。低钠血症机制：出汗失钠+过量纯水。补液量=失汗量150%。出汗率计算公式。运动前4-6小时预水合。尿色是水合状态的简易指标。
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 5: NUTRIENT TIMING - DETAILED -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="timing" class="section-divider animate-in">
+    <h2>5. 营养时机详解 Nutrient Timing — Detailed</h2>
+
+    <h3>5.1 训练前营养 Pre-Exercise Nutrition</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>时间窗口</th><th>碳水</th><th>蛋白质</th><th>脂肪</th><th>目标</th></tr></thead>
+      <tbody>
+        <tr><td>赛前3-4小时</td><td>1-4 g/kg（低GI优先）</td><td>适量</td><td>适量</td><td>补充肝糖原、维持血糖</td></tr>
+        <tr><td>赛前1-2小时</td><td>1-2 g/kg（中GI）</td><td>少量</td><td>低</td><td>维持血糖、避免胃不适</td></tr>
+        <tr><td>赛前30分钟</td><td>30-60g（高GI）</td><td>少量</td><td>无</td><td>快速升糖、提供即时能量</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.2 训练中营养 In-Exercise Nutrition</h3>
+    <div class="key-concept animate-in">
+      <h3>运动中碳水氧化率</h3>
+      <div class="formula-box">最大碳水氧化率 ≈ 1 g/min (60 g/h) — 肠道转运极限</div>
+      <table class="anatomy-table">
+        <thead><tr><th>运动时长</th><th>碳水需求</th><th>建议</th></tr></thead>
+        <tbody>
+          <tr><td><60分钟</td><td>不需外源碳水</td><td>仅水或含糖饮料漱口（口脑轴效应）</td></tr>
+          <tr><td>60-90分钟</td><td>30-60 g/h</td><td>单一碳水来源（葡萄糖）</td></tr>
+          <tr><td>>90分钟</td><td>60-90 g/h</td><td>多重转运碳水（葡萄糖+果糖=2:1）→利用不同转运体→突破60g/h限制</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="annotation">
+      <strong>🎓 Annotation — 肠道训练 Gut Training：</strong>
+      肠道适应需要2-3周。通过在训练中模拟比赛营养策略，可训练肠道更好地吸收碳水。研究显示：规律训练中摄入碳水→肠道葡萄糖转运体表达增加→比赛时胃肠不适减少。运动员应在训练中练习比赛营养方案（"Nothing new on race day"原则）。
+    </div>
+
+    <h3>5.3 训练后"合成代谢窗口" Post-Exercise "Anabolic Window"</h3>
+    <div class="key-concept animate-in">
+      <h3>当前证据 Current Evidence</h3>
+      <p><strong>"合成代谢窗口"已被重新定义</strong>（Aragon &amp; Schoenfeld, 2013）：</p>
+      <table class="anatomy-table">
+        <thead><tr><th>传统观点</th><th>当前证据</th></tr></thead>
+        <tbody>
+          <tr><td>训练后30分钟内必须补充营养</td><td>窗口比想象中宽得多（数小时）</td></tr>
+          <tr><td>错过窗口=训练白费</td><td>蛋白质合成在训练后持续升高24-48小时</td></tr>
+          <tr><td>必须立即摄入蛋白质+碳水</td><td>训练总量和蛋白质分布比训练后立即补充更重要</td></tr>
+        </tbody>
+      </table>
+      <p><strong>实际建议</strong>：如果训练前3-4小时吃了含蛋白质的正餐，训练后立即补充并非紧急；如果空腹训练，训练后尽快（1-2小时内）补充。</p>
+    </div>
+
+    <h3>5.4 训练前后营养策略 Peri-Workout Nutrition</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>场景</th><th>训练前</th><th>训练中</th><th>训练后</th></tr></thead>
+      <tbody>
+        <tr><td>力量训练 (60-90min)</td><td>正常餐后2-3h 或 轻食后1h</td><td>水即可（BCAA/EAA可选）</td><td>20-40g蛋白质 + 1-2g/kg碳水</td></tr>
+        <tr><td>耐力训练 (>90min)</td><td>高碳水餐后2-3h</td><td>30-60g/h碳水 + 电解质</td><td>1-1.2g/kg碳水 + 蛋白质</td></tr>
+        <tr><td>晨练（空腹）</td><td>可选：少量高GI碳水</td><td>水或运动饮料</td><td>完整早餐（蛋白质+碳水）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.5 睡前营养 Pre-Sleep Nutrition</h3>
+    <div class="key-concept animate-in">
+      <h3>睡前酪蛋白策略</h3>
+      <p><strong>酪蛋白</strong>（casein）是缓释蛋白，睡前摄入30-40g酪蛋白可：</p>
+      <ul>
+        <li>夜间持续释放氨基酸（缓释6-7小时）</li>
+        <li>减少夜间肌肉蛋白分解</li>
+        <li>促进夜间MPS</li>
+        <li>配合生长激素分泌高峰（夜间22:00-02:00）</li>
+      </ul>
+      <p>研究表明：睡前酪蛋白+抗阻训练可增加肌肉质量和力量。</p>
+    </div>
+
+    <h3>5.6 营养时机神话破解 Debunking Nutrition Myths</h3>
+    <div class="card card-warning animate-in">
+      <h4>神话1："30分钟合成代谢窗口"</h4>
+      <p><strong>真相</strong>：合成代谢窗口不是关闭的门，而是一个逐渐缩小的机会。训练后数小时内MPS都处于升高状态。训练前如果吃了含蛋白质的餐食，训练后立即补充的紧迫性大大降低。总量和分布比时机更重要。</p>
+    </div>
+    <div class="card card-warning animate-in">
+      <h4>神话2："训练后必须立即摄入蛋白质"</h4>
+      <p><strong>真相</strong>：训练后MPS升高可持续24-48小时。只要当天蛋白质总量充足（1.6-2.2g/kg）且分布均匀（每餐0.25-0.4g/kg），训练后立即补充并非必要。但对于空腹训练者，训练后尽快补充仍然有益。</p>
+    </div>
+    <div class="card card-warning animate-in">
+      <h4>神话3："碳水和蛋白质必须同时摄入"</h4>
+      <p><strong>真相</strong>：碳水不会"促进"蛋白质吸收（它们独立吸收）。但碳水可通过胰岛素间接促进氨基酸摄取。实际上，分开摄入和同时摄入效果相似，只要总量达标。</p>
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>合成代谢窗口比传统认为的更宽。运动中碳水最大氧化率≈60g/h（多重转运可提升至90g/h）。睡前酪蛋白可减少夜间MPB。训练前30分钟可选高GI碳水。
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 6: SPORTS SUPPLEMENTS - DETAILED -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="supplements" class="section-divider animate-in">
+    <h2>6. 运动补剂详解 Sports Supplements — Detailed</h2>
+
+    <p>补剂效果评级：A级（强证据支持）、B级（中等证据）、C级（弱证据）、D级（无证据/有害）</p>
+
+    <!-- ─── CREATINE ─── -->
+    <div class="supplement-card animate-in">
+      <h4>肌酸 Creatine <span class="grade-badge grade-a">A级</span></h4>
+      <table class="anatomy-table">
+        <thead><tr><th>方面</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>机制</td><td>增加肌肉PCr储备→加速ATP-CP系统再生→提高高强度短时间运动表现（力量、爆发力、反复冲刺能力）</td></tr>
+          <tr><td>证据等级</td><td><strong>A级</strong>：NSCA、ISSN、IOC均推荐；数百项研究支持</td></tr>
+          <tr><td>剂量</td><td>负荷期：20g/天×5-7天（分4次）；维持期：3-5g/天</td></tr>
+          <tr><td>时机</td><td>训练后（与碳水/蛋白质同服促进吸收）或任何时间</td></tr>
+          <tr><td>副作用</td><td>体重增加（水潴留，1-2kg）、GI不适（高剂量时）</td></tr>
+          <tr><td>药物交互</td><td>与咖啡因可能拮抗（争议）；与NSAIDs无明显交互</td></tr>
+          <tr><td>WADA状态</td><td>未禁用（Legal）</td></tr>
+        </tbody>
+      </table>
+      <div class="annotation">
+        <strong>🎓 常见误区：</strong>肌酸"伤肾"是错误的——健康个体长期使用（3-5g/天×5年）未显示肾功能异常。肌酸"不水溶"也是错误的——一水肌酸（monohydrate）是水溶性最好的形式。肌酸"必须加载"也不准确——小剂量长期服用（3-5g/天×28天）可达到相同饱和水平。乙基酯肌酸（CEE）是营销噱头，效果不如一水肌酸。
+      </div>
+    </div>
+
+    <!-- ─── CAFFEINE ─── -->
+    <div class="supplement-card animate-in">
+      <h4>咖啡因 Caffeine <span class="grade-badge grade-a">A级</span></h4>
+      <table class="anatomy-table">
+        <thead><tr><th>方面</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>机制</td><td>拮抗腺苷受体→降低中枢疲劳感知；增加脂肪氧化→节约糖原；增强钙释放→提高肌肉收缩力</td></tr>
+          <tr><td>证据等级</td><td><strong>A级</strong>：增强耐力和高强度表现；NSCA、ISSN推荐</td></tr>
+          <tr><td>剂量</td><td>3-6 mg/kg体重；运动前30-60分钟；上限400mg/天</td></tr>
+          <tr><td>时机</td><td>运动前30-60分钟（避免训练后服用影响睡眠）</td></tr>
+          <tr><td>副作用</td><td>失眠、焦虑、心悸、GI不适、头痛</td></tr>
+          <tr><td>耐受性</td><td>规律使用产生耐受性→效果减弱；建议赛前2周"戒断"以恢复敏感性</td></tr>
+          <tr><td>撤退症状</td><td>头痛、疲劳、易怒、注意力下降（持续2-9天）</td></tr>
+          <tr><td>WADA状态</td><td>未禁用（但在某些运动中监控）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── BETA-ALANINE ─── -->
+    <div class="supplement-card animate-in">
+      <h4>β-丙氨酸 Beta-Alanine <span class="grade-badge grade-b">B级</span></h4>
+      <table class="anatomy-table">
+        <thead><tr><th>方面</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>机制</td><td>增加肌肉肌肽（carnosine）合成→缓冲H⁺→延缓酸中毒→提高2-4分钟持续运动表现</td></tr>
+          <tr><td>证据等级</td><td><strong>B级</strong>：对持续1-4分钟的高强度运动有中等效果</td></tr>
+          <tr><td>剂量</td><td>4-6g/天（分多次，减少刺痛感）；需持续补充4-12周</td></tr>
+          <tr><td>时机</td><td>任何时间（需累积，非急性效应）</td></tr>
+          <tr><td>副作用</td><td>感觉异常（paresthesia）：皮肤刺痛/灼热感（无害，持续15-60分钟）</td></tr>
+          <tr><td>WADA状态</td><td>未禁用</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── SODIUM BICARBONATE ─── -->
+    <div class="supplement-card animate-in">
+      <h4>碳酸氢钠 Sodium Bicarbonate <span class="grade-badge grade-b">B级</span></h4>
+      <table class="anatomy-table">
+        <thead><tr><th>方面</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>机制</td><td>血液缓冲剂→增加细胞外H⁺清除→延缓酸中毒→提高30秒-3分钟高强度运动表现</td></tr>
+          <tr><td>证据等级</td><td><strong>B级</strong>：对短时间高强度运动有效</td></tr>
+          <tr><td>剂量</td><td>0.2-0.3 g/kg体重；运动前60-90分钟</td></tr>
+          <tr><td>副作用</td><td>GI不适（腹泻、腹胀）发生率高达50%；需要"肠道训练"</td></tr>
+          <tr><td>WADA状态</td><td>未禁用</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── NITRATE/BEETROOT ─── -->
+    <div class="supplement-card animate-in">
+      <h4>硝酸盐/甜菜根汁 Nitrate / Beetroot Juice <span class="grade-badge grade-b">B级</span></h4>
+      <table class="anatomy-table">
+        <thead><tr><th>方面</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>机制</td><td>硝酸盐→亚硝酸盐→NO→血管舒张→改善氧运输效率→降低亚极量运动的氧耗</td></tr>
+          <tr><td>证据等级</td><td><strong>B级</strong>：对亚极量耐力运动（>10分钟）有中等效果</td></tr>
+          <tr><td>剂量</td><td>硝酸盐6-12 mmol（约400-500mL甜菜根汁）；运动前2-3小时</td></tr>
+          <tr><td>副作用</td><td>红色尿液（无害）、GI不适</td></tr>
+          <tr><td>WADA状态</td><td>未禁用</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── HMB ─── -->
+    <div class="supplement-card animate-in">
+      <h4>HMB (β-羟基-β-甲基丁酸) <span class="grade-badge grade-c">C级</span></h4>
+      <table class="anatomy-table">
+        <thead><tr><th>方面</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>机制</td><td>亮氨酸代谢产物→可能减少蛋白质分解、促进合成</td></tr>
+          <tr><td>证据等级</td><td><strong>C级</strong>：对未经训练者可能有小效果；对训练者效果微弱</td></tr>
+          <tr><td>剂量</td><td>3g/天（分3次）</td></tr>
+          <tr><td>副作用</td><td>GI不适；长期安全性数据不足</td></tr>
+          <tr><td>WADA状态</td><td>未禁用</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── BCAAs vs EAAs ─── -->
+    <div class="supplement-card animate-in">
+      <h4>BCAAs vs EAAs <span class="grade-badge grade-c">C级</span></h4>
+      <table class="anatomy-table">
+        <thead><tr><th>方面</th><th>BCAAs</th><th>EAAs</th></tr></thead>
+        <tbody>
+          <tr><td>组成</td><td>3种必需氨基酸</td><td>9种必需氨基酸</td></tr>
+          <tr><td>MPS激活</td><td>部分（缺其他EAA作为底物）</td><td>完全（提供所有合成所需的EAA）</td></tr>
+          <tr><td>实际建议</td><td>如果蛋白质摄入充足，额外BCAAs效果有限</td><td>在蛋白质摄入不足时可作为补充选择</td></tr>
+          <tr><td>NSCA立场</td><td colspan="2">对蛋白质摄入充足的运动员，BCAAs/EAA补充效果有限；优先保证总蛋白质摄入</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── VITAMIN D ─── -->
+    <div class="supplement-card animate-in">
+      <h4>维生素D补充 Vitamin D Supplementation <span class="grade-badge grade-b">B级</span></h4>
+      <table class="anatomy-table">
+        <thead><tr><th>方面</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>机制</td><td>维持血清25(OH)D水平→支持骨骼健康、肌肉功能、免疫功能</td></tr>
+          <tr><td>证据等级</td><td><strong>B级</strong>：对缺乏者有效；对充足者额外补充无明显益处</td></tr>
+          <tr><td>剂量</td><td>缺乏者：1000-4000 IU/天；维持：600-800 IU/天</td></tr>
+          <tr><td>时机</td><td>随含脂肪的餐食服用（脂溶性）</td></tr>
+          <tr><td>副作用</td><td>高剂量长期使用可能导致高钙血症（维生素D中毒，>10,000 IU/天）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>肌酸和咖啡因是A级补剂（最强证据）。β-丙氨酸和碳酸氢钠是B级。BCAAs/EAA对蛋白质充足者效果有限。补剂不能替代良好的训练和营养方案。
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 7: ATHLETE-SPECIFIC NUTRITION -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="athlete" class="section-divider animate-in">
+    <h2>7. 运动员特殊营养需求 Athlete-Specific Nutrition</h2>
+
+    <h3>7.1 体重管理 Body Composition Management</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>目标</th><th>策略</th><th>速率</th><th>注意事项</th></tr></thead>
+      <tbody>
+        <tr><td>增肌 (Bulking)</td><td>能量盈余300-500 kcal/天 + 抗阻训练 + 蛋白质1.6-2.2g/kg</td><td>0.25-0.5 kg/周</td><td>避免过量盈余（减少脂肪堆积）；"lean bulk"优于"dirty bulk"</td></tr>
+        <tr><td>减脂 (Cutting)</td><td>能量赤字500-750 kcal/天 + 保持训练强度 + 蛋白质↑至2.3g/kg</td><td>0.5-1%体重/周</td><td>避免极端赤字（代谢适应、肌肉流失）；保持碳水训练表现</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.2 体重级别项目 Weight Class Sports</h3>
+    <div class="key-concept animate-in">
+      <h3>安全减重策略</h3>
+      <table class="anatomy-table">
+        <thead><tr><th>方法</th><th>安全性</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>长期体脂管理</td><td>✅ 推荐</td><td>赛季期间保持低体脂；逐渐达到目标体重</td></tr>
+          <tr><td>战术性脱水</td><td>⚠️ 危险</td><td>赛前1-2天限水+穿不透气服装出汗→快速减重（1-3%）→赛后立即补水恢复</td></tr>
+          <tr><td>极低热量饮食</td><td>❌ 禁止</td><td>导致肌肉流失、代谢下降、电解质紊乱</td></tr>
+          <tr><td>催吐/泻药</td><td>❌ 禁止</td><td>严重电解质紊乱→心律失常→死亡风险</td></tr>
+        </tbody>
+      </table>
+      <p><strong>NSCA建议</strong>：赛前24小时内减重不超过体重的2%；赛季间通过合理营养维持目标体重。</p>
+    </div>
+
+    <h3>7.3 女性运动员三联征 / RED-S</h3>
+    <div class="key-concept animate-in">
+      <h3>能量可用性计算 Energy Availability</h3>
+      <div class="formula-box">能量可用性 (EA) = (能量摄入 − 运动能量消耗) / 去脂体重 (FFM)
+单位：kcal/kg FFM/天</div>
+      <table class="anatomy-table">
+        <thead><tr><th>EA水平</th><th>数值</th><th>影响</th></tr></thead>
+        <tbody>
+          <tr><td>正常</td><td>>45 kcal/kg FFM/天</td><td>正常生理功能</td></tr>
+          <tr><td>低EA</td><td>30-45 kcal/kg FFM/天</td><td>轻度功能障碍</td></tr>
+          <tr><td>严重低EA</td><td><30 kcal/kg FFM/天</td><td>月经紊乱、骨密度下降、内分泌紊乱</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="annotation">
+      <strong>🎓 Annotation — 女性运动员三联征 (Female Athlete Triad) / RED-S：</strong>
+      <strong>经典三联征</strong>：能量不足（低EA）→ 月经功能障碍（闭经/稀发月经）→ 骨密度下降
+      <strong>RED-S</strong>（Relative Energy Deficiency in Sport, 2014 IOC共识）是三联征的扩展模型，涵盖男性运动员，影响范围包括：
+      • 代谢率下降、甲状腺功能抑制
+      • 免疫功能下降
+      • 蛋白质合成减少
+      • 心血管风险增加
+      • 心理健康影响
+      预防核心：保证能量摄入>消耗；避免过度节食和过度训练
+    </div>
+
+    <h3>7.4 青少年运动员营养 Youth Athlete Nutrition</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>方面</th><th>建议</th></tr></thead>
+      <tbody>
+        <tr><td>能量</td><td>生长发育需求+运动需求→能量需求高于成年运动员（男孩：2000-5000 kcal/天；女孩：1800-4000 kcal/天）</td></tr>
+        <tr><td>蛋白质</td><td>1.2-1.8 g/kg/天（支持生长和修复）</td></tr>
+        <tr><td>钙</td><td>1300 mg/天（骨骼发育高峰期）</td></tr>
+        <tr><td>铁</td><td>青春期需求增加（男孩：11 mg；女孩：15 mg）</td></tr>
+        <tr><td>水分</td><td>按口渴感饮水；避免能量饮料和碳酸饮料</td></tr>
+        <tr><td>补剂</td><td>不推荐常规使用补剂；优先通过食物获取营养</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.5 素食/纯素食运动员 Vegetarian / Vegan Athletes</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>关注营养素</th><th>问题</th><th>解决方案</th></tr></thead>
+      <tbody>
+        <tr><td>蛋白质</td><td>单一植物蛋白EAA不完整（除大豆、藜麦）</td><td>互补蛋白（豆类+谷物）；大豆蛋白品质最高</td></tr>
+        <tr><td>维生素B12</td><td>几乎只存在于动物性食品</td><td>必须补充B12（2.4 μg/天或强化食品）</td></tr>
+        <tr><td>铁</td><td>非血红素铁吸收率低（2-20% vs 血红素铁15-35%）</td><td>搭配维生素C促进吸收；避免茶/咖啡抑制吸收</td></tr>
+        <tr><td>锌</td><td>植酸降低吸收</td><td>发芽/发酵处理降低植酸；增加摄入量50%</td></tr>
+        <tr><td>钙</td><td>不喝乳制品</td><td>强化植物奶、豆腐、绿叶蔬菜</td></tr>
+        <tr><td>Omega-3</td><td>EPA/DHA主要来自鱼类</td><td>藻油补充剂（ALA→EPA/DHA转化率低<5%）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.6 差旅营养 Travel Nutrition</h3>
+    <table class="anatomy-table">
+      <thead><tr><th>挑战</th><th>策略</th></tr></thead>
+      <tbody>
+        <tr><td>时差</td><td>提前调整饮食时间；晨光暴露；避免睡前咖啡因</td></tr>
+        <tr><td>食物不可及</td><td>携带便携食物（坚果棒、蛋白粉、能量胶）</td></tr>
+        <tr><td>脱水（飞行中）</td><td>每小时250mL水；避免酒精和咖啡因</td></tr>
+        <tr><td>GI不适</td><td>避免尝试新食物；选择清淡、易消化食物</td></tr>
+      </tbody>
+    </table>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>EA = (EI - EEE) / FFM，正常>45 kcal/kg FFM/天。RED-S比三联征涵盖更广。青少年运动员需注意钙和铁。纯素食运动员必须补充B12。安全减重速率≤1%体重/周。
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 8: NSCA/ISSN POSITION STATEMENTS -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="positions" class="section-divider animate-in">
+    <h2>8. NSCA / ISSN 立场声明 Position Statements</h2>
+
+    <h3>8.1 NSCA关于营养时机的立场</h3>
+    <div class="card card-accent animate-in">
+      <h4>NSCA Position: Nutrient Timing (2017)</h4>
+      <ul>
+        <li><strong>训练前</strong>：碳水+蛋白质可在训练前1-4小时摄入；蛋白质20-40g、碳水1-2g/kg</li>
+        <li><strong>训练后</strong>：训练后1-2小时内补充蛋白质20-40g + 碳水1-1.2g/kg（耐力）或0.8g/kg（力量）</li>
+        <li><strong>总蛋白质</strong>：运动员1.2-2.0g/kg/天（力量型可能需要更多）</li>
+        <li><strong>时机优先级</strong>：总量 > 分布 > 时机</li>
+        <li><strong>"合成代谢窗口"</strong>：不是30分钟，而是数小时；训练前如有餐食，紧迫性降低</li>
+      </ul>
+    </div>
+
+    <h3>8.2 NSCA关于体重管理的立场</h3>
+    <div class="card card-accent animate-in">
+      <h4>NSCA Position: Weight Management (2019)</h4>
+      <ul>
+        <li><strong>能量赤字</strong>：建议500-1000 kcal/天赤字，避免极端限制</li>
+        <li><strong>蛋白质</strong>：减脂期间增加至2.3-3.1 g/kg FFM/天（保护肌肉）</li>
+        <li><strong>碳水</strong>：维持训练表现；力量训练期间低碳水（<总能量40%）可能损害表现</li>
+        <li><strong>速率</strong>：≤0.5-1%体重/周</li>
+        <li><strong>监测</strong>：体脂%、血清指标（铁、维生素D、甲状腺功能）、主观疲劳</li>
+      </ul>
+    </div>
+
+    <h3>8.3 NSCA关于补剂的立场</h3>
+    <div class="card card-accent animate-in">
+      <h4>NSCA Position: Dietary Supplements (2023)</h4>
+      <ul>
+        <li><strong>证据等级</strong>：仅推荐有强科学证据支持的补剂（肌酸、咖啡因）</li>
+        <li><strong>优先级</strong>：食物 > 补剂；"先吃好，再补好"</li>
+        <li><strong>安全性</strong>：选择经第三方认证的产品（NSF Certified for Sport、Informed Sport）</li>
+        <li><strong>个性化</strong>：补剂决策应考虑个体目标、运动项目、饮食限制</li>
+        <li><strong>合规</strong>：运动员必须检查WADA禁用清单和产品污染风险</li>
+      </ul>
+    </div>
+
+    <h3>8.4 ISSN立场声明</h3>
+    <div class="card card-success animate-in">
+      <h4>ISSN Position Stands (2017-2021)</h4>
+      <table class="anatomy-table">
+        <thead><tr><th>主题</th><th>核心结论</th></tr></thead>
+        <tbody>
+          <tr><td>蛋白质</td><td>1.4-2.0 g/kg/天；分布4-5餐；每餐0.25-0.4g/kg；训练后20-40g</td></tr>
+          <tr><td>肌酸</td><td>3-5g/天；最有效、最安全的运动补剂之一；增加力量、爆发力、恢复</td></tr>
+          <tr><td>咖啡因</td><td>3-6 mg/kg；运动前30-60分钟；增强耐力和力量表现</td></tr>
+          <tr><td>β-丙氨酸</td><td>4-6g/天×4-12周；提高肌肉肌肽含量；改善1-4分钟高强度运动</td></tr>
+          <tr><td>碳酸氢钠</td><td>0.2-0.3 g/kg；提高缓冲能力；GI问题需肠道训练</td></tr>
+          <tr><td>硝酸盐</td><td>6-12 mmol；甜菜根汁；改善亚极量耐力表现</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h4>关键区别：NSCA vs ISSN</h4>
+      <table class="anatomy-table">
+        <thead><tr><th>方面</th><th>NSCA</th><th>ISSN</th></tr></thead>
+        <tbody>
+          <tr><td>蛋白质范围</td><td>1.2-2.0 g/kg</td><td>1.4-2.0 g/kg</td></tr>
+          <tr><td>补剂态度</td><td>谨慎推荐；强调第三方认证</td><td>更开放；详细机制解释</td></tr>
+          <tr><td>侧重</td><td>力量与体能训练场景</td><td>运动营养科学综述</td></tr>
+          <tr><td>更新频率</td><td>立场声明较保守</td><td>定期更新证据综述</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试重点：</strong>NSCA和ISSN都是权威机构。蛋白质1.2-2.0 g/kg/天（两者共识）。肌酸3-5g/天（最安全有效补剂）。咖啡因3-6 mg/kg。补剂不能替代良好营养方案。
+    </div>
+
+    <!-- Final Summary -->
+    <div class="key-concept animate-in" style="margin-top:3rem;">
+      <h3>备考总结 CSCS Exam Summary</h3>
+      <table class="anatomy-table">
+        <thead><tr><th>主题</th><th>关键数据</th></tr></thead>
+        <tbody>
+          <tr><td>ATP-CP系统</td><td>供能6-10秒；PCr + ADP → Cr + ATP</td></tr>
+          <tr><td>糖酵解限速酶</td><td>磷酸果糖激酶-1 (PFK-1)</td></tr>
+          <tr><td>1分子葡萄糖</td><td>完全氧化 → 30-32 ATP</td></tr>
+          <tr><td>碳水GI分类</td><td>低≤55，中56-69，高≥70</td></tr>
+          <tr><td>亮氨酸阈</td><td>2.5-3.0g/餐（~25-30g乳清蛋白）</td></tr>
+          <tr><td>蛋白质需求</td><td>运动员1.6-2.2g/kg/天</td></tr>
+          <tr><td>脂肪需求</td><td>总能量20-35%</td></tr>
+          <tr><td>交叉概念</td><td>约60-75% VO₂max处碳水取代脂肪</td></tr>
+          <tr><td>钙RDA</td><td>1000-1200 mg/天</td></tr>
+          <tr><td>铁缺乏高危</td><td>女性运动员 + 耐力运动员</td></tr>
+          <tr><td>补液量</td><td>失汗量 × 150%</td></tr>
+          <tr><td>运动中碳水</td><td>最大60g/h（多重转运90g/h）</td></tr>
+          <tr><td>合成代谢窗口</td><td>比30分钟宽得多（数小时）</td></tr>
+          <tr><td>肌酸</td><td>3-5g/天（A级证据）</td></tr>
+          <tr><td>咖啡因</td><td>3-6 mg/kg（A级证据）</td></tr>
+          <tr><td>能量可用性</td><td>正常>45，低EA<30 kcal/kg FFM/天</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Navigation -->
+  <nav class="lesson-nav animate-in">
+    <a href="anatomy-detailed.html">← 运动解剖详解</a>
+    <a href="quick-reference.html">速查参考 →</a>
+  </nav>
+
+</div>
+
+</body>
+</html>

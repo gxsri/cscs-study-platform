@@ -1,0 +1,898 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模拟考试与综合复习 — CSCS备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 模拟考试与综合复习 — CSCS备考指南">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">`n  <link rel="stylesheet" href="../assets/components.css">`n  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .score-display {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      margin: 1.5rem 0;
+      display: none;
+    }
+    .score-display.show { display: block; }
+    .score-display .score-num { font-size: 3rem; font-weight: 800; }
+    .score-display .score-label { font-size: 1rem; opacity: 0.9; }
+    .review-section {
+      background: var(--bg-alt);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      margin: 1rem 0;
+    }
+    .review-section h4 { margin-top: 0; color: var(--accent); }
+    .domain-breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 600px) { .domain-breakdown { grid-template-columns: 1fr; } }
+    .domain-result {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+    .domain-result h5 { margin: 0 0 0.5rem; font-size: 0.9rem; }
+    .domain-result .bar {
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 0.25rem;
+    }
+    .domain-result .bar .fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+    .domain-result .pct { font-size: 0.8rem; color: var(--text-muted); }
+    .strength-tag {
+      display: inline-block;
+      padding: 0.15em 0.5em;
+      border-radius: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .tag-strong { background: var(--success-light); color: #065f46; }
+    .tag-weak { background: var(--danger-light); color: #991b1b; }
+    .section-divider {
+      text-align: center;
+      margin: 2rem 0 1.5rem;
+      position: relative;
+    }
+    .section-divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--border);
+    }
+    .section-divider span {
+      background: var(--bg);
+      padding: 0 1rem;
+      position: relative;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 10 / 10</span>
+    <h1>模拟考试与综合复习</h1>
+    <p class="subtitle">50题模拟考试 + 全部领域综合分析 + 考试策略</p>
+  </div>
+
+  <div class="container">
+    <div class="card card-accent animate-in">
+      <h3>冲刺阶段</h3>
+      <p>这是最后一课！50道综合模拟题覆盖全部四大领域。做完后查看得分分析，找出薄弱环节重点突破。</p>
+    </div>
+
+    <div class="score-display" id="scoreDisplay">
+      <div class="score-num" id="scoreNum">0/50</div>
+      <div class="score-label" id="scoreLabel">正在评分...</div>
+    </div>
+
+    <div class="domain-breakdown" id="domainBreakdown" style="display:none;">
+      <div class="domain-result">
+        <h5>科学基础 (12题) <span class="strength-tag tag-strong" id="tag0"></span></h5>
+        <div class="bar"><div class="fill" id="bar0" style="width:0%"></div></div>
+        <div class="pct" id="pct0">0/12</div>
+      </div>
+      <div class="domain-result">
+        <h5>训练方案设计 (12题) <span class="strength-tag tag-strong" id="tag1"></span></h5>
+        <div class="bar"><div class="fill" id="bar1" style="width:0%"></div></div>
+        <div class="pct" id="pct1">0/12</div>
+      </div>
+      <div class="domain-result">
+        <h5>测试评估 (10题) <span class="strength-tag tag-strong" id="tag2"></span></h5>
+        <div class="bar"><div class="fill" id="bar2" style="width:0%"></div></div>
+        <div class="pct" id="pct2">0/10</div>
+      </div>
+      <div class="domain-result">
+        <h5>组织管理与特殊人群 (16题) <span class="strength-tag tag-strong" id="tag3"></span></h5>
+        <div class="bar"><div class="fill" id="bar3" style="width:0%"></div></div>
+        <div class="pct" id="pct3">0/16</div>
+      </div>
+    </div>
+
+    <h2>模拟考试 — 50题</h2>
+
+    <!-- ==================== 科学基础 1-12 ==================== -->
+    <div class="section-divider"><span>科学基础 · Scientific Foundations</span></div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="ATP-CP系统（磷酸原系统）在0-10秒提供能量，功率输出最高。乳酸系统10-120秒，有氧系统>2分钟。ATP-CP系统是无氧的、无需氧气。">
+      <h4>第1题 · 科学基础</h4>
+      <p class="quiz-question">ATP-CP系统（磷酸原系统）的主要特征是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 需要氧气，产生乳酸</button></li>
+        <li><button class="quiz-option" data-value="B">B. 无需氧气，功率输出最高，持续0-10秒</button></li>
+        <li><button class="quiz-option" data-value="C">C. 持续2分钟以上，效率最高</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只在低强度运动中使用</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="VO2max是有氧能力的金标准指标，表示身体在最大强度运动时利用氧气的最大速率。它反映了心肺系统输送氧气和肌肉利用氧气的综合能力。">
+      <h4>第2题 · 科学基础</h4>
+      <p class="quiz-question">VO2max代表什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 身体在最大强度运动时利用氧气的最大速率</button></li>
+        <li><button class="quiz-option" data-value="B">B. 运动后恢复所需的氧气量</button></li>
+        <li><button class="quiz-option" data-value="C">C. 静息状态下的氧气消耗量</button></li>
+        <li><button class="quiz-option" data-value="D">D. 无氧运动时的氧气利用率</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="0" data-explanation="离心收缩中肌肉在张力下被拉长，可产生比向心更大的力量（约120-140%），也是延迟性肌肉酸痛（DOMS）的主要原因。离心训练对肌腱康复特别有效。">
+      <h4>第3题 · 科学基础</h4>
+      <p class="quiz-question">关于离心收缩，以下哪项描述正确？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 肌肉长度不变</button></li>
+        <li><button class="quiz-option" data-value="B">B. 不能产生力量</button></li>
+        <li><button class="quiz-option" data-value="C">C. 可产生比向心收缩更大的力量</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只在等速运动中发生</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="倒U型假说（Inverted-U Hypothesis）表明唤醒水平与表现呈倒U型关系。精细动作（如高尔夫推杆）需要较低唤醒水平，粗大动作（如举重）需要较高唤醒水平。">
+      <h4>第4题 · 科学基础</h4>
+      <p class="quiz-question">根据倒U型假说，精细动作（如高尔夫推杆）的最佳唤醒水平应该是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 最高唤醒水平</button></li>
+        <li><button class="quiz-option" data-value="B">B. 较低唤醒水平</button></li>
+        <li><button class="quiz-option" data-value="C">C. 与粗大动作相同</button></li>
+        <li><button class="quiz-option" data-value="D">D. 不需要唤醒</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="0" data-explanation="力量运动员蛋白质推荐量为1.6-2.0 g/kg/天。耐力运动员碳水化合物3-10 g/kg/天。普通成人蛋白质0.8 g/kg/天。">
+      <h4>第5题 · 科学基础</h4>
+      <p class="quiz-question">力量运动员的蛋白质推荐摄入量约为？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 0.8-1.0 g/kg/天</button></li>
+        <li><button class="quiz-option" data-value="B">B. 1.0-1.2 g/kg/天</button></li>
+        <li><button class="quiz-option" data-value="C">C. 1.2-1.4 g/kg/天</button></li>
+        <li><button class="quiz-option" data-value="D">D. 1.6-2.0 g/kg/天</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="0" data-explanation="自我决定理论（SDT）的三种基本心理需求是自主性（Autonomy）、胜任感（Competence）和归属感（Relatedness）。满足这些需求时内在动机最强。">
+      <h4>第6题 · 科学基础</h4>
+      <p class="quiz-question">自我决定理论（SDT）的三种基本心理需求是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 奖励、惩罚、强化</button></li>
+        <li><button class="quiz-option" data-value="B">B. 目标、反馈、支持</button></li>
+        <li><button class="quiz-option" data-value="C">C. 自主性、胜任感、归属感</button></li>
+        <li><button class="quiz-option" data-value="D">D. 竞争、合作、个人</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="400m跑持续约45-60秒，主要依赖乳酸系统（糖酵解系统）提供能量。该系统在10-120秒内供能效率最高，产生乳酸作为副产物。">
+      <h4>第7题 · 科学基础</h4>
+      <p class="quiz-question">400m跑主要依赖哪个能量系统？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 乳酸系统</button></li>
+        <li><button class="quiz-option" data-value="B">B. ATP-CP系统</button></li>
+        <li><button class="quiz-option" data-value="C">C. 有氧系统</button></li>
+        <li><button class="quiz-option" data-value="D">D. 三个系统等比例</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="SAID原则（Specific Adaptation to Imposed Demands）表明身体对特定训练刺激产生特定适应。例如，耐力训练提高有氧能力，力量训练增加肌力。">
+      <h4>第8题 · 科学基础</h4>
+      <p class="quiz-question">SAID原则（特异性原则）的核心含义是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 训练量越大越好</button></li>
+        <li><button class="quiz-option" data-value="B">B. 身体对特定训练刺激产生特定适应</button></li>
+        <li><button class="quiz-option" data-value="C">C. 所有人对训练的反应相同</button></li>
+        <li><button class="quiz-option" data-value="D">D. 训练效果永远不会消退</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="0" data-explanation="肌纤维类型：I型（慢缩氧化型）用于耐力活动，IIa型（快缩氧化糖酵解型）可兼顾力量和耐力，IIx型（快缩糖酵解型）用于爆发力活动但易疲劳。">
+      <h4>第9题 · 科学基础</h4>
+      <p class="quiz-question">关于肌纤维类型，以下哪项描述正确？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. I型肌纤维产生最大力量</button></li>
+        <li><button class="quiz-option" data-value="B">B. IIx型肌纤维抗疲劳能力最强</button></li>
+        <li><button class="quiz-option" data-value="C">C. IIa型肌纤维可兼顾力量和耐力</button></li>
+        <li><button class="quiz-option" data-value="D">D. 肌纤维类型在出生后无法改变</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="0" data-explanation="肌肉肥大的三个机制：机械张力（最重要的因素）、代谢压力、肌肉损伤。训练应综合考虑这三个因素以最大化肌肥大效果。">
+      <h4>第10题 · 科学基础</h4>
+      <p class="quiz-question">肌肉肥大的三个主要机制是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 神经适应、毛细血管增生、线粒体增殖</button></li>
+        <li><button class="quiz-option" data-value="B">B. 肌浆增生、肌原纤维增生、肌纤维类型转换</button></li>
+        <li><button class="quiz-option" data-value="C">C. 蛋白质合成、卫星细胞激活、激素反应</button></li>
+        <li><button class="quiz-option" data-value="D">D. 机械张力、代谢压力、肌肉损伤</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="0" data-explanation="交感神经-肾上腺髓质系统（SAM）是"战或逃"反应的核心，通过释放肾上腺素和去甲肾上腺素来动员能量、提高心率和血压。下丘脑-垂体-肾上腺轴（HPA）是慢性应激反应。">
+      <h4>第11题 · 科学基础</h4>
+      <p class="quiz-question">急性应激反应的主要神经内分泌系统是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 交感神经-肾上腺髓质系统</button></li>
+        <li><button class="quiz-option" data-value="B">B. 下丘脑-垂体-甲状腺轴</button></li>
+        <li><button class="quiz-option" data-value="C">C. 肾素-血管紧张素系统</button></li>
+        <li><button class="quiz-option" data-value="D">D. 生长激素-IGF-1轴</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="0" data-explanation="运动后过量氧耗（EPOC）是指运动后恢复期氧气消耗量高于静息水平。高强度运动后EPOC更显著，可持续数小时到24小时，有助于脂肪氧化和恢复。">
+      <h4>第12题 · 科学基础</h4>
+      <p class="quiz-question">运动后过量氧耗（EPOC）的主要影响因素是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 运动持续时间越长EPOC越大</button></li>
+        <li><button class="quiz-option" data-value="B">B. 运动强度越高EPOC越大</button></li>
+        <li><button class="quiz-option" data-value="C">C. EPOC只在有氧运动后出现</button></li>
+        <li><button class="quiz-option" data-value="D">D. EPOC在运动后立即消失</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== 训练方案设计 13-24 ==================== -->
+    <div class="section-divider"><span>训练方案设计 · Program Design</span></div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="1" data-explanation="爆发力训练需要完全恢复ATP-CP系统以保证每次动作质量，组间休息3-5分钟。肌肥大30-90秒，肌耐力≤30秒。">
+      <h4>第13题 · 训练方案设计</h4>
+      <p class="quiz-question">爆发力训练的组间休息时间通常建议为？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 3-5分钟</button></li>
+        <li><button class="quiz-option" data-value="B">B. 60-90秒</button></li>
+        <li><button class="quiz-option" data-value="C">C. 30-60秒</button></li>
+        <li><button class="quiz-option" data-value="D">D. 不需要休息</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="1" data-explanation="非线性周期化在短周期内（如每周或每天）交替不同训练强度，适合有经验的运动员。线性周期化强度逐渐增加，适合初学者。">
+      <h4>第14题 · 训练方案设计</h4>
+      <p class="quiz-question">非线性周期化的主要特点是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 强度线性增加</button></li>
+        <li><button class="quiz-option" data-value="B">B. 短周期内交替不同训练强度</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只在竞赛期使用</button></li>
+        <li><button class="quiz-option" data-value="D">D. 训练量始终不变</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="1" data-explanation="增强式训练利用牵张-缩短周期（Stretch-Shortening Cycle, SSC），通过快速的离心-向心转换（如肌肉拉伸后立即收缩）产生更大爆发力。SSC利用肌肉弹性势能和牵张反射。">
+      <h4>第15题 · 训练方案设计</h4>
+      <p class="quiz-question">增强式训练的核心原理是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 代谢压力</button></li>
+        <li><button class="quiz-option" data-value="B">B. 肌肉肥大</button></li>
+        <li><button class="quiz-option" data-value="C">C. 牵张-缩短周期</button></li>
+        <li><button class="quiz-option" data-value="D">D. 有氧耐力</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="1" data-explanation="逆转原则（Reversibility）指出停止训练后已获得的适应会逐渐消退。有氧能力消退最快（2周开始），力量消退较慢（4-8周开始）。训练频率减半可维持大部分训练效果。">
+      <h4>第16题 · 训练方案设计</h4>
+      <p class="quiz-question">关于逆转原则（Reversibility），以下哪项正确？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 训练效果永远不会消失</button></li>
+        <li><button class="quiz-option" data-value="B">B. 力量比有氧能力消退更快</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只有停止训练超过6个月才会发生</button></li>
+        <li><button class="quiz-option" data-value="D">D. 停止训练后已获得的适应会逐渐消退</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="1" data-explanation="多关节复合动作应优先安排在训练课中，在疲劳前完成高要求动作。单关节孤立动作可以放在后面。这确保复合动作在最佳状态下完成，减少受伤风险。">
+      <h4>第17题 · 训练方案设计</h4>
+      <p class="quiz-question">训练课中动作安排的正确顺序是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 多关节复合动作优先，单关节动作在后</button></li>
+        <li><button class="quiz-option" data-value="B">B. 单关节动作优先，多关节动作在后</button></li>
+        <li><button class="quiz-option" data-value="C">C. 顺序不重要</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只做复合动作</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="1" data-explanation="线性周期化适合初学者和中等水平运动员，因为他们在整个训练周期中都能持续进步。非线性周期化更适合有经验的运动员。">
+      <h4>第18题 · 训练方案设计</h4>
+      <p class="quiz-question">线性周期化最适合哪类人群？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 有经验的运动员</button></li>
+        <li><button class="quiz-option" data-value="B">B. 初学者</button></li>
+        <li><button class="quiz-option" data-value="C">C. 老年运动员</button></li>
+        <li><button class="quiz-option" data-value="D">D. 伤后康复运动员</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="1" data-explanation="敏捷性（Agility）包含认知决策成分（如阅读比赛、预判对手动作），变向速度（Change of Direction Speed）不包含认知成分，只是预设方向的快速变向。">
+      <h4>第19题 · 训练方案设计</h4>
+      <p class="quiz-question">敏捷性（Agility）与变向速度的主要区别是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 敏捷性更慢</button></li>
+        <li><button class="quiz-option" data-value="B">B. 没有区别</button></li>
+        <li><button class="quiz-option" data-value="C">C. 敏捷性包含认知决策成分</button></li>
+        <li><button class="quiz-option" data-value="D">D. 变向速度更难训练</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="1" data-explanation="准备期（Preparation Phase）包含一般准备和专项准备阶段，训练量最高，为竞赛期建立基础。竞赛期训练量降低但强度最高。">
+      <h4>第20题 · 训练方案设计</h4>
+      <p class="quiz-question">运动员训练宏观周期中，哪个阶段的训练量最高？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 竞赛期</button></li>
+        <li><button class="quiz-option" data-value="B">B. 过渡期</button></li>
+        <li><button class="quiz-option" data-value="C">C. 赛前期</button></li>
+        <li><button class="quiz-option" data-value="D">D. 准备期</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="1" data-explanation="力量训练的渐进超负荷原则：新手每2-4周增加负荷5-10%，中级运动员每1-2周增加2.5-5%，高级运动员可能每1-2周增加1-2.5%或使用波动周期化。">
+      <h4>第21题 · 训练方案设计</h4>
+      <p class="quiz-question">新手运动员进行力量训练时，渐进超负荷的推荐方式是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 每周增加10-15%负荷</button></li>
+        <li><button class="quiz-option" data-value="B">B. 每2-4周增加5-10%负荷</button></li>
+        <li><button class="quiz-option" data-value="C">C. 每天增加负荷</button></li>
+        <li><button class="quiz-option" data-value="D">D. 无需渐进增加</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="1" data-explanation="动态拉伸应在训练前进行（如弓步走、高抬腿、腿摆），静态拉伸应在训练后进行。训练前静态拉伸可能暂时降低爆发力输出（约2-5%）。">
+      <h4>第22题 · 训练方案设计</h4>
+      <p class="quiz-question">关于拉伸的时机，以下哪项正确？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 训练前进行长时间静态拉伸</button></li>
+        <li><button class="quiz-option" data-value="B">B. 训练后进行动态拉伸</button></li>
+        <li><button class="quiz-option" data-value="C">C. 训练前进行动态拉伸，训练后进行静态拉伸</button></li>
+        <li><button class="quiz-option" data-value="D">D. 不需要拉伸</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="1" data-explanation="组间休息时间取决于训练目标：爆发力3-5分钟（完全恢复ATP-CP），肌肥大30-90秒（维持代谢压力），肌耐力≤30秒（维持高心率）。">
+      <h4>第23题 · 训练方案设计</h4>
+      <p class="quiz-question">肌肥大训练的组间休息时间通常为？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 30-90秒</button></li>
+        <li><button class="quiz-option" data-value="B">B. 3-5分钟</button></li>
+        <li><button class="quiz-option" data-value="C">C. 1-2分钟</button></li>
+        <li><button class="quiz-option" data-value="D">D. 不需要休息</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="1" data-explanation="准备活动（Warm-up）应包括一般准备（慢跑、自行车）和专项准备（动态拉伸、运动专项动作）。完整的准备活动可提高肌肉温度、增加血流量、激活神经系统、降低受伤风险。">
+      <h4>第24题 · 训练方案设计</h4>
+      <p class="quiz-question">完整的准备活动应包括哪些内容？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 只进行静态拉伸</button></li>
+        <li><button class="quiz-option" data-value="B">B. 只进行慢跑</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只进行动态拉伸</button></li>
+        <li><button class="quiz-option" data-value="D">D. 一般准备 + 动态拉伸 + 专项准备</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== 测试评估 25-34 ==================== -->
+    <div class="section-divider"><span>测试评估 · Testing &amp; Evaluation</span></div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="2" data-explanation="DEXA（双能X射线吸收法）是身体成分评估的金标准，可同时测量骨密度、脂肪量和瘦体重。精确度高，辐射剂量低。">
+      <h4>第25题 · 测试评估</h4>
+      <p class="quiz-question">身体成分评估的金标准方法是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 皮脂厚度</button></li>
+        <li><button class="quiz-option" data-value="B">B. 生物电阻抗</button></li>
+        <li><button class="quiz-option" data-value="C">C. DEXA</button></li>
+        <li><button class="quiz-option" data-value="D">D. BOD POD</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="2" data-explanation="预测公式适用于10RM以下的重复次数，次数越多预测越不准确。常用公式如Epley：1RM = 重量 × (1 + 0.033 × 次数)。超过10次的预测误差可达20%以上。">
+      <h4>第26题 · 测试评估</h4>
+      <p class="quiz-question">使用亚极量测试预测1RM时，以下哪项正确？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 重复次数越多预测越准确</button></li>
+        <li><button class="quiz-option" data-value="B">B. 适用于10RM以下的重复次数</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只适用于下肢训练</button></li>
+        <li><button class="quiz-option" data-value="D">D. 不需要考虑测试条件</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="2" data-explanation="FMS（功能性动作筛查）总分≤14分的运动员受伤风险显著增加。FMS包含7个动作模式测试，每项0-3分，总分21分。不对称（左右差异）也是受伤风险因素。">
+      <h4>第27题 · 测试评估</h4>
+      <p class="quiz-question">FMS筛查中，哪个分数提示受伤风险显著增加？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 总分≤14分</button></li>
+        <li><button class="quiz-option" data-value="B">B. 总分≤18分</button></li>
+        <li><button class="quiz-option" data-value="C">C. 任何单项为1分</button></li>
+        <li><button class="quiz-option" data-value="D">D. 总分≤10分</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="2" data-explanation="1RM测试是评估绝对力量的金标准。它直接测量肌肉在单次重复中能产生的最大力量。等速测试可用于实验室环境下的力量评估，但设备昂贵。">
+      <h4>第28题 · 测试评估</h4>
+      <p class="quiz-question">评估绝对力量的金标准测试是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 垂直纵跳</button></li>
+        <li><button class="quiz-option" data-value="B">B. 立定跳远</button></li>
+        <li><button class="quiz-option" data-value="C">C. 药球投掷</button></li>
+        <li><button class="quiz-option" data-value="D">D. 1RM测试</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="2" data-explanation="信度（Reliability）是指测试结果的一致性和可重复性。标准化是确保信度的关键——相同的测试条件、操作者、设备和程序。效度（Validity）是测试测量了它声称要测量的东西。">
+      <h4>第29题 · 测试评估</h4>
+      <p class="quiz-question">测试的信度（Reliability）指的是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 测试测量了它声称要测量的东西</button></li>
+        <li><button class="quiz-option" data-value="B">B. 测试与运动项目相关</button></li>
+        <li><button class="quiz-option" data-value="C">C. 测试结果的一致性和可重复性</button></li>
+        <li><button class="quiz-option" data-value="D">D. 测试操作简便</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="2" data-explanation="Cooper 12分钟跑是简便的有氧能力场地测试，适用于大群体筛查。VO2max直接测试是金标准但需要实验室设备（代谢车）。其他场地测试包括多级体能测试（Beep Test）。">
+      <h4>第30题 · 测试评估</h4>
+      <p class="quiz-question">以下哪种是有氧能力的场地测试？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 等速测试</button></li>
+        <li><button class="quiz-option" data-value="B">B. Cooper 12分钟跑</button></li>
+        <li><button class="quiz-option" data-value="C">C. 1RM测试</button></li>
+        <li><button class="quiz-option" data-value="D">D. 皮脂厚度测试</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="2" data-explanation="皮脂厚度测试的效度高度依赖操作者的技术（测量者间信度）。不同操作者可能导致不同结果。标准化操作（取样部位、皮褶厚度、读数时机）是确保信度的关键。">
+      <h4>第31题 · 测试评估</h4>
+      <p class="quiz-question">皮脂厚度测试的主要局限性是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 效度高度依赖操作者技术</button></li>
+        <li><button class="quiz-option" data-value="B">B. 无法测量体脂率</button></li>
+        <li><button class="quiz-option" data-value="C">C. 设备太昂贵</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只适用于男性</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="2" data-explanation="RPE（主观运动强度量表）可以有效监控训练强度。Borg RPE量表6-20，对应心率60-200bpm。CR-10量表0-10更简便。RPE与实际运动强度相关性约0.8-0.9。">
+      <h4>第32题 · 测试评估</h4>
+      <p class="quiz-question">关于RPE（主观运动强度量表）的使用，以下哪项正确？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. RPE只适用于有氧运动</button></li>
+        <li><button class="quiz-option" data-value="B">B. RPE与客观指标无关</button></li>
+        <li><button class="quiz-option" data-value="C">C. RPE可以有效监控训练强度</button></li>
+        <li><button class="quiz-option" data-value="D">D. RPE不能用于力量训练</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="2" data-explanation="垂直纵跳是评估下肢爆发力的常用测试。立定跳远评估下肢爆发力和协调性，药球投掷评估上肢爆发力。垂直纵跳与运动表现高度相关。">
+      <h4>第33题 · 测试评估</h4>
+      <p class="quiz-question">以下哪个测试最适合评估下肢爆发力？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 1RM深蹲</button></li>
+        <li><button class="quiz-option" data-value="B">B. 垂直纵跳</button></li>
+        <li><button class="quiz-option" data-value="C">C. 1RM卧推</button></li>
+        <li><button class="quiz-option" data-value="D">D. Cooper 12分钟跑</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="2" data-explanation="BOD POD（空气置换体积描记法）通过测量身体体积和密度来计算体脂率。它比DEXA便宜但精确度略低。需要受试者穿紧身衣、去除毛发中的空气。">
+      <h4>第34题 · 测试评估</h4>
+      <p class="quiz-question">BOD POD测量身体成分的原理是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 通过电阻测量</button></li>
+        <li><button class="quiz-option" data-value="B">B. 通过X射线测量</button></li>
+        <li><button class="quiz-option" data-value="C">C. 通过水下称重测量</button></li>
+        <li><button class="quiz-option" data-value="D">D. 通过空气置换测量身体体积和密度</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== 组织管理 35-42 ==================== -->
+    <div class="section-divider"><span>组织管理与损伤预防 · Organization &amp; Administration</span></div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="3" data-explanation="CSCS的角色是预防损伤和协助康复训练，但诊断和治疗应由医疗专业人员（物理治疗师、运动医学医生）负责。CSCS不能独立诊断或开处方。">
+      <h4>第35题 · 组织管理</h4>
+      <p class="quiz-question">关于CSCS在损伤预防和康复中的角色，以下哪项正确？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. CSCS可以独立诊断运动损伤</button></li>
+        <li><button class="quiz-option" data-value="B">B. CSCS应专注于预防损伤并协助康复训练</button></li>
+        <li><button class="quiz-option" data-value="C">C. CSCS不应参与任何损伤相关工作</button></li>
+        <li><button class="quiz-option" data-value="D">D. CSCS可以开处方药</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="3" data-explanation="既往损伤史是最强的损伤预测因子，受过伤的运动员再次受伤风险是未受伤者的2-4倍。这在踝关节扭伤和ACL损伤中尤为明显。">
+      <h4>第36题 · 损伤预防</h4>
+      <p class="quiz-question">运动损伤最强的预测因子是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 年龄</button></li>
+        <li><button class="quiz-option" data-value="B">B. 训练量</button></li>
+        <li><button class="quiz-option" data-value="C">C. 既往损伤史</button></li>
+        <li><button class="quiz-option" data-value="D">D. 性别</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="3" data-explanation="ACWR的安全范围是0.8-1.3。超过1.5时受伤风险显著增加2-4倍。慢性训练负荷较高的运动员即使ACWR较高，受伤风险也较低——长期训练基础具有保护作用。">
+      <h4>第37题 · 损伤预防</h4>
+      <p class="quiz-question">急慢性负荷比（ACWR）的安全范围是多少？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 0.8-1.3</button></li>
+        <li><button class="quiz-option" data-value="B">B. 1.0-2.0</button></li>
+        <li><button class="quiz-option" data-value="C">C. 1.5-2.5</button></li>
+        <li><button class="quiz-option" data-value="D">D. 0.5-0.8</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="3" data-explanation="PEACE & LOVE是最新的急性损伤处理协议。关键区别是避免抗炎药物（A）——适度炎症有助于组织修复，以及教育患者正确理解损伤（E）。冰敷在急性期存在争议。">
+      <h4>第38题 · 损伤预防</h4>
+      <p class="quiz-question">PEACE & LOVE原则中，"A"代表什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 活动（Activity）</button></li>
+        <li><button class="quiz-option" data-value="B">B. 避免抗炎药物（Avoid Anti-inflammatories）</button></li>
+        <li><button class="quiz-option" data-value="C">C. 评估（Assessment）</button></li>
+        <li><button class="quiz-option" data-value="D">D. 适应（Adaptation）</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="3" data-explanation="过度训练综合征（OTS）的恢复时间取决于严重程度：急性疲劳几天到一周，过度训练1-4周，OTS可能需要数月到一年。早期识别和干预是关键。">
+      <h4>第39题 · 损伤预防</h4>
+      <p class="quiz-question">过度训练综合征（OTS）严重阶段的恢复时间约为？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 1-2周</button></li>
+        <li><button class="quiz-option" data-value="B">B. 1-4周</button></li>
+        <li><button class="quiz-option" data-value="C">C. 72小时内</button></li>
+        <li><button class="quiz-option" data-value="D">D. 数月到一年</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="3" data-explanation="踝关节扭伤后必须进行本体感觉训练以预防反复扭伤。慢性踝关节不稳（CAI）是常见并发症，平衡板训练和单腿站立是有效的预防方法。">
+      <h4>第40题 · 损伤预防</h4>
+      <p class="quiz-question">踝关节扭伤康复后最重要的预防措施是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 立即恢复完全训练</button></li>
+        <li><button class="quiz-option" data-value="B">B. 佩戴护踝即可</button></li>
+        <li><button class="quiz-option" data-value="C">C. 进行本体感觉训练</button></li>
+        <li><button class="quiz-option" data-value="D">D. 避免所有下肢训练</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="3" data-explanation="离心训练是治疗肌腱病的金标准。阿尔弗雷德森方案（Alfredson protocol）每天进行3×15次离心训练，持续12周。完全休息反而不利于肌腱修复——肌腱需要适当负荷刺激。">
+      <h4>第41题 · 损伤预防</h4>
+      <p class="quiz-question">肌腱病（Tendinopathy）的最佳治疗方法是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 完全休息不动</button></li>
+        <li><button class="quiz-option" data-value="B">B. 离心训练</button></li>
+        <li><button class="quiz-option" data-value="C">C. 热敷和按摩</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只使用止痛药</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="3" data-explanation="重返训练标准包括：无痛完成所有功能性动作、患侧肌力≥健侧90%、通过功能性跳跃测试、通过心理准备评估、医生/治疗师批准。所有条件必须同时满足。">
+      <h4>第42题 · 损伤预防</h4>
+      <p class="quiz-question">重返训练标准中，患侧肌力应达到健侧的多少百分比？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. ≥90%</button></li>
+        <li><button class="quiz-option" data-value="B">B. ≥70%</button></li>
+        <li><button class="quiz-option" data-value="C">C. ≥80%</button></li>
+        <li><button class="quiz-option" data-value="D">D. ≥95%</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== 特殊人群 43-50 ==================== -->
+    <div class="section-divider"><span>特殊人群 · Special Populations</span></div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="3" data-explanation="女性运动员三联征包括：能量可用性低、月经功能障碍、骨密度降低。RED-S是其扩展概念，涵盖了更广泛的健康和表现影响（代谢、内分泌、骨骼、免疫、心理等）。">
+      <h4>第43题 · 特殊人群</h4>
+      <p class="quiz-question">女性运动员三联征包括哪三个方面？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 低体脂、高血压、贫血</button></li>
+        <li><button class="quiz-option" data-value="B">B. 过度训练、营养不良、骨折</button></li>
+        <li><button class="quiz-option" data-value="C">C. 低体重、闭经、骨质疏松</button></li>
+        <li><button class="quiz-option" data-value="D">D. 能量可用性低、月经功能障碍、骨密度降低</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="3" data-explanation="女性运动员ACL损伤风险是男性的2-8倍，主要与解剖（Q角大、髁间窝窄）、激素（雌激素影响韧带）和神经肌肉（膝外翻、股四头肌主导）因素有关。预防策略可降低风险50-70%。">
+      <h4>第44题 · 特殊人群</h4>
+      <p class="quiz-question">女性运动员ACL损伤风险是男性的多少倍？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 1-2倍</button></li>
+        <li><button class="quiz-option" data-value="B">B. 2-8倍</button></li>
+        <li><button class="quiz-option" data-value="C">C. 8-10倍</button></li>
+        <li><button class="quiz-option" data-value="D">D. 没有差异</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="3" data-explanation="儿童（6-12岁）可以开始力量训练，但重点是动作技能学习和一般身体素质。骨骺未闭合，避免高冲击和过度负荷。正确指导下力量训练不会损伤骨骺，反而促进骨骼健康。">
+      <h4>第45题 · 特殊人群</h4>
+      <p class="quiz-question">关于儿童（6-12岁）的力量训练，以下哪项正确？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 不应进行任何力量训练</button></li>
+        <li><button class="quiz-option" data-value="B">B. 应尽早进行最大力量测试</button></li>
+        <li><button class="quiz-option" data-value="C">C. 可以开始，但重点是动作技能学习</button></li>
+        <li><button class="quiz-option" data-value="D">D. 应进行高强度训练</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="3" data-explanation="PHV（Peak Height Velocity）是身高增长速度最快的时期，通常女孩11-12岁，男孩13-14岁。PHV前后是速度和爆发力发展的关键窗口。早熟和晚熟运动员的训练策略应有差异。">
+      <h4>第46题 · 特殊人群</h4>
+      <p class="quiz-question">PHV（身高增长速度峰值）通常出现在什么年龄？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 女孩8-9岁，男孩10-11岁</button></li>
+        <li><button class="quiz-option" data-value="B">B. 女孩14-15岁，男孩16-17岁</button></li>
+        <li><button class="quiz-option" data-value="C">C. 女男孩相同</button></li>
+        <li><button class="quiz-option" data-value="D">D. 女孩11-12岁，男孩13-14岁</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-domain="3" data-explanation="能量可用性（EA）= (能量摄入 - 运动消耗) ÷ 去脂体重。正常EA≥45 kcal/kg FFM/天，低于30时出现月经紊乱和骨密度下降。RED-S不一定是临床饮食障碍，也不仅影响女性。">
+      <h4>第47题 · 特殊人群</h4>
+      <p class="quiz-question">RED-S（相对能量不足综合征）的核心概念是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 体重过低</button></li>
+        <li><button class="quiz-option" data-value="B">B. 能量可用性不足以支持训练和生理功能</button></li>
+        <li><button class="quiz-option" data-value="C">C. 饮食障碍</button></li>
+        <li><button class="quiz-option" data-value="D">D. 仅影响女性</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-domain="3" data-explanation="马拉松等耐力项目主要依赖有氧系统。ATP-CP系统在10秒内耗尽，乳酸系统在120秒后效率下降。有氧系统功率输出较低但可维持很长时间。运动专项的能量系统需求决定训练方法。">
+      <h4>第48题 · 特殊人群</h4>
+      <p class="quiz-question">马拉松主要依赖哪个能量系统？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. ATP-CP系统</button></li>
+        <li><button class="quiz-option" data-value="B">B. 乳酸系统</button></li>
+        <li><button class="quiz-option" data-value="C">C. 有氧系统</button></li>
+        <li><button class="quiz-option" data-value="D">D. 三个系统等比例</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-domain="3" data-explanation="老年运动员训练需要增加热身时间（15-20分钟）、降低高强度训练比例、延长恢复时间。但高强度训练不应完全放弃——对维持快肌纤维至关重要。研究表明70-80岁老年人仍可显著增加肌力。">
+      <h4>第49题 · 特殊人群</h4>
+      <p class="quiz-question">对老年运动员的训练调整，以下哪项正确？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 增加热身时间，延长恢复时间</button></li>
+        <li><button class="quiz-option" data-value="B">B. 增加高强度训练比例</button></li>
+        <li><button class="quiz-option" data-value="C">C. 无需调整训练方案</button></li>
+        <li><button class="quiz-option" data-value="D">D. 停止力量训练</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-domain="3" data-explanation="早期专项化（12岁前）会增加损伤风险30-50%和退出率。LTAD模型建议儿童阶段应进行多种运动体验，发展基本动作技能，而不是过早专注于单一运动。">
+      <h4>第50题 · 特殊人群</h4>
+      <p class="quiz-question">关于青少年早期运动专项化，以下哪项正确？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 越早专项化越好</button></li>
+        <li><button class="quiz-option" data-value="B">B. 只有精英运动员需要专项化</button></li>
+        <li><button class="quiz-option" data-value="C">C. 专项化不影响损伤风险</button></li>
+        <li><button class="quiz-option" data-value="D">D. 12岁前专项化会增加损伤风险和退出率</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <button id="submitBtn" style="
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 2rem 0;
+      transition: var(--transition);
+      font-family: var(--font);
+    " onmouseover="this.style.background='var(--accent-dark)'" onmouseout="this.style.background='var(--accent)'">
+      提交答案 · 查看成绩
+    </button>
+
+    <div id="reviewResults" style="display:none;">
+      <h2>错题回顾</h2>
+      <div id="wrongReview"></div>
+    </div>
+
+    <div class="review-section animate-in">
+      <h4>考试策略</h4>
+      <ul>
+        <li><strong>先易后难：</strong>先做有把握的题，标记不确定的题</li>
+        <li><strong>排除法：</strong>不确定时先排除明显错误选项</li>
+        <li><strong>注意关键词：</strong>"最"、"首先"、"主要"、"不正确"</li>
+        <li><strong>时间分配：</strong>155题/4小时 ≈ 每题1.5分钟</li>
+        <li><strong>不要空题：</strong>没有倒扣分，猜比空着好</li>
+        <li><strong>计算题：</strong>ACWR、能量需求、RPE换算——提前背好公式</li>
+        <li><strong>情境题：</strong>仔细读题，识别CSCS角色边界</li>
+      </ul>
+    </div>
+
+    <div class="card card-success animate-in">
+      <h3>恭喜完成全部课程！</h3>
+      <p>你已经系统学习了 CSCS 考试的全部四大领域。接下来：</p>
+      <ol>
+        <li>回顾错题，找出薄弱知识点</li>
+        <li>重新阅读相关课程内容</li>
+        <li>使用 <a href="../GLOSSARY.md">术语表</a> 巩固核心概念</li>
+        <li>做更多模拟题（推荐 NSCA 官方练习考试）</li>
+        <li>保持学习节奏，坚持到考试日</li>
+      </ol>
+      <p style="margin-top:1rem;"><strong>记住：</strong>理解原理 > 死记硬背。CSCS考的是你<strong>如何应用知识</strong>，而不仅仅是你是否知道某个事实。</p>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="0009-special-populations.html">← 上一课</a>
+      <a href="../index.html">返回首页</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+  <script>
+    document.getElementById('submitBtn').addEventListener('click', function() {
+      var quizzes = document.querySelectorAll('.quiz-widget[data-domain]');
+      var scores = [0, 0, 0, 0];
+      var totals = [0, 0, 0, 0];
+      var totalScore = 0;
+      var totalQuestions = 0;
+      var wrongAnswers = [];
+
+      quizzes.forEach(function(quiz, idx) {
+        var domain = parseInt(quiz.getAttribute('data-domain'));
+        totals[domain]++;
+        totalQuestions++;
+
+        var correct = quiz.getAttribute('data-correct');
+        var selected = quiz.querySelector('.quiz-option.selected');
+        var feedback = quiz.querySelector('.quiz-feedback');
+        var options = quiz.querySelectorAll('.quiz-option');
+
+        if (selected) {
+          var val = selected.getAttribute('data-value');
+          if (val === correct) {
+            scores[domain]++;
+            totalScore++;
+            feedback.classList.add('show', 'correct');
+            feedback.innerHTML = '<div style="font-weight:600;font-size:1rem;margin-bottom:0.5rem;">✅ 回答正确！</div><div class="explanation">' + quiz.getAttribute('data-explanation') + '</div>';
+          } else {
+            feedback.classList.add('show', 'incorrect');
+            feedback.innerHTML = '<div style="font-weight:600;font-size:1rem;margin-bottom:0.5rem;">❌ 回答错误，正确答案是 ' + correct + '</div><div class="explanation">' + quiz.getAttribute('data-explanation') + '</div>';
+            options.forEach(function(o) {
+              if (o.getAttribute('data-value') === correct) o.classList.add('correct');
+            });
+            selected.classList.add('incorrect');
+            wrongAnswers.push({
+              num: idx + 1,
+              question: quiz.querySelector('.quiz-question').textContent,
+              explanation: quiz.getAttribute('data-explanation')
+            });
+          }
+        } else {
+          feedback.classList.add('show', 'incorrect');
+          feedback.innerHTML = '<div style="font-weight:600;font-size:1rem;margin-bottom:0.5rem;">⚠️ 未作答，正确答案是 ' + correct + '</div><div class="explanation">' + quiz.getAttribute('data-explanation') + '</div>';
+          options.forEach(function(o) {
+            if (o.getAttribute('data-value') === correct) o.classList.add('correct');
+          });
+          wrongAnswers.push({
+            num: idx + 1,
+            question: quiz.querySelector('.quiz-question').textContent,
+            explanation: quiz.getAttribute('data-explanation')
+          });
+        }
+        quiz.classList.add('answered');
+      });
+
+      var scoreDisplay = document.getElementById('scoreDisplay');
+      scoreDisplay.classList.add('show');
+      document.getElementById('scoreNum').textContent = totalScore + '/' + totalQuestions;
+      var pct = Math.round((totalScore / totalQuestions) * 100);
+      var label = pct >= 70 ? '🎉 恭喜通过！(' + pct + '%)' : '💪 继续加油！(' + pct + '%)';
+      document.getElementById('scoreLabel').textContent = label;
+
+      var bd = document.getElementById('domainBreakdown');
+      bd.style.display = 'grid';
+      var domainNames = ['科学基础', '训练方案设计', '测试评估', '组织管理与特殊人群'];
+      for (var i = 0; i < 4; i++) {
+        var dp = totals[i] > 0 ? Math.round((scores[i] / totals[i]) * 100) : 0;
+        document.getElementById('bar' + i).style.width = dp + '%';
+        document.getElementById('pct' + i).textContent = scores[i] + '/' + totals[i] + ' (' + dp + '%)';
+        var tag = document.getElementById('tag' + i);
+        tag.textContent = dp >= 70 ? '达标' : '需加强';
+        tag.className = 'strength-tag ' + (dp >= 70 ? 'tag-strong' : 'tag-weak');
+      }
+
+      if (wrongAnswers.length > 0) {
+        document.getElementById('reviewResults').style.display = 'block';
+        var html = '';
+        wrongAnswers.forEach(function(w) {
+          html += '<div class="review-section" style="background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.25rem;margin:1rem 0;border-left:4px solid var(--danger);"><h4 style="margin-top:0;color:var(--danger);">❌ 第' + w.num + '题</h4><p style="margin:0.5rem 0;"><strong>题目：</strong>' + w.question + '</p><p style="margin:0.5rem 0;"><strong>解析：</strong>' + w.explanation + '</p></div>';
+        });
+        document.getElementById('wrongReview').innerHTML = html;
+      }
+
+      this.textContent = '重新提交';
+      this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+</body>
+</html>
+
+

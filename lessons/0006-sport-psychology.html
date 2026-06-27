@@ -1,0 +1,358 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运动心理学 — CSCS备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 运动心理学 — CSCS备考指南">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">`n  <link rel="stylesheet" href="../assets/components.css">`n  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .arousal-curve {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+    .arousal-curve svg { max-width: 100%; height: auto; }
+    .psych-skill {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      margin: 1rem 0;
+      padding: 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .psych-skill .icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      width: 40px;
+      text-align: center;
+    }
+    .goal-table td:first-child { font-weight: 600; color: var(--accent); }
+    .motivation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 600px) { .motivation-grid { grid-template-columns: 1fr; } }
+    .theory-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .theory-card h4 { margin-top: 0; color: var(--accent); }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 06 / 10</span>
+    <h1>运动心理学</h1>
+    <p class="subtitle">动机理论、目标设定、心理技能训练、唤醒调节、团队动力学</p>
+  </div>
+
+  <div class="container">
+    <div class="card card-accent animate-in">
+      <h3>心理因素决定上限</h3>
+      <p>两个身体条件相同的运动员，最终表现差异往往来自<strong>心理因素</strong>。CSCS要求你理解心理技能如何影响运动表现，以及如何在训练中整合心理训练。</p>
+    </div>
+
+    <h2>一、动机理论</h2>
+    <div class="motivation-grid animate-in">
+      <div class="theory-card">
+        <h4>自我决定理论 (SDT)</h4>
+        <p>由 Deci & Ryan 提出。三种基本心理需求驱动动机：</p>
+        <ul>
+          <li><strong>自主性 (Autonomy)</strong> — 感觉行为出于自愿，有选择权</li>
+          <li><strong>胜任感 (Competence)</strong> — 感觉有能力完成任务</li>
+          <li><strong>归属感 (Relatedness)</strong> — 感觉与他人有联系和归属</li>
+        </ul>
+        <p><strong>动机类型（从低到高）：</strong></p>
+        <ol>
+          <li>无动机 (Amotivation) — 不想做</li>
+          <li>外部调节 — 为了奖励/避免惩罚</li>
+          <li>内摄调节 — 为了自尊/内疚</li>
+          <li>认同调节 — 认为有价值</li>
+          <li>整合调节 — 与价值观一致</li>
+          <li><strong>内在动机 (Intrinsic)</strong> — 为了享受本身</li>
+        </ol>
+        <p>当三种需求被满足时，动机更偏向内在和自主。</p>
+      </div>
+      <div class="theory-card">
+        <h4>目标定向理论</h4>
+        <p>由 Nicholls 提出。两种任务参与导向：</p>
+        <ul>
+          <li><strong>掌握定向 (Task/Mastery)</strong> — 关注自我提升和学习</li>
+          <li><strong>成绩定向 (Ego/Performance)</strong> — 关注超越他人</li>
+        </ul>
+        <p><strong>高掌握定向的表现：</strong></p>
+        <ul>
+          <li>选择有挑战性的任务</li>
+          <li>面对困难更坚持</li>
+          <li>更享受过程</li>
+          <li>更高满意度</li>
+        </ul>
+        <p><strong>CSCS建议：</strong>教练应培养运动员的<strong>掌握定向</strong>，关注个人进步而非与他人比较。</p>
+      </div>
+    </div>
+
+    <div class="card animate-in">
+      <h4>习得性无助 (Learned Helplessness)</h4>
+      <p>当运动员反复经历失败且认为无法控制结果时，可能放弃尝试。表现为：动机下降、逃避挑战、消极自我对话。</p>
+      <p><strong>预防策略：</strong>设定渐进目标、强调努力而非结果、提供成功体验、建立自主性。</p>
+    </div>
+
+    <h2>二、SMART 目标设定</h2>
+    <table class="goal-table animate-in">
+      <thead>
+        <tr><th>字母</th><th>含义</th><th>要求</th><th>示例</th><th>反面示例</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>S</td><td>具体 (Specific)</td><td>明确要做什么</td><td>深蹲1RM提高10kg</td><td>"变强"</td></tr>
+        <tr><td>M</td><td>可衡量 (Measurable)</td><td>有量化标准</td><td>从140kg到150kg</td><td>"进步一些"</td></tr>
+        <tr><td>A</td><td>可实现 (Achievable)</td><td>在能力范围内</td><td>基于当前水平合理</td><td>"一个月翻倍"</td></tr>
+        <tr><td>R</td><td>相关 (Relevant)</td><td>与目标一致</td><td>与赛季目标相关</td><td>无关的兴趣</td></tr>
+        <tr><td>T</td><td>有时限 (Time-bound)</td><td>有截止日期</td><td>在8周内完成</td><td>"以后"</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card card-success animate-in">
+      <h3>目标类型层次</h3>
+      <p><strong>结果目标 (Outcome Goals)：</strong>与他人比较（赢得比赛）。不可控因素多，不推荐作为主要目标。</p>
+      <p><strong>表现目标 (Performance Goals)：</strong>个人标准（跑进10秒）。可控，推荐作为主要目标。</p>
+      <p><strong>过程目标 (Process Goals)：</strong>行为动作（保持技术姿势）。最可控，推荐作为日常关注。</p>
+      <p><strong>CSCS建议：</strong>优先关注<strong>过程目标</strong>和<strong>表现目标</strong>，结果目标作为参考。</p>
+    </div>
+
+    <h2>三、心理技能训练详解</h2>
+    <div class="psych-skill animate-in">
+      <div class="icon">🎯</div>
+      <div>
+        <h4>目标设定 (Goal Setting)</h4>
+        <p><strong>原则：</strong></p>
+        <ul>
+          <li>设定具体、有挑战性但可实现的目标</li>
+          <li>短期目标支持长期目标</li>
+          <li>个人目标和团队目标平衡</li>
+          <li>定期回顾和调整</li>
+          <li>写下目标并公开承诺</li>
+        </ul>
+        <p><strong>目标设定的五大原则：</strong>写下来、公开承诺、设定截止日期、分解为小目标、定期回顾。</p>
+      </div>
+    </div>
+    <div class="psych-skill animate-in">
+      <div class="icon">🧠</div>
+      <div>
+        <h4>心理意象 (Mental Imagery)</h4>
+        <p><strong>定义：</strong>通过大脑模拟运动动作或场景来增强运动表现。</p>
+        <p><strong>有效意象的四个维度 (PETTLEP)：</strong></p>
+        <ul>
+          <li><strong>P (Physical)：</strong>身体参与（可以实际做动作）</li>
+          <li><strong>E (Environment)：</strong>模拟真实环境</li>
+          <li><strong>T (Task)：</strong>任务特异性</li>
+          <li><strong>T (Timing)：</strong>实时速度</li>
+          <li><strong>L (Learning)：</strong>随技能水平调整</li>
+          <li><strong>E (Emotion)：</strong>包含情绪体验</li>
+          <li><strong>P (Perspective)：</strong>第一人称视角（内部视角）</li>
+        </ul>
+        <p><strong>最佳使用时机：</strong>训练前、比赛前、受伤恢复期、技能学习初期。</p>
+        <p><strong>意象能力：</strong>意象能力因人而异，可以通过训练提高。</p>
+      </div>
+    </div>
+    <div class="psych-skill animate-in">
+      <div class="icon">💬</div>
+      <div>
+        <h4>自我对话 (Self-Talk)</h4>
+        <p><strong>类型：</strong></p>
+        <ul>
+          <li><strong>指示性 (Instructional)：</strong>"蹬地发力"、"保持核心收紧"</li>
+          <li><strong>动机性 (Motivational)：</strong>"我能行"、"再坚持一下"</li>
+          <li><strong>正面 vs 负面：</strong>正面自我对话与更好表现相关</li>
+        </ul>
+        <p><strong>Cue Words：</strong>简短的关键词在比赛中特别有效。如"爆发"、"稳定"、"节奏"。</p>
+        <p><strong>应用：</strong>识别负面自我对话→用正面/指示性替代→在训练中练习。</p>
+      </div>
+    </div>
+    <div class="psych-skill animate-in">
+      <div class="icon">🫁</div>
+      <div>
+        <h4>放松与呼吸控制</h4>
+        <p><strong>腹式呼吸：</strong>吸气时腹部鼓起，呼气时腹部收缩。激活副交感神经系统，降低焦虑。</p>
+        <p><strong>渐进式肌肉放松 (PMR)：</strong>依次紧张→放松各肌肉群，感受紧张和放松的区别。</p>
+        <p><strong>正念冥想：</strong>关注当下，不评判。提高专注力和情绪调节能力。</p>
+        <p><strong>应用场景：</strong>赛前焦虑、失眠、压力管理、恢复促进。</p>
+      </div>
+    </div>
+    <div class="psych-skill animate-in">
+      <div class="icon">📋</div>
+      <div>
+        <h4>专注力训练 (Focus/Concentration)</h4>
+        <p><strong>宽-窄注意力：</strong>从整体观察→聚焦关键信息</p>
+        <p><strong>内部-外部注意力：</strong>关注身体动作 vs 关注环境/结果</p>
+        <p><strong>注意力中断因素：</strong>焦虑、分心、过度思考、疲劳</p>
+        <p><strong>提高方法：</strong>正念训练、关键词提醒、赛前例行程序</p>
+      </div>
+    </div>
+
+    <h2>四、唤醒与表现</h2>
+    <div class="arousal-curve animate-in">
+      <h3>倒 U 型假说 (Inverted-U Hypothesis)</h3>
+      <svg viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#ef4444;stop-opacity:0.3" />
+            <stop offset="50%" style="stop-color:#10b981;stop-opacity:0.3" />
+            <stop offset="100%" style="stop-color:#ef4444;stop-opacity:0.3" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="500" height="250" fill="var(--bg-card)" rx="8"/>
+        <path d="M 50 200 Q 150 200 200 100 Q 250 0 300 100 Q 350 200 450 200" fill="url(#g1)" stroke="var(--accent)" stroke-width="3"/>
+        <text x="50" y="230" fill="var(--text-muted)" font-size="12">低唤醒</text>
+        <text x="210" y="230" fill="var(--success)" font-size="12" font-weight="700">最佳唤醒</text>
+        <text x="390" y="230" fill="var(--text-muted)" font-size="12">高唤醒</text>
+        <text x="250" y="85" fill="var(--accent)" font-size="14" font-weight="700" text-anchor="middle">最佳表现</text>
+        <text x="100" y="180" fill="var(--danger)" font-size="11">表现下降</text>
+        <text x="380" y="180" fill="var(--danger)" font-size="11">表现下降</text>
+      </svg>
+      <p style="margin-top:1rem; font-size:0.9rem; color:var(--text-muted);">唤醒水平与运动表现呈倒U型关系——太低或太高的唤醒都会降低表现，中等唤醒水平时表现最佳。</p>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>倒U型假说的局限性</h3>
+      <ul>
+        <li><strong>最佳唤醒水平因任务复杂性而异：</strong>精细动作（如射击）需要较低唤醒，粗大动作（如举重）需要较高唤醒</li>
+        <li><strong>个体差异：</strong>不同运动员的最佳唤醒水平不同</li>
+        <li><strong>方向假说 (Direction Hypothesis)：</strong>唤醒对表现的影响不仅取决于唤醒水平，还取决于运动员<strong>如何解读</strong>这种唤醒（积极 vs 消极）</li>
+      </ul>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>多维焦虑理论</h3>
+      <p>焦虑不是单一维度的。它包括：</p>
+      <ul>
+        <li><strong>认知焦虑：</strong>消极想法、担忧（如"我会失败"）</li>
+        <li><strong>躯体焦虑：</strong>身体症状（如心跳加速、出汗、肌肉紧张）</li>
+        <li><strong>自信：</strong>对自己能力的信念</li>
+      </ul>
+      <p><strong>CSCS建议：</strong>认知焦虑和躯体焦虑对表现的影响不同。认知焦虑对表现的负面影响更大。提高自信可以缓冲焦虑的负面影响。</p>
+    </div>
+
+    <h2>五、团队动力学</h2>
+    <div class="card animate-in">
+      <h3>团队凝聚力</h3>
+      <p><strong>任务凝聚力：</strong>团队成员为共同目标合作的程度。与运动表现<strong>正相关</strong>。</p>
+      <p><strong>社交凝聚力：</strong>团队成员之间社交关系和相互喜欢的程度。与表现关系<strong>不确定</strong>。</p>
+      <p><strong>提高凝聚力的方法：</strong>设定团队目标、团队建设活动、公平的竞争机会、明确角色分工。</p>
+    </div>
+
+    <div class="card animate-in">
+      <h3>运动中的沟通</h3>
+      <p><strong>教练-运动员沟通：</strong></p>
+      <ul>
+        <li>积极倾听</li>
+        <li>建设性反馈（先肯定后改进）</li>
+        <li>因人而异的沟通风格</li>
+        <li>清晰的期望和指令</li>
+      </ul>
+      <p><strong>冲突管理：</strong>冲突不一定是坏事——建设性冲突可以促进团队成长。关键是管理冲突的方式。</p>
+    </div>
+
+    <h2>六、运动心理学综合应用</h2>
+    <div class="card card-success animate-in">
+      <h3>赛前心理准备</h3>
+      <ul>
+        <li><strong>赛前例行程序：</strong>建立固定的赛前准备流程，减少不确定性</li>
+        <li><strong>心理意象：</strong>在脑海中模拟比赛过程和成功场景</li>
+        <li><strong>目标回顾：</strong>明确本次比赛的过程目标和表现目标</li>
+        <li><strong>专注力：</strong>将注意力集中在可控因素上</li>
+        <li><strong>唤醒调节：</strong>根据比赛需求调整唤醒水平</li>
+      </ul>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>压力与倦怠</h3>
+      <p><strong>运动倦怠 (Burnout)：</strong>长期训练压力导致的身心耗竭。表现为：情绪耗竭、成就感降低、运动参与减少。</p>
+      <p><strong>风险因素：</strong>过度训练、缺乏恢复、外部压力过大、缺乏自主性。</p>
+      <p><strong>预防：</strong>合理安排训练负荷、保证恢复、培养内在动机、提供社会支持。</p>
+    </div>
+
+    <h2>知识检查</h2>
+    <div class="quiz-widget" data-correct="C" data-explanation="自我决定理论的三种基本心理需求是自主性、胜任感和归属感。当这三种需求被满足时，内在动机最强。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">自我决定理论（SDT）的三种基本心理需求是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 奖励、惩罚、强化</button></li>
+        <li><button class="quiz-option" data-value="B">B. 竞争、合作、个人</button></li>
+        <li><button class="quiz-option" data-value="C">C. 自主性、胜任感、归属感</button></li>
+        <li><button class="quiz-option" data-value="D">D. 目标、反馈、奖励</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="CSCS推荐优先关注表现目标（个人标准）和过程目标（行为动作），而非结果目标（赢得比赛），因为结果不完全由运动员控制。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">CSCS推荐教练优先帮助运动员设定哪类目标？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 结果目标（赢得比赛）</button></li>
+        <li><button class="quiz-option" data-value="B">B. 表现目标和个人标准</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只有过程目标</button></li>
+        <li><button class="quiz-option" data-value="D">D. 随机目标</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="精细动作（如射击、高尔夫推杆）需要较低的唤醒水平来保持精确控制；粗大动作（如举重、投掷）可以承受较高唤醒水平。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">根据倒U型假说，精细动作（如射击）的最佳唤醒水平应该是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 较低</button></li>
+        <li><button class="quiz-option" data-value="B">B. 中等</button></li>
+        <li><button class="quiz-option" data-value="C">C. 较高</button></li>
+        <li><button class="quiz-option" data-value="D">D. 与粗大动作相同</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="任务凝聚力（为共同目标合作）与运动表现正相关。社交凝聚力（人际关系）与表现关系不确定。CSCS建议优先提高任务凝聚力。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">团队凝聚力中，与运动表现正相关的是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 社交凝聚力</button></li>
+        <li><button class="quiz-option" data-value="B">B. 两者都与表现无关</button></li>
+        <li><button class="quiz-option" data-value="C">C. 两者都与表现正相关</button></li>
+        <li><button class="quiz-option" data-value="D">D. 任务凝聚力</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="PETTLEP模型的七个维度：Physical（身体参与）、Environment（环境模拟）、Task（任务特异性）、Timing（实时速度）、Learning（随技能调整）、Emotion（情绪体验）、Perspective（第一人称视角）。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">有效的心理意象应包含PETTLEP模型中的哪些维度？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 身体参与、环境模拟、任务特异性、实时速度、情绪体验、第一人称视角</button></li>
+        <li><button class="quiz-option" data-value="B">B. 只需要在脑中想象</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只在比赛前使用</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只适用于初学者</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="0005-nutrition.html">← 上一课</a>
+      <a href="0007-testing-evaluation.html">下一课 →</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
+
+

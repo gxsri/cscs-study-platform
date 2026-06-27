@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSCA-CSCS 认证考试备考平台</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考平台，10节精讲课程、50道模拟题、6份深度参考，全覆盖四大考试领域。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">`n  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/index.css">
+  <script src="assets/progress.js" defer></script>
+</head>
+<body>
+  <!-- Search Modal -->
+  <div id="search-modal">
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="text" placeholder="搜索课程或参考文档..." oninput="NSCA.doSearch(this.value)">
+        <button onclick="NSCA.closeSearch()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem">✕</button>
+      </div>
+      <div id="search-results" class="search-results">
+        <div class="search-empty">输入关键词搜索课程和参考文档</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>NSCA-CSCS <span>认证备考平台</span></h1>
+    <p class="tagline">系统学习 · 精准练习 · 一次通过</p>
+    <div class="badge">17 节课程 · 340+ 模拟题 · 6 份深度参考 · 全覆盖四大领域</div>
+    <div style="margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1">
+      <button class="search-btn" onclick="NSCA.openSearch()">🔍 搜索课程</button>
+      <a href="knowledge-map.html" class="search-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;background:var(--accent);color:white;padding:0.85rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;transition:var(--transition);border:2px solid var(--accent)">🗺️ 知识图谱</a>
+    </div>
+  </div>
+
+  <div class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="big">155</div>
+        <div class="label">考试题数</div>
+      </div>
+      <div class="stat-box">
+        <div class="big">4h</div>
+        <div class="label">考试时长</div>
+      </div>
+      <div class="stat-box">
+        <div class="big">70%</div>
+        <div class="label">通过分数</div>
+      </div>
+      <div class="stat-box">
+        <div class="big" id="hero-progress">0%</div>
+        <div class="label">学习进度</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="course-grid">
+    <a href="lessons/0001-cscs-overview.html" class="course-card domain-card-design">
+      <div class="num">Lesson 01</div>
+      <h3>CSCS 考试总览</h3>
+      <p>理解考试结构、四大领域权重，制定高效备考策略</p>
+      <span class="domain-badge design">📋 训练方案设计</span>
+    </a>
+    <a href="lessons/0002-program-design.html" class="course-card domain-card-design">
+      <div class="num">Lesson 02</div>
+      <h3>训练方案设计</h3>
+      <p>掌握训练变量、周期化原则、运动员训练阶段划分</p>
+      <span class="domain-badge design">📋 训练方案设计</span>
+    </a>
+    <a href="lessons/0003-resistance-training.html" class="course-card domain-card-science">
+      <div class="num">Lesson 03</div>
+      <h3>力量训练技术</h3>
+      <p>肌肉收缩类型、训练动作分类、增强式训练与SAQ训练</p>
+      <span class="domain-badge science">🔬 科学基础</span>
+    </a>
+    <a href="lessons/0004-cardiovascular.html" class="course-card domain-card-science">
+      <div class="num">Lesson 04</div>
+      <h3>心血管与呼吸系统</h3>
+      <p>三大能量系统、心率训练区间、有氧与无氧训练适应</p>
+      <span class="domain-badge science">🔬 科学基础</span>
+    </a>
+    <a href="lessons/0005-nutrition.html" class="course-card domain-card-science">
+      <div class="num">Lesson 05</div>
+      <h3>运动营养与补剂</h3>
+      <p>宏量营养素、营养时机、水分补充、运动补剂评估</p>
+      <span class="domain-badge science">🔬 科学基础</span>
+    </a>
+    <a href="lessons/0006-sport-psychology.html" class="course-card domain-card-science">
+      <div class="num">Lesson 06</div>
+      <h3>运动心理学</h3>
+      <p>动机理论、目标设定、心理技能训练、唤醒调节</p>
+      <span class="domain-badge science">🔬 科学基础</span>
+    </a>
+    <a href="lessons/0007-testing-evaluation.html" class="course-card domain-card-testing">
+      <div class="num">Lesson 07</div>
+      <h3>体能测试与评估</h3>
+      <p>测试原则、力量测试、心肺测试、身体成分评估</p>
+      <span class="domain-badge testing">📊 测试评估</span>
+    </a>
+    <a href="lessons/0008-injury-prevention.html" class="course-card domain-card-science">
+      <div class="num">Lesson 08</div>
+      <h3>损伤预防与康复</h3>
+      <p>损伤机制、风险因素、康复原则、重返训练策略</p>
+      <span class="domain-badge science">🔬 科学基础</span>
+    </a>
+    <a href="lessons/0009-special-populations.html" class="course-card domain-card-management">
+      <div class="num">Lesson 09</div>
+      <h3>特殊人群与运动专项</h3>
+      <p>青少年、女性运动员、老年运动员；运动专项体能需求</p>
+      <span class="domain-badge management">👥 组织管理</span>
+    </a>
+    <a href="lessons/0010-exam-practice.html" class="course-card" style="border-color: var(--accent); background: linear-gradient(135deg, rgba(59,130,246,0.05), transparent);">
+      <div class="num">Lesson 10 · Final</div>
+      <h3>模拟考试与综合复习</h3>
+      <p>50题综合模拟考试 + 全领域复习 + 考试策略</p>
+      <span class="domain-badge" style="background:var(--accent);color:white;border-color:var(--accent)">🎯 综合复习</span>
+    </a>
+    <a href="lessons/0011-muscle-anatomy.html" class="course-card domain-card-science">
+      <div class="num">Lesson 11 · 补充</div>
+      <h3>肌肉解剖详解</h3>
+      <p>肌肉起止点、神经支配、动作功能 — 覆盖15-20道考试题</p>
+      <span class="domain-badge science">🔬 科学基础</span>
+    </a>
+    <a href="lessons/0012-cardiovascular-disease.html" class="course-card domain-card-science">
+      <div class="num">Lesson 12 · 补充</div>
+      <h3>心血管疾病运动处方</h3>
+      <p>高血压、冠心病、糖尿病、肥胖、骨质疏松的运动处方</p>
+      <span class="domain-badge science">🔬 科学基础</span>
+    </a>
+    <a href="lessons/0013-organization-administration.html" class="course-card domain-card-management">
+      <div class="num">Lesson 13 · 补充</div>
+      <h3>组织管理</h3>
+      <p>设施管理、客户管理、专业行为、运营 — 占考试12%权重</p>
+      <span class="domain-badge management">👥 组织管理</span>
+    </a>
+    <a href="lessons/0014-mock-exam-1.html" class="course-card domain-card-testing">
+      <div class="num">Lesson 14 · 模拟</div>
+      <h3>模拟考试一（100题）</h3>
+      <p>贴近真实CSCS考试难度 · 按领域权重分配 · 详细中文解析</p>
+      <span class="domain-badge testing">📊 模拟考试</span>
+    </a>
+    <a href="lessons/0015-mock-exam-2.html" class="course-card domain-card-science">
+      <div class="num">Lesson 15 · 模拟</div>
+      <h3>分领域专项练习（110题）</h3>
+      <p>按四大领域分类 · 每领域25-30题 · 针对性突破薄弱环节</p>
+      <span class="domain-badge science">🔬 分领域练习</span>
+    </a>
+    <a href="lessons/0016-exam-style-questions.html" class="course-card domain-card-testing">
+      <div class="num">Lesson 16 · 模拟</div>
+      <h3>真实考试风格题（英文版·40题）</h3>
+      <p>严格按照NSCA-CSCS官方格式 · 场景化应用题 · 精准术语</p>
+      <span class="domain-badge testing">📊 考试风格</span>
+    </a>
+    <a href="lessons/0017-exam-style-chinese.html" class="course-card domain-card-science">
+      <div class="num">Lesson 17 · 模拟</div>
+      <h3>真实考试风格题（中文版·40题）</h3>
+      <p>中文表述+英文术语对照 · 贴近真实考试场景 · 详细解析</p>
+      <span class="domain-badge science">🔬 中文版</span>
+    </a>
+    <a href="reference/quick-reference.html" class="course-card" style="border-style: dashed;">
+      <div class="num">Reference</div>
+      <h3>核心速查表</h3>
+      <p>公式、训练变量、营养推荐、补剂评估、能量系统</p>
+      <span class="domain-tag">可打印</span>
+    </a>
+    <a href="reference/anatomy-reference.html" class="course-card" style="border-style: dashed;">
+      <div class="num">Reference</div>
+      <h3>运动解剖速查</h3>
+      <p>主要肌肉起止点、功能、训练动作、关节运动平面</p>
+      <span class="domain-tag">可打印</span>
+    </a>
+    <a href="reference/anatomy-detailed.html" class="course-card" style="border-color: #10b981; border-style: dashed;">
+      <div class="num">深度参考</div>
+      <h3>解剖与生物力学</h3>
+      <p>骨骼系统、关节分类、全部肌肉详解、肌肉收缩生理、杠杆力学</p>
+      <span class="domain-tag" style="background:#10b981;color:white;">教材级</span>
+    </a>
+    <a href="reference/nutrition-detailed.html" class="course-card" style="border-color: #f59e0b; border-style: dashed;">
+      <div class="num">深度参考</div>
+      <h3>运动营养详解</h3>
+      <p>代谢途径、宏量/微量营养素、水合科学、补剂机制、NSCA立场</p>
+      <span class="domain-tag" style="background:#f59e0b;color:white;">教材级</span>
+    </a>
+    <a href="reference/rehabilitation-detailed.html" class="course-card" style="border-color: #ef4444; border-style: dashed;">
+      <div class="num">深度参考</div>
+      <h3>损伤康复详解</h3>
+      <p>病理学、14种常见损伤、康复阶段、重返运动标准、过度训练</p>
+      <span class="domain-tag" style="background:#ef4444;color:white;">教材级</span>
+    </a>
+    <a href="reference/recovery-detailed.html" class="course-card" style="border-color: #8b5cf6; border-style: dashed;">
+      <div class="num">深度参考</div>
+      <h3>恢复策略详解</h3>
+      <p>睡眠科学、冷热疗法、压缩疗法、按摩、营养恢复、恢复监测</p>
+      <span class="domain-tag" style="background:#8b5cf6;color:white;">教材级</span>
+    </a>
+  </div>
+
+  <div class="footer">
+    <p>NSCA-CSCS 认证考试备考平台 · 基于 NSCA 官方教材</p>
+    <p style="margin-top:0.5rem;">本平台仅供学习参考，不代表 NSCA 官方立场</p>
+  </div>
+</body>
+</html>
+

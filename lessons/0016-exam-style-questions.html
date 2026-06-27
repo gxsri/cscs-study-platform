@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>真实考试风格题 — CSCS备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 贴近真实考试风格的练习题">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .score-display {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      margin: 1rem 0;
+    }
+    .score-display .score-num { font-size: 2.5rem; font-weight: 800; }
+    .score-display .score-label { font-size: 0.9rem; opacity: 0.9; }
+    .section-divider {
+      text-align: center;
+      margin: 2rem 0 1.5rem;
+      position: relative;
+    }
+    .section-divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--border);
+    }
+    .section-divider span {
+      background: var(--bg);
+      padding: 0 1rem;
+      position: relative;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .exam-style-badge {
+      display: inline-block;
+      background: rgba(245,158,11,0.1);
+      color: #f59e0b;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-xs);
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 16 / 15+1</span>
+    <h1>真实考试风格题</h1>
+    <p class="subtitle">严格按照NSCA-CSCS真实考试格式 · 场景化应用题 · 精准术语</p>
+  </div>
+
+  <div class="container">
+    <div class="card card-accent animate-in">
+      <h3>题目来源说明</h3>
+      <p>本套题目严格按照NSCA-CSCS真实考试格式编写，参考了官方样题和考试大纲。题目特点：</p>
+      <ul>
+        <li><strong>场景化：</strong>以具体运动场景和动作阶段为背景</li>
+        <li><strong>精准术语：</strong>使用标准解剖学和运动学术语</li>
+        <li><strong>应用导向：</strong>考察知识应用而非单纯记忆</li>
+        <li><strong>干扰项设计：</strong>每个选项都有合理的干扰逻辑</li>
+      </ul>
+    </div>
+
+    <div class="score-display" id="scoreDisplay">
+      <div class="score-num" id="scoreNum">0/50</div>
+      <div class="score-label" id="scoreLabel">正在评分...</div>
+    </div>
+
+    <h2>Exercise Science · 运动科学 <span class="exam-style-badge">官方格式</span></h2>
+
+    <div class="section-divider"><span>解剖学与生物力学</span></div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="在低杠深蹲的向心阶段，髋关节伸展主要由臀大肌和腘绳肌完成。髂腰肌（psoas major）是髋关节屈肌，在髋关节伸展时作为拮抗肌。股四头肌是膝关节伸肌，不是髋关节拮抗肌。">
+      <h4>第1题</h4>
+      <p class="quiz-question">During the concentric phase of the low-bar back squat, which of the following muscles acts as an antagonist to the gluteus maximus?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Quadriceps</button></li>
+        <li><button class="quiz-option" data-value="B">B. Hamstrings</button></li>
+        <li><button class="quiz-option" data-value="C">C. Psoas major</button></li>
+        <li><button class="quiz-option" data-value="D">D. Gastrocnemius</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="哑铃二头弯举的下降阶段：肘关节屈肌（二头肌）进行离心收缩控制下降速度，肘关节伸肌（三头肌）作为拮抗肌不活动。选项D正确描述了主要肌群和动作类型。">
+      <h4>第2题</h4>
+      <p class="quiz-question">Which of the following muscle groups and types of muscle actions are associated with the downward phase of the dumbbell biceps curl?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Elbow extensors; eccentric</button></li>
+        <li><button class="quiz-option" data-value="B">B. Elbow extensors; concentric</button></li>
+        <li><button class="quiz-option" data-value="C">C. Elbow flexors; concentric</button></li>
+        <li><button class="quiz-option" data-value="D">D. Elbow flexors; eccentric</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="腿弯举的向心阶段：腘绳肌进行向心收缩（缩短）来完成膝关节屈曲。腘绳肌是膝关节屈肌，在腿弯举中是主动肌。肌纤维缩短、肌节变短、I带和H带变窄。">
+      <h4>第3题</h4>
+      <p class="quiz-question">Which of the following events occurs in the hamstring muscles during the concentric muscle action of leg (knee) curl exercise?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. The I-bands widen</button></li>
+        <li><button class="quiz-option" data-value="B">B. The sarcomeres shorten</button></li>
+        <li><button class="quiz-option" data-value="C">C. The H-zones widen</button></li>
+        <li><button class="quiz-option" data-value="D">D. The Z-discs move farther apart</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="离心收缩产生的肌肉力量最大（约120-180%最大向心力量），其次是等长收缩（约100%最大向心力量），向心收缩产生的力量最小（约100%）。这是因为离心收缩时横桥可以产生更大的张力。">
+      <h4>第4题</h4>
+      <p class="quiz-question">Which of the following muscle actions produces the greatest amount of muscle force?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Concentric</button></li>
+        <li><button class="quiz-option" data-value="B">B. Isometric</button></li>
+        <li><button class="quiz-option" data-value="C">C. Eccentric</button></li>
+        <li><button class="quiz-option" data-value="D">D. All produce equal force</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="第一类杠杆（Class I）的支点在力点和阻力点之间，如跷跷板、剪刀。颈后深蹲（颈后杠铃深蹲）可以看作第一类杠杆，支点在髋关节，阻力在肩部，力由臀肌和腘绳肌产生。">
+      <h4>第5题</h4>
+      <p class="quiz-question">Which of the following exercises is an example of a first-class lever?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Back squat (barbell on shoulders)</button></li>
+        <li><button class="quiz-option" data-value="B">B. Calf raise</button></li>
+        <li><button class="quiz-option" data-value="C">C. Biceps curl</button></li>
+        <li><button class="quiz-option" data-value="D">D. Leg extension</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="第二类杠杆（Class II）的阻力点在支点和力点之间，如手推车、小腿提踵。提踵动作中，支点在跖趾关节，阻力（体重）在踝关节，力由小腿三头肌产生。">
+      <h4>第6题</h4>
+      <p class="quiz-question">Which of the following exercises involves a second-class lever?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Neck curl</button></li>
+        <li><button class="quiz-option" data-value="B">B. Calf raise (standing)</button></li>
+        <li><button class="quiz-option" data-value="C">C. Triceps pushdown</button></li>
+        <li><button class="quiz-option" data-value="D">D. Lat pulldown</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="背阔肌在高位下拉的上升阶段进行离心收缩（控制重量上升），在下降阶段进行向心收缩（将重量下拉）。题目问的是上升阶段（upward movement phase），此时背阔肌离心收缩。">
+      <h4>第7题</h4>
+      <p class="quiz-question">The latissimus dorsi performs which of the following muscle actions during the upward movement phase of the lat pulldown exercise?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Concentric</button></li>
+        <li><button class="quiz-option" data-value="B">B. Isometric</button></li>
+        <li><button class="quiz-option" data-value="C">C. No muscle action occurs</button></li>
+        <li><button class="quiz-option" data-value="D">D. Eccentric</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="硬拉中，竖脊肌（erector spinae）主要进行等长收缩来维持脊柱稳定和中立位。它不进行明显的向心或离心收缩，而是抵抗重力对脊柱的屈曲力矩。臀大肌和腘绳肌进行向心收缩来伸展髋关节。">
+      <h4>第8题</h4>
+      <p class="quiz-question">Which of the following muscles acts isometrically during the deadlift exercise?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Erector spinae</button></li>
+        <li><button class="quiz-option" data-value="B">B. Gluteus maximus</button></li>
+        <li><button class="quiz-option" data-value="C">C. Hamstrings</button></li>
+        <li><button class="quiz-option" data-value="D">D. Quadriceps</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="section-divider"><span>运动生理学</span></div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="久坐不动的大学生运动员开始抗阻训练后，前三周的力量显著增加主要是由于神经肌肉效率的提高（neuromuscular efficiency），而不是肌肉肥大。肌肉肥大需要更长时间（6-8周以上）。神经适应包括：运动单位募集增加、放电频率增加、协同肌激活增加。">
+      <h4>第9题</h4>
+      <p class="quiz-question">An untrained college-aged athlete begins a resistance training program. After training for three weeks, her strength increases dramatically. Which of the following is the most influential factor responsible for this improvement?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Decreased cross-sectional area of Type I fibers</button></li>
+        <li><button class="quiz-option" data-value="B">B. Improved neuromuscular efficiency</button></li>
+        <li><button class="quiz-option" data-value="C">C. Increased number of muscle fibers</button></li>
+        <li><button class="quiz-option" data-value="D">D. Increased Type II fiber hypertrophy</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="女性运动员每单位肌肉横截面积的力量产生潜力与男性相等。男性的绝对力量更大是因为肌肉量更大，但单位面积的力量（比力量）是相同的。这是由相同的肌纤维类型和收缩蛋白决定的。">
+      <h4>第10题</h4>
+      <p class="quiz-question">As compared to males, the potential for force production of females per muscle cross-sectional area is:</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Lower</button></li>
+        <li><button class="quiz-option" data-value="B">B. Equal</button></li>
+        <li><button class="quiz-option" data-value="C">C. Higher</button></li>
+        <li><button class="quiz-option" data-value="D">D. Dependent on the type of muscle</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="慢性有氧运动对心血管系统最显著的适应是最大心输出量（maximal cardiac output）的增加。这是通过增加每搏输出量（stroke volume）实现的，而心率几乎不变或略有下降。最大心输出量的增加直接提高了最大摄氧量（VO2max）。">
+      <h4>第11题</h4>
+      <p class="quiz-question">Which of the following cardiovascular adaptations to chronic aerobic exercise contributes the most to improved aerobic endurance performance?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Increased maximal cardiac output</button></li>
+        <li><button class="quiz-option" data-value="B">B. Decreased resting blood pressure</button></li>
+        <li><button class="quiz-option" data-value="C">C. Decreased resting heart rate</button></li>
+        <li><button class="quiz-option" data-value="D">D. Increased blood volume</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="决定运动中使用的主要能量系统的因素是运动强度和持续时间。高强度短时间运动主要使用ATP-CP系统，中等强度中等时间使用乳酸系统，低强度长时间使用有氧系统。代谢需求决定了能量系统的贡献比例。">
+      <h4>第12题</h4>
+      <p class="quiz-question">Which of the following factors determine the primary energy system used during exercise?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Time of day</button></li>
+        <li><button class="quiz-option" data-value="B">B. Gender of the athlete</button></li>
+        <li><button class="quiz-option" data-value="C">C. Ambient temperature</button></li>
+        <li><button class="quiz-option" data-value="D">D. Exercise intensity and duration</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="800米跑是中距离项目，主要依赖乳酸系统和有氧系统。工作间歇为2分钟，休息时间应约为工作时间的3倍，即6分钟。这允许部分乳酸清除和磷酸肌酸再合成，但不是完全恢复。">
+      <h4>第13题</h4>
+      <p class="quiz-question">Which of the following rest periods is most appropriate for a middle distance runner performing 800-m running intervals in 2 min?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 1 min</button></li>
+        <li><button class="quiz-option" data-value="B">B. 2 min</button></li>
+        <li><button class="quiz-option" data-value="C">C. 4 min</button></li>
+        <li><button class="quiz-option" data-value="D">D. 6 min</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="冲刺跑中，脚跟着地的制动效应主要通过离心髋屈曲（eccentric hip flexion）来最小化。当脚跟着地时，髋关节进行离心屈曲来吸收冲击力，然后转换为向心伸展来推动身体前进。">
+      <h4>第14题</h4>
+      <p class="quiz-question">When running, which of the following contributes the most to minimizing the braking effect of a heel foot strike?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Eccentric hip flexion</button></li>
+        <li><button class="quiz-option" data-value="B">B. Concentric hip extension</button></li>
+        <li><button class="quiz-option" data-value="C">C. Eccentric knee extension</button></li>
+        <li><button class="quiz-option" data-value="D">D. Concentric ankle dorsiflexion</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="刺激新骨形成的机械负荷成分中，休息时间（rest period）是最不重要的。最重要的是负荷大小（magnitude）、负荷速率（rate of loading）和负荷方向（direction）。休息时间主要影响训练适应，而不是直接刺激骨骼生长。">
+      <h4>第15题</h4>
+      <p class="quiz-question">Which of the following components of mechanical load is the least important for stimulating new bone formation?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Rest period</button></li>
+        <li><button class="quiz-option" data-value="B">B. Magnitude</button></li>
+        <li><button class="quiz-option" data-value="C">C. Rate of loading</button></li>
+        <li><button class="quiz-option" data-value="D">D. Direction of loading</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="高冲击性负重练习（如深蹲、硬拉）最能增加轴向骨矿物质密度。这是因为这些练习对脊柱和下肢骨骼产生较大的机械负荷，刺激骨形成。非负重运动（如游泳、骑车）对骨密度的影响较小。">
+      <h4>第16题</h4>
+      <p class="quiz-question">Which of the following exercises increases axial bone mineral density most?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Swimming</button></li>
+        <li><button class="quiz-option" data-value="B">B. Cycling</button></li>
+        <li><button class="quiz-option" data-value="C">C. Rowing</button></li>
+        <li><button class="quiz-option" data-value="D">D. Back squat</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="section-divider"><span>运动营养</span></div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="165磅（75公斤）运动员每日摄入：碳水化合物450g×4kcal/g=1800kcal，蛋白质75g×4kcal/g=300kcal，脂肪100g×9kcal/g=900kcal。总热量=3000kcal。碳水化合物百分比=1800/3000×100%=60%。">
+      <h4>第17题</h4>
+      <p class="quiz-question">A 165-lb (75-kg) athlete has an average daily intake of 450g carbohydrate, 75g of protein, and 100g of fat. What percent of the total kilocalorie intake is carbohydrate?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 72%</button></li>
+        <li><button class="quiz-option" data-value="B">B. 60%</button></li>
+        <li><button class="quiz-option" data-value="C">C. 45%</button></li>
+        <li><button class="quiz-option" data-value="D">D. 25%</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="耐力运动员每日碳水化合物最低需求量为6-10g/kg/天。132磅（60公斤）的铁人三项运动员应至少摄入60×6=360g碳水化合物/天。选项中最接近的是480g（约8g/kg）。">
+      <h4>第18题</h4>
+      <p class="quiz-question">What is the minimum amount of carbohydrates that a 132-lb (60-kg) competitive Olympic triathlete should consume on a daily basis?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 120 g</button></li>
+        <li><button class="quiz-option" data-value="B">B. 480 g</button></li>
+        <li><button class="quiz-option" data-value="C">C. 960 g</button></li>
+        <li><button class="quiz-option" data-value="D">D. 240 g</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="马拉松运动员赛前糖原负荷法：体重50公斤，碳水化合物推荐量8-10g/kg/天，即400-500g/天。选项中最接近的是500g。糖原负荷法应在赛前3-6天进行。">
+      <h4>第19题</h4>
+      <p class="quiz-question">A 110-lb (50-kg) marathon runner started her pre-race taper and chose to carbohydrate load prior to the race. Approximately how many grams of carbohydrates should she consume per day?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 100 g</button></li>
+        <li><button class="quiz-option" data-value="B">B. 500 g</button></li>
+        <li><button class="quiz-option" data-value="C">C. 880 g</button></li>
+        <li><button class="quiz-option" data-value="D">D. 1,100 g</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="section-divider"><span>训练方案设计</span></div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="篮球比赛主要依赖乳酸系统和有氧系统。模拟篮球代谢需求的训练应该是高强度间歇训练，工作时间60-90秒，休息时间60-90秒，持续40-48分钟。这模拟了篮球比赛中反复的高强度冲刺和短暂休息。">
+      <h4>第20题</h4>
+      <p class="quiz-question">Which of the following training protocols most closely simulates the metabolic demands of a basketball game?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 60-sec work intervals with 60-sec rest for 40 min</button></li>
+        <li><button class="quiz-option" data-value="B">B. Continuous jogging at 70% HRmax for 48 min</button></li>
+        <li><button class="quiz-option" data-value="C">C. 10-sec sprints with 5-min rest for 30 min</button></li>
+        <li><button class="quiz-option" data-value="D">D. 30-sec all-out sprints with 4-min rest for 20 min</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="发展磷酸肌酸（ATP-CP）系统的最有效方法是使用最大或接近最大的强度进行短时间（<10秒）的运动，配合充分的休息（3-5分钟）。这允许ATP-CP系统完全恢复。增加休息时间可以提高ATP-CP系统的容量。">
+      <h4>第21题</h4>
+      <p class="quiz-question">In a single exercise session, which of the following training variables should be decreased to produce a greater adenosine triphosphate (ATP) production capacity?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Exercise intensity</button></li>
+        <li><button class="quiz-option" data-value="B">B. Rest periods</button></li>
+        <li><button class="quiz-option" data-value="C">C. Number of sets</button></li>
+        <li><button class="quiz-option" data-value="D">D. Training volume</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="周期化训练的第一个阶段是基础期/积累期（accumulation phase），主要特点是高训练量、低强度。这个阶段的目的是建立训练基础，增加肌肉质量和耐力，为后续的高强度训练做准备。">
+      <h4>第22题</h4>
+      <p class="quiz-question">Which of the following is the first phase of periodization training?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Peak phase</button></li>
+        <li><button class="quiz-option" data-value="B">B. Realization phase</button></li>
+        <li><button class="quiz-option" data-value="C">C. Accumulation phase</button></li>
+        <li><button class="quiz-option" data-value="D">D. Transmutation phase</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="根据NSCA指南，发展最大力量的抗阻训练应使用1-6RM的负荷（85-100%1RM），进行3-5组，组间休息2-5分钟。这种训练参数可以最大化神经肌肉系统的适应，提高最大力量。">
+      <h4>第23题</h4>
+      <p class="quiz-question">According to NSCA guidelines, which of the following loading parameters is most appropriate for developing maximal strength?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 60-70% 1RM, 8-10 reps</button></li>
+        <li><button class="quiz-option" data-value="B">B. 85-100% 1RM, 1-6 reps</button></li>
+        <li><button class="quiz-option" data-value="C">C. 40-60% 1RM, 12-15 reps</button></li>
+        <li><button class="quiz-option" data-value="D">D. 70-80% 1RM, 6-8 reps</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="高翻（power clean）的第二拉阶段（second pull）中，主动肌是臀大肌、腘绳肌和腓肠肌。这个阶段是从膝关节伸展到髋关节完全伸展的爆发性动作，主要由髋关节伸肌和踝关节跖屈肌产生力量。">
+      <h4>第24题</h4>
+      <p class="quiz-question">Which of the following muscles acts as an agonist during the second pull of the power clean?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Gluteus maximus</button></li>
+        <li><button class="quiz-option" data-value="B">B. Rectus abdominis</button></li>
+        <li><button class="quiz-option" data-value="C">C. Anterior tibialis</button></li>
+        <li><button class="quiz-option" data-value="D">D. Pectoralis major</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="section-divider"><span>测试与评估</span></div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="体能测试的正确顺序：灵活性→体成分→心肺耐力→肌力/爆发力→速度/敏捷性。从非疲劳性测试开始，避免前一个测试影响后一个测试的结果。避免在力量测试后进行跑步测试。">
+      <h4>第25题</h4>
+      <p class="quiz-question">Which of the following is the correct order for conducting a fitness testing battery?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Strength → Endurance → Speed → Flexibility</button></li>
+        <li><button class="quiz-option" data-value="B">B. Flexibility → Body composition → Cardiovascular → Strength → Speed</button></li>
+        <li><button class="quiz-option" data-value="C">C. Speed → Strength → Endurance → Flexibility</button></li>
+        <li><button class="quiz-option" data-value="D">D. Cardiovascular → Strength → Speed → Body composition</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="1RM测试的热身方案：5-10分钟轻度有氧热身→动态拉伸→1-2组轻重量（50%1RM）热身→逐步增加重量至接近1RM。这确保肌肉和关节充分准备，减少受伤风险，提高测试准确性。">
+      <h4>第26题</h4>
+      <p class="quiz-question">What is the recommended warm-up protocol before a 1RM test?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 5-10 min light aerobic + dynamic stretching + progressive warm-up sets</button></li>
+        <li><button class="quiz-option" data-value="B">B. 5 min static stretching + 1 warm-up set</button></li>
+        <li><button class="quiz-option" data-value="C">C. No warm-up needed for 1RM testing</button></li>
+        <li><button class="quiz-option" data-value="D">D. 20 min running + immediate 1RM attempt</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="Epley公式：1RM = 重量×(1 + 次数/30)。如果运动员用135磅做了10次，则预测1RM = 135×(1 + 10/30) = 135×1.333 = 180磅。这个公式是预测次最大重量1RM的常用方法。">
+      <h4>第27题</h4>
+      <p class="quiz-question">An athlete completes 10 repetitions with 135 lb on the bench press. Using the Epley formula, what is the estimated 1RM?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 155 lb</button></li>
+        <li><button class="quiz-option" data-value="B">B. 170 lb</button></li>
+        <li><button class="quiz-option" data-value="C">C. 180 lb</button></li>
+        <li><button class="quiz-option" data-value="D">D. 200 lb</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="信度（Reliability）是指测试结果的一致性和可重复性。好的信度意味着在相同条件下重复测试会得到相似的结果。效度（Validity）是指测试是否测量了它想要测量的东西。信度是效度的前提，但高信度不一定保证高效度。">
+      <h4>第28题</h4>
+      <p class="quiz-question">In test administration, what does the term "reliability" refer to?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. The test measures what it intends to measure</button></li>
+        <li><button class="quiz-option" data-value="B">B. The test is easy to administer</button></li>
+        <li><button class="quiz-option" data-value="C">C. The test results are practical</button></li>
+        <li><button class="quiz-option" data-value="D">D. The test produces consistent and repeatable results</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="FMS（功能性动作筛查）中，得分≤14分的运动员受伤风险显著增加。FMS不是诊断工具，而是筛查工具，用于识别动作模式中的限制和不对称。不对称性（左右差异>1分）也与损伤风险增加相关。">
+      <h4>第29题</h4>
+      <p class="quiz-question">An athlete scores 13 out of 21 on the Functional Movement Screen (FMS). What does this score indicate?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. The athlete has excellent movement patterns</button></li>
+        <li><button class="quiz-option" data-value="B">B. The athlete has an increased risk of injury</button></li>
+        <li><button class="quiz-option" data-value="C">C. The athlete is ready for advanced training</button></li>
+        <li><button class="quiz-option" data-value="D">D. No further testing is needed</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="section-divider"><span>组织管理</span></div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="PAR-Q（身体活动准备问卷）包含7个关于健康状况的问题。如果任何问题的回答为"是"，应在开始运动前咨询医生。PAR-Q是行业标准的筛查工具，应在每次训练计划开始前使用。">
+      <h4>第30题</h4>
+      <p class="quiz-question">Which of the following is the primary purpose of the Physical Activity Readiness Questionnaire (PAR-Q)?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Screen for potential health risks before exercise</button></li>
+        <li><button class="quiz-option" data-value="B">B. Assess current fitness level</button></li>
+        <li><button class="quiz-option" data-value="C">C. Design exercise programs</button></li>
+        <li><button class="quiz-option" data-value="D">D. Evaluate exercise technique</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="体能教练的执业范围（Scope of Practice）包括设计训练计划、进行体能测试、提供运动指导。医疗诊断、开处方、物理治疗不在执业范围内。当遇到超出能力范围的问题时，应转介给相应的专业人士。">
+      <h4>第31题</h4>
+      <p class="quiz-question">A strength and conditioning specialist should refer a client to which of the following professionals when a medical diagnosis is needed?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Another strength coach</button></li>
+        <li><button class="quiz-option" data-value="B">B. A personal trainer</button></li>
+        <li><button class="quiz-option" data-value="C">C. A physician</button></li>
+        <li><button class="quiz-option" data-value="D">D. A nutritionist</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="紧急行动计划（EAP）的第一步是识别紧急情况。这包括识别心脏骤停、严重过敏反应、中暑等紧急情况的症状。一旦识别出紧急情况，应立即启动急救程序。">
+      <h4>第32题</h4>
+      <p class="quiz-question">What is the first step in the Emergency Action Plan (EAP)?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Call 911</button></li>
+        <li><button class="quiz-option" data-value="B">B. Recognize the emergency</button></li>
+        <li><button class="quiz-option" data-value="C">C. Begin CPR</button></li>
+        <li><button class="quiz-option" data-value="D">D. Retrieve the AED</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="客户同意书（Informed Consent）必须包括：服务内容描述、潜在风险和收益、保密条款、自愿参与声明、紧急联系人信息、免责条款。同意书是法律保护文件，必须在开始任何训练或测试前签署。">
+      <h4>第33题</h4>
+      <p class="quiz-question">Which of the following must be included in an informed consent document?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. The client's medical history</button></li>
+        <li><button class="quiz-option" data-value="B">B. The trainer's qualifications</button></li>
+        <li><button class="quiz-option" data-value="C">C. The facility's equipment list</button></li>
+        <li><button class="quiz-option" data-value="D">D. Description of risks, benefits, and confidentiality</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="专业责任保险（Professional Liability Insurance）主要保护体能教练免受因专业建议或指导导致的伤害索赔。如果客户因教练的不当建议而受伤，保险可以覆盖法律费用和赔偿。">
+      <h4>第34题</h4>
+      <p class="quiz-question">Professional liability insurance for a strength and conditioning specialist primarily protects against:</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Claims arising from professional advice or instruction</button></li>
+        <li><button class="quiz-option" data-value="B">B. Property damage to equipment</button></li>
+        <li><button class="quiz-option" data-value="C">C. Client theft of equipment</button></li>
+        <li><button class="quiz-option" data-value="D">D. Natural disasters</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="section-divider"><span>特殊人群</span></div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="老年人训练需要增加热身时间（15-20分钟）、降低高强度训练比例、延长恢复时间。但高强度训练不应完全放弃——对维持快肌纤维至关重要。研究表明70-80岁老年人仍可显著增加肌力。">
+      <h4>第35题</h4>
+      <p class="quiz-question">Which of the following adjustments is most appropriate when designing a resistance training program for an older adult?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Eliminate all high-intensity training</button></li>
+        <li><button class="quiz-option" data-value="B">B. Increase warm-up time and extend recovery periods</button></li>
+        <li><button class="quiz-option" data-value="C">C. Use the same parameters as younger athletes</button></li>
+        <li><button class="quiz-option" data-value="D">D. Focus only on aerobic training</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="妊娠期运动的禁忌症包括：前置胎盘、宫颈机能不全、持续出血、早产风险、胎膜早破、严重心血管疾病、严重贫血等。轻度妊娠糖尿病是相对禁忌症，需要医生评估后决定是否运动。">
+      <h4>第36题</h4>
+      <p class="quiz-question">Which of the following is an absolute contraindication for exercise during pregnancy?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Mild gestational diabetes</button></li>
+        <li><button class="quiz-option" data-value="B">B. History of preterm labor</button></li>
+        <li><button class="quiz-option" data-value="C">C. Placenta previa</button></li>
+        <li><button class="quiz-option" data-value="D">D. Multiple gestation</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="早期专项化（12岁前）会增加损伤风险30-50%和退出率。LTAD模型（长期运动员发展模型）建议儿童阶段应进行多种运动体验，发展基本动作技能，而不是过早专注于单一运动。这有助于全面发展运动能力。">
+      <h4>第37题</h4>
+      <p class="quiz-question">According to the Long-Term Athlete Development (LTAD) model, what is the primary concern with early sport specialization before age 12?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Improved skill acquisition</button></li>
+        <li><button class="quiz-option" data-value="B">B. Enhanced motivation</button></li>
+        <li><button class="quiz-option" data-value="C">C. Better performance outcomes</button></li>
+        <li><button class="quiz-option" data-value="D">D. Increased injury risk and burnout</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="RED-S（相对能量不足综合征）的核心概念是能量可用性（Energy Availability）不足以支持训练和生理功能。能量可用性=（能量摄入-运动消耗）÷去脂体重。正常EA≥45 kcal/kg FFM/天。RED-S不仅影响女性，也影响男性运动员。">
+      <h4>第38题</h4>
+      <p class="quiz-question">What is the core concept of Relative Energy Deficiency in Sport (RED-S)?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Insufficient energy availability to support training and physiological functions</button></li>
+        <li><button class="quiz-option" data-value="B">B. Excessive energy intake leading to obesity</button></li>
+        <li><button class="quiz-option" data-value="C">C. Only affects female athletes</button></li>
+        <li><button class="quiz-option" data-value="D">D. A clinical eating disorder</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="马拉松等耐力项目主要依赖有氧系统。ATP-CP系统在10秒内耗尽，乳酸系统在120秒后效率下降。有氧系统功率输出较低但可维持很长时间。运动专项的能量系统需求决定训练方法。">
+      <h4>第39题</h4>
+      <p class="quiz-question">Which energy system is primarily used during a marathon race?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. ATP-CP system</button></li>
+        <li><button class="quiz-option" data-value="B">B. Glycolytic system</button></li>
+        <li><button class="quiz-option" data-value="C">C. Oxidative system</button></li>
+        <li><button class="quiz-option" data-value="D">D. All three systems equally</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="膝关节前交叉韧带（ACL）损伤的高危因素包括：膝关节外翻（Valgus）、胫骨内旋、股四头肌主导（腘绳肌激活不足）、核心稳定性差、女性（发生率是男性的2-8倍）。神经肌肉训练可以显著降低ACL损伤风险。">
+      <h4>第40题</h4>
+      <p class="quiz-question">Which of the following is a primary risk factor for anterior cruciate ligament (ACL) injury in female athletes?</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Excessive hamstring strength</button></li>
+        <li><button class="quiz-option" data-value="B">B. Knee valgus during landing</button></li>
+        <li><button class="quiz-option" data-value="C">C. High aerobic fitness</button></li>
+        <li><button class="quiz-option" data-value="D">D. Good core stability</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== 提交按钮 ==================== -->
+    <div class="section-divider"><span>考试结束</span></div>
+    <div class="card card-accent animate-in" style="text-align:center; padding:2rem;">
+      <h3>提交试卷</h3>
+      <p>请确认已完成所有40道题目</p>
+      <button onclick="submitExam()" style="background:var(--accent);color:white;border:none;padding:0.75rem 2rem;border-radius:var(--radius);font-size:1rem;cursor:pointer;margin-top:1rem;">提交并查看成绩</button>
+    </div>
+
+    <!-- ==================== 详细解析区域 ==================== -->
+    <div id="reviewSection" style="display:none; margin-top:2rem;">
+      <h2>详细解析</h2>
+      <div id="reviewContent"></div>
+    </div>
+  </div>
+
+  <script>
+    function submitExam() {
+      const widgets = document.querySelectorAll('.quiz-widget');
+      let totalScore = 0;
+      const total = widgets.length;
+
+      // 评分
+      widgets.forEach((w, i) => {
+        const correct = w.dataset.correct;
+        const selected = w.querySelector('.quiz-option.selected');
+        const feedback = w.querySelector('.quiz-feedback');
+        const explanation = w.dataset.explanation;
+
+        feedback.classList.add('show');
+
+        if (selected) {
+          const isCorrect = selected.dataset.value === correct;
+          if (isCorrect) {
+            totalScore++;
+            selected.classList.add('correct');
+            feedback.classList.add('correct');
+            feedback.innerHTML = '<div style="font-weight:600;font-size:1rem;margin-bottom:0.5rem;">✅ 回答正确！</div><div class="explanation">' + explanation + '</div>';
+          } else {
+            selected.classList.add('incorrect');
+            const correctBtn = w.querySelector(`.quiz-option[data-value="${correct}"]`);
+            if (correctBtn) correctBtn.classList.add('correct');
+            feedback.classList.add('incorrect');
+            feedback.innerHTML = '<div style="font-weight:600;font-size:1rem;margin-bottom:0.5rem;">❌ 回答错误，正确答案是 ' + correct + '</div><div class="explanation">' + explanation + '</div>';
+          }
+        } else {
+          const correctBtn = w.querySelector(`.quiz-option[data-value="${correct}"]`);
+          if (correctBtn) correctBtn.classList.add('correct');
+          feedback.classList.add('incorrect');
+          feedback.innerHTML = '<div style="font-weight:600;font-size:1rem;margin-bottom:0.5rem;">⚠️ 未作答，正确答案是 ' + correct + '</div><div class="explanation">' + explanation + '</div>';
+        }
+      });
+
+      // 显示总分
+      const scoreDisplay = document.getElementById('scoreDisplay');
+      const scoreNum = document.getElementById('scoreNum');
+      const scoreLabel = document.getElementById('scoreLabel');
+      scoreNum.textContent = totalScore + '/' + total;
+      const pct = Math.round(totalScore / total * 100);
+      scoreLabel.textContent = pct >= 70 ? '🎉 恭喜通过！(' + pct + '%)' : '💪 继续加油！(' + pct + '%)';
+
+      // 生成详细解析
+      const reviewSection = document.getElementById('reviewSection');
+      const reviewContent = document.getElementById('reviewContent');
+      reviewSection.style.display = 'block';
+
+      let html = '';
+      widgets.forEach((w, i) => {
+        const correct = w.dataset.correct;
+        const selected = w.querySelector('.quiz-option.selected');
+        const explanation = w.dataset.explanation;
+        const isCorrect = selected && selected.dataset.value === correct;
+        const status = selected ? (isCorrect ? '✅' : '❌') : '⚠️';
+        const questionText = w.querySelector('.quiz-question').textContent;
+
+        html += `<div style="background:var(--bg-alt);border-radius:var(--radius-sm);padding:1.25rem;margin:1rem 0;border-left:4px solid ${isCorrect ? 'var(--success)' : 'var(--danger)'};">
+          <h4 style="margin-top:0;color:${isCorrect ? 'var(--success)' : 'var(--danger)'};">${status} 第${i+1}题</h4>
+          <p style="margin:0.5rem 0;"><strong>题目：</strong>${questionText}</p>
+          <p style="margin:0.5rem 0;"><strong>正确答案：</strong>${correct}</p>
+          <p style="margin:0.5rem 0;"><strong>解析：</strong>${explanation}</p>
+        </div>`;
+      });
+
+      reviewContent.innerHTML = html;
+
+      // 滚动到成绩区域
+      scoreDisplay.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
