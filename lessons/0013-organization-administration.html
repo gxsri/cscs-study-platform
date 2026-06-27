@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>组织与管理 — CSCS备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 组织与管理 — CSCS备考指南">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .facility-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .facility-item:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+    .facility-item .icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .facility-item h4 {
+      margin-top: 0;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+    .phase-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .phase-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      text-align: center;
+      position: relative;
+    }
+    .phase-item .phase-num {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      width: 2rem;
+      height: 2rem;
+      line-height: 2rem;
+      border-radius: 50%;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .stat-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+    .stat-item {
+      flex: 1;
+      min-width: 120px;
+      background: var(--bg-alt);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      text-align: center;
+    }
+    .stat-item .num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-item .desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 700px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-col {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+    }
+    .compare-col h4 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+    .compare-table td:first-child { font-weight: 600; white-space: nowrap; }
+    .memory-tip {
+      background: linear-gradient(135deg, var(--accent)10, var(--accent)05);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .memory-tip h4 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .scope-item {
+      background: var(--bg-alt);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      text-align: center;
+    }
+    .scope-item .cert {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+    .scope-item .desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .flowchart {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: var(--bg-alt);
+      border-radius: var(--radius-sm);
+    }
+    .flowchart .step {
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .flowchart .arrow {
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 13 / Special Topics</span>
+    <h1>组织与管理 (Organization & Administration)</h1>
+    <p class="subtitle">Organization & Administration — 占考试12%，预计18-20题，掌握即得分</p>
+  </div>
+
+  <div class="container">
+
+    <div class="card card-accent animate-in">
+      <h3>本课概述</h3>
+      <p><strong>组织与管理</strong>是CSCS考试四大领域之一，占总分的<strong>12%</strong>（约18-20题）。虽然占比最低，但题目相对简单，是"送分题"——不要放弃。</p>
+      <p>本领域涵盖六大核心模块：设施管理、客户管理、方案管理、专业行为、运营管理、特殊场景。考试重点考察<strong>安全标准、法律要求、专业范围、文档记录</strong>等实际操作知识。</p>
+    </div>
+
+    <div class="stat-row animate-in">
+      <div class="stat-item">
+        <div class="num">12%</div>
+        <div class="desc">考试权重</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">18-20</div>
+        <div class="desc">预计题目数</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">6</div>
+        <div class="desc">核心模块</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">70%</div>
+        <div class="desc">通过分数</div>
+      </div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>备考策略：</strong>组织管理的题目以识记和应用为主，不需要深度计算。重点掌握：EAP四要素、PAR-Q筛查流程、知情同意要求、专业范围界定、CSCS续证要求（6.0 CEUs）。这些数字和流程是高频考点。
+    </div>
+
+    <!-- ==================== SECTION 1: FACILITY MANAGEMENT ==================== -->
+    <h2>一、设施管理 (Facility Management)</h2>
+
+    <div class="card animate-in">
+      <h3>训练设施设计原则</h3>
+      <p>一个合格的体能训练设施需要满足安全、功能、效率三大目标。CSCS考试考察你对以下方面的理解：</p>
+      <div class="facility-grid">
+        <div class="facility-item">
+          <div class="icon">📐</div>
+          <h4>空间规划</h4>
+          <p>自由重量区、器械区、有氧区、功能训练区、拉伸区合理分区</p>
+        </div>
+        <div class="facility-item">
+          <div class="icon">🏗️</div>
+          <h4>地面材料</h4>
+          <p>橡胶地垫（减震、防滑）、木质举重台、地毯（有氧区）</p>
+        </div>
+        <div class="facility-item">
+          <div class="icon">💡</div>
+          <h4>照明与通风</h4>
+          <p>充足照明（500 lux以上）、良好通风系统、温度控制</p>
+        </div>
+        <div class="facility-item">
+          <div class="icon">🚪</div>
+          <h4>紧急出口</h4>
+          <p>至少两个出口、无障碍通道、紧急出口标识清晰</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card animate-in">
+      <h3>设备选购与维护</h3>
+      <table>
+        <thead><tr><th>设备类别</th><th>选购原则</th><th>维护要点</th></tr></thead>
+        <tbody>
+          <tr><td>力量训练设备</td><td>承重能力、安全锁定装置、可调节性</td><td>每周检查螺栓、钢丝绳、衬垫磨损</td></tr>
+          <tr><td>自由重量</td><td>质量认证、杠铃/哑铃规格标准</td><td>定期检查杠铃杆直线度、卡扣功能</td></tr>
+          <tr><td>有氧设备</td><td>心率监测兼容、用户界面、保修</td><td>每月润滑、皮带/轴承检查</td></tr>
+          <tr><td>功能训练工具</td><td>多样性、安全性、存储空间</td><td>弹力带定期更换（弹性衰减）、药球检查</td></tr>
+          <tr><td>急救设备</td><td>AED、急救箱、担架</td><td>每月检查AED电量、急救箱物品有效期</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>紧急行动计划 (Emergency Action Plan, EAP)</h3>
+      <p><strong>EAP是考试高频考点！</strong>每个训练设施都必须有书面的紧急行动计划。EAP必须包含以下四要素：</p>
+      <ol>
+        <li><strong>紧急情况的识别 (Identification)</strong> — 明确什么情况构成紧急情况（心脏骤停、外伤、过敏反应等）</li>
+        <li><strong>紧急情况的反应 (Response)</strong> — 明确每个人的角色和职责（谁打911、谁取AED、谁做CPR、谁引导救护车）</li>
+        <li><strong>后续行动 (Follow-up)</strong> — 事件记录、通知管理层、心理支持</li>
+        <li><strong>定期演练 (Practice/Drill)</strong> — 至少每年一次全员演练，更新联系信息</li>
+      </ol>
+      <p style="margin-top:1rem;"><strong>关键要求：</strong>EAP必须张贴在设施显眼位置，所有员工必须接受培训并能执行。EAP还必须包括设施的具体地址和联系电话（方便急救人员定位）。</p>
+    </div>
+
+    <div class="memory-tip animate-in">
+      <h4>记忆口诀：EAP四要素 "识-应-续-练"</h4>
+      <p><strong>识别(Identification) → 反应(Response) → 后续(Follow-up) → 演练(Practice)。</strong>考试常问EAP的组成要素，记住这四个步骤即可。另外记住：至少每年演练一次！</p>
+    </div>
+
+    <h3>风险管理与责任</h3>
+    <div class="card animate-in">
+      <h3>风险分层与预防措施</h3>
+      <table>
+        <thead><tr><th>风险类别</th><th>示例</th><th>预防措施</th></tr></thead>
+        <tbody>
+          <tr><td>设备相关</td><td>设备故障、维护不足</td><td>定期维护检查、使用前检查清单</td></tr>
+          <tr><td>环境相关</td><td>地面湿滑、照明不足</td><td>清洁制度、防滑标识、定期环境检查</td></>
+          <tr><td>人员相关</td><td>过度训练、不当指导</td><td>资格认证、负荷监控、学员/教练比例控制</td></tr>
+          <tr><td>法律相关</td><td>免责声明不完善</td><td>知情同意书、责任保险、法律咨询</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card animate-in">
+      <h3>员工资质要求</h3>
+      <ul>
+        <li><strong>CSCS持证者：</strong>负责竞技运动员的体能训练方案设计和执行</li>
+        <li><strong>CPT（认证私人教练）：</strong>负责一般健身客户的私人训练</li>
+        <li><strong>CPR/AED认证：</strong>所有工作人员必须持有有效认证</li>
+        <li><strong>急救培训：</strong>至少一名员工持有急救（First Aid）认证</li>
+        <li><strong>学历要求：</strong>CSCS要求学士学位；CPT无学历硬性要求（但NSCA建议相关背景）</li>
+        <li><strong>背景调查：</strong>建议对直接接触未成年人的员工进行背景调查</li>
+      </ul>
+    </div>
+
+    <!-- ==================== SECTION 2: CLIENT MANAGEMENT ==================== -->
+    <h2>二、客户管理 (Client Management)</h2>
+
+    <div class="card card-accent animate-in">
+      <h3>初始咨询流程</h3>
+      <div class="flowchart">
+        <div class="step">1. 预约咨询</div>
+        <div class="arrow">→</div>
+        <div class="step">2. PAR-Q筛查</div>
+        <div class="arrow">→</div>
+        <div class="step">3. 健康史问卷</div>
+        <div class="arrow">→</div>
+        <div class="step">4. 知情同意</div>
+        <div class="arrow">→</div>
+        <div class="step">5. 体能测试</div>
+        <div class="arrow">→</div>
+        <div class="step">6. 目标设定</div>
+        <div class="arrow">→</div>
+        <div class="step">7. 方案设计</div>
+      </div>
+      <p><strong>关键原则：</strong>在开始任何训练方案之前，必须完成筛查和知情同意。这是保护客户和教练双方的法律要求。</p>
+    </div>
+
+    <div class="card animate-in">
+      <h3>PAR-Q（体力活动准备问卷）</h3>
+      <p><strong>PAR-Q (Physical Activity Readiness Questionnaire)</strong> 是最常用的运动前筛查工具。由加拿大运动生理学会开发，最新版为PAR-Q+。</p>
+      <table>
+        <thead><tr><th>问题编号</th><th>筛查内容</th><th>阳性（回答"是"）的意义</th></tr></thead>
+        <tbody>
+          <tr><td>Q1</td><td>医生是否告诉过您有心脏问题？</td><td>需医学 clearance</td></tr>
+          <tr><td>Q2</td><td>体力活动时是否胸部疼痛？</td><td>需医学 clearance</td></tr>
+          <tr><td>Q3</td><td>过去一个月是否有非运动引起的胸痛？</td><td>需医学 clearance</td></tr>
+          <tr><td>Q4</td><td>是否因头晕失去平衡或意识？</td><td>需医学 clearance</td></tr>
+          <tr><td>Q5</td><td是否有骨骼或关节问题可能因运动加重？</td><td>需医学 clearance</td></tr>
+          <tr><td>Q6</td><td>医生是否正在开血压或心脏药物？</td><td>需医学 clearance</td></tr>
+          <tr><td>Q7</td><td>是否有其他不宜运动的原因？</td><td>需医学 clearance</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem;"><strong>PAR-Q结果处理：</strong></p>
+      <ul>
+        <li><strong>所有问题回答"否"：</strong>可以安全开始运动（低至中等强度），无需医学 clearance</li>
+        <li><strong>任一问题回答"是"：</strong>必须在开始运动前咨询医生，获得医学 clearance</li>
+        <li><strong>重要：</strong>CSCS持有者不能开具医疗许可——这超出了专业范围</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>健康史问卷 (Health History Questionnaire)</h3>
+      <p>比PAR-Q更详细，通常包含以下内容：</p>
+      <ul>
+        <li><strong>个人病史：</strong>心脏病、高血压、糖尿病、哮喘、癫痫等</li>
+        <li><strong>家族病史：</strong>心脏病（男性55岁前/女性65岁前）、猝死、糖尿病</li>
+        <li><strong>当前用药：</strong>特别是影响运动反应的药物（β受体阻滞剂、利尿剂、胰岛素等）</li>
+        <li><strong>手术史：</strong>过去接受过的手术及恢复情况</li>
+        <li><strong>运动习惯：</strong>当前活动水平、运动类型、频率、强度</li>
+        <li><strong>生活习惯：</strong>吸烟、饮酒、睡眠、压力水平</li>
+        <li><strong>特殊状况：</strong>怀孕、近期体重变化、不明原因的疲劳</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>知情同意 (Informed Consent)</h3>
+      <p><strong>知情同意书</strong>是法律文件，必须在开始任何训练或测试前签署。其核心要素包括：</p>
+      <ul>
+        <li><strong>目的说明：</strong>解释将要进行的活动和测试的目的</li>
+        <li><strong>风险说明：</strong>明确告知运动可能带来的风险（肌肉酸痛、损伤、极端情况下心脏事件）</li>
+        <li><strong>获益说明：</strong>说明运动可能带来的益处</li>
+        <li><strong>自愿参与：</strong>明确参与是自愿的，可以随时退出</li>
+        <li><strong>保密条款：</strong>个人信息将被保密</li>
+        <li><strong>紧急联系人：</strong>提供紧急联系人信息</li>
+        <li><strong>签名：</strong>客户签名和日期（未成年人需监护人签名）</li>
+      </ul>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>知情同意的关键法律要点</h3>
+      <ul>
+        <li><strong>CSCS不能提供医学诊断或治疗建议</strong>——这超出专业范围</li>
+        <li><strong>知情同意书不能免除疏忽责任</strong>——如果教练因疏忽导致伤害，免责条款可能无效</li>
+        <li><strong>未成年人必须由法定监护人签署</strong></li>
+        <li><strong>每次方案重大修改后应重新签署</strong></li>
+        <li><strong>知情同意书应使用通俗语言</strong>，避免法律术语，确保客户理解</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>体能测试协议 (Fitness Testing Protocols)</h3>
+      <table>
+        <thead><tr><th>测试类别</th><th>常用测试</th><th>注意事项</th></tr></thead>
+        <tbody>
+          <tr><td>心肺功能</td><td>Cooper 12分钟跑、Yo-Yo间歇恢复测试、台阶测试</td><td>标准化环境、热身充分、监控症状</td></tr>
+          <tr><td>力量/爆发力</td><td>1RM测试、亚极量预测、立定纵跳</td><td>充分热身、渐进加重、正确技术</td></tr>
+          <tr><td>身体成分</td><td>皮脂厚度测量、生物电阻抗(BIA)</td><td>标准化测量条件、同一测量者</td></tr>
+          <tr><td>灵活性</td><td>坐位体前屈、关节活动度测量</td><td>避免弹振、缓慢拉伸</td></tr>
+          <tr><td>功能评估</td><td>FMS功能性运动筛查</td><td>按标准流程执行、评分一致性</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card animate-in">
+      <h3>目标设定与进度追踪</h3>
+      <p><strong>SMART目标设定原则：</strong></p>
+      <ul>
+        <li><strong>S (Specific)：</strong>具体目标——不是"变强"而是"深蹲增加10kg"</li>
+        <li><strong>M (Measurable)：</strong>可衡量——有明确的数字或标准</li>
+        <li><strong>A (Achievable)：</strong>可实现——在客户能力范围内</li>
+        <li><strong>R (Relevant)：</strong>相关——与客户的主要目标一致</li>
+        <li><strong>T (Time-bound)：</strong>有时限——明确截止日期</li>
+      </ul>
+      <p style="margin-top:1rem;"><strong>进度追踪方法：</strong></p>
+      <ul>
+        <li><strong>训练日志：</strong>记录每次训练的负荷、组数、次数、RPE</li>
+        <li><strong>定期复测：</strong>每4-8周重复体能测试，对比进步</li>
+        <li><strong>照片/视频记录：</strong>动作技术的改善、体型变化</li>
+        <li><strong>主观评价：</strong>RPE量表、睡眠质量、情绪状态</li>
+        <li><strong>客观指标：</strong>1RM、体脂率、灵活性测试成绩</li>
+      </ul>
+    </div>
+
+    <div class="memory-tip animate-in">
+      <h4>记忆口诀：SMART目标 "具体-可衡-可达-相关-限时"</h4>
+      <p><strong>S-M-A-R-T</strong> — 考试经常考SMART原则的五个维度。另一个高频考点：PAR-Q任一问题回答"是"都需要医学 clearance，但CSCS不能开具——必须由医生开具。</p>
+    </div>
+
+    <!-- ==================== SECTION 3: PROGRAM DESIGN MANAGEMENT ==================== -->
+    <h2>三、方案管理 (Program Design Management)</h2>
+
+    <div class="card animate-in">
+      <h3>周期化训练规划</h3>
+      <p>作为CSCS，你需要管理训练方案的长期规划和短期执行。周期化是核心管理工具：</p>
+      <table>
+        <thead><tr><th>周期层级</th><th>时间跨度</th><th>主要内容</th></tr></thead>
+        <tbody>
+          <tr><td><strong>宏观周期 (Macrocycle)</strong></td><td>6-12个月（整个赛季）</td><td>全年训练规划、赛季目标、重要比赛日期</td></tr>
+          <tr><td><strong>中周期 (Mesocycle)</strong></td><td>4-6周</td><td>特定训练重点（力量、爆发力、耐力）、阶段目标</td></tr>
+          <tr><td><strong>微观周期 (Microcycle)</strong></td><td>1-4周（通常1周）</td><td>每周训练安排、具体训练内容和负荷</td></tr>
+          <tr><td><strong>训练课 (Session)</strong></td><td>单次训练（1-2小时）</td><td>热身、训练、整理活动的具体安排</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card animate-in">
+      <h3>训练方案文档管理</h3>
+      <p>每个训练方案都应有完整的文档记录：</p>
+      <ul>
+        <li><strong>客户档案：</strong>个人信息、健康史、PAR-Q结果、体能测试结果、目标</li>
+        <li><strong>训练方案：</strong>周期化计划、每次训练的具体安排（动作、负荷、组数、次数、休息）</li>
+        <li><strong>训练日志：</strong>每次训练的实际完成情况、RPE、特殊情况记录</li>
+        <li><strong>进度报告：</strong>定期（每4-8周）的体能测试结果对比和分析</li>
+        <li><strong>沟通记录：</strong>与客户的沟通、与医疗团队的沟通（如适用）</li>
+        <li><strong>设备检查记录：</strong>训练设施和设备的维护日志</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>训练课结构管理</h3>
+      <p>标准训练课应包含以下部分，按顺序执行：</p>
+      <div class="phase-timeline">
+        <div class="phase-item">
+          <div class="phase-num">1</div>
+          <p><strong>热身 (Warm-up)</strong><br>5-10分钟<br>一般热身（慢跑/自行车）<br>+ 动态拉伸/激活</p>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">2</div>
+          <p><strong>主要训练</strong><br>30-60分钟<br>力量/爆发力/耐力训练<br>按动作顺序原则安排</p>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">3</div>
+          <p><strong>整理活动</strong><br>5-10分钟<br>低强度有氧<br>+ 静态拉伸/放松</p>
+        </div>
+      </div>
+      <p><strong>动作顺序原则：</strong>爆发力动作 → 大肌群多关节动作 → 小肌群单关节动作 → 核心训练。先做技术要求高的动作（在疲劳前完成）。</p>
+    </div>
+
+    <div class="card animate-in">
+      <h3>性能监控</h3>
+      <p>CSCS需要持续监控训练效果和客户反应：</p>
+      <ul>
+        <li><strong>训练负荷监控：</strong>记录外部负荷（重量×组×次）和内部负荷（RPE、心率）</li>
+        <li><strong>急性:慢性负荷比 (ACWR)：</strong>监控训练量突然增加的风险，维持在0.8-1.3之间</li>
+        <li><strong>恢复状态监控：</strong>睡眠质量、晨脉、主观疲劳</li>
+        <li><strong>技术质量：</strong>动作质量下降可能提示过度疲劳或负荷过大</li>
+        <li><strong>心理状态：</strong>训练动机、情绪变化、压力水平</li>
+        <li><strong>伤病记录：</strong>伤病发生的时间、类型、可能原因</li>
+      </ul>
+    </div>
+
+    <div class="memory-tip animate-in">
+      <h4>记忆口诀：训练负荷监控 "外(重量)内(RPE)ACWR(0.8-1.3)"</h4>
+      <p><strong>外部负荷=重量×组×次，内部负荷=RPE/心率。</strong>ACWR维持在0.8-1.3之间是安全范围。超过1.5时受伤风险显著增加。考试可能直接考这些数字。</p>
+    </div>
+
+    <!-- ==================== SECTION 4: PROFESSIONAL CONDUCT ==================== -->
+    <h2>四、专业行为 (Professional Conduct)</h2>
+
+    <div class="card card-accent animate-in">
+      <h3>专业范围 (Scope of Practice)</h3>
+      <p><strong>这是CSCS考试最重要的概念之一！</strong>理解什么是你可以做的，什么超出了你的专业范围。</p>
+      <div class="scope-grid">
+        <div class="scope-item">
+          <div class="cert">CSCS</div>
+          <div class="desc">竞技运动员体能训练方案设计和执行</div>
+        </div>
+        <div class="scope-item">
+          <div class="cert">CPT</div>
+          <div class="desc">一般健身客户的私人训练指导</div>
+        </div>
+        <div class="scope-item">
+          <div class="cert">RD</div>
+          <div class="desc">注册营养师——提供医学营养治疗</div>
+        </div>
+        <div class="scope-item">
+          <div class="cert">PT/OT</div>
+          <div class="desc">物理/作业治疗师——康复治疗</div>
+        </div>
+        <div class="scope-item">
+          <div class="cert">MD/DO</div>
+          <div class="desc">医生——医学诊断、处方、医疗许可</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>超出专业范围的行为（绝对禁止）</h3>
+      <ul>
+        <li><strong>提供医学诊断</strong> — CSCS不能诊断疾病或伤病</li>
+        <li><strong>开具医学许可</strong> — 不能代替医生开具运动许可</li>
+        <li><strong>提供医学营养治疗</strong> — 只能提供一般性营养教育，不能为疾病患者制定治疗性饮食方案</li>
+        <li><strong>进行物理治疗</strong> — 不能提供康复治疗（除非有额外的物理治疗师资格）</li>
+        <li><strong>开具运动处方治疗疾病</strong> — 为疾病患者开运动处方必须有医生指导</li>
+        <li><strong>进行心理咨询</strong> — 严重的心理问题应转介给心理医生</li>
+        <li><strong>推销未经证实的补剂</strong> — 只能推荐有科学证据支持的补剂</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>转介程序 (Referral Procedures)</h3>
+      <p><strong>何时需要转介：</strong></p>
+      <ul>
+        <li><strong>PAR-Q筛查阳性</strong> — 转介给医生，获取运动许可</li>
+        <li><strong>训练中出现警告症状</strong> — 胸痛、头晕、异常气短——立即停止运动，转介急诊</li>
+        <li><strong>客户有未控制的慢性病</strong> — 高血压未控制、血糖控制不佳等</li>
+        <li><strong>客户需要医学营养治疗</strong> — 糖尿病饮食管理、肾病饮食等</li>
+        <li><strong>客户有心理问题</strong> — 严重焦虑、抑郁、饮食障碍</li>
+        <li><strong>客户需要康复训练</strong> — 术后康复、运动损伤康复（需物理治疗师）</li>
+        <li><strong>客户有骨骼肌肉问题</strong> — 急性损伤、关节不稳定</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>伦理与专业标准</h3>
+      <p>NSCA道德规范要求CSCS持有者：</p>
+      <ul>
+        <li><strong>客户利益至上</strong> — 把客户的健康和安全放在第一位</li>
+        <li><strong>诚实守信</strong> — 不夸大能力、不虚假宣传</li>
+        <li><strong>尊重客户</strong> — 保护隐私、尊重文化差异</li>
+        <li><strong>持续专业发展</strong> — 保持知识更新、参加继续教育</li>
+        <li><strong>公平收费</strong> — 不收取不合理的费用</li>
+        <li><strong>避免利益冲突</strong> — 不推荐产品以获取佣金</li>
+        <li><strong>维护专业形象</strong> — 在职业场合保持专业行为</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>沟通技巧</h3>
+      <ul>
+        <li><strong>积极倾听：</strong>充分理解客户的需求和顾虑</li>
+        <li><strong>清晰表达：</strong>用客户能理解的语言解释训练原理</li>
+        <li><strong>反馈给予：</strong>提供具体、建设性的反馈</li>
+        <li><strong>动机激发：</strong>运用动机性访谈技术</li>
+        <li><strong>文化敏感：</strong>尊重不同文化背景的客户</li>
+        <li><strong>边界意识：</strong>保持专业的教练-客户关系</li>
+        <li><strong>文档记录：</strong>重要的沟通内容应书面记录</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>继续教育要求 (Continuing Education)</h3>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="num">6.0 CEUs</div>
+          <div class="desc">3年内续证要求</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">2.4 CEUs</div>
+          <div class="desc">最低NSCA认可课程</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">3年</div>
+          <div class="desc">证书有效期</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">$60/$120</div>
+          <div class="desc">会员/非会员续证费</div>
+        </div>
+      </div>
+      <p style="margin-top:1rem;"><strong>CEUs获取方式：</strong>参加NSCA认可的研讨会、在线课程、发表论文、教学、行业会议等。</p>
+    </div>
+
+    <div class="memory-tip animate-in">
+      <h4>记忆口诀：CSCS续证 "6-2.4-3-60"</h4>
+      <p><strong>6.0 CEUs续证，其中2.4必须来自NSCA认可课程，证书有效期3年，会员续证费$60。</strong>这四个数字是高频考点！</p>
+    </div>
+
+    <!-- ==================== SECTION 5: BUSINESS OPERATIONS ==================== -->
+    <h2>五、运营管理 (Business Operations)</h2>
+
+    <div class="card animate-in">
+      <h3>预算规划</h3>
+      <table>
+        <thead><tr><th>预算类别</th><th>主要内容</th><th>管理要点</th></tr></thead>
+        <tbody>
+          <tr><td>固定成本</td><td>场地租金、设备折旧、员工薪资</td><td>精确核算、预留10-15%缓冲</td></tr>
+          <tr><td>变动成本</td><td>设备维护、耗材、营销费用</td><td>月度监控、按需调整</td></tr>
+          <tr><td>收入预测</td><td>会员费、私教费、团课费</td><td>基于历史数据和市场分析</td></tr>
+          <tr><td>利润目标</td><td>年度利润目标、盈亏平衡分析</td><td>设定合理的盈亏平衡点</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card animate-in">
+      <h3>市场营销与客户获取</h3>
+      <ul>
+        <li><strong>品牌定位：</strong>明确目标客户群（运动员、健身爱好者、康复人群）</li>
+        <li><strong>数字营销：</strong>社交媒体、网站SEO、在线广告</li>
+        <li><strong>口碑营销：</strong>客户推荐计划、成功案例展示</li>
+        <li><strong>社区参与：</strong>学校合作、社区活动、免费体验课</li>
+        <li><strong>专业网络：</strong>与物理治疗师、医生、教练建立转介关系</li>
+        <li><strong>试用期策略：</strong>提供首次优惠、体验课程降低入门门槛</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>保险与责任</h3>
+      <p>每个CSCS持有者和训练设施都需要适当的保险：</p>
+      <ul>
+        <li><strong>专业责任保险 (Professional Liability)：</strong>覆盖因专业建议导致的伤害</li>
+        <li><strong>一般责任保险 (General Liability)：</strong>覆盖设施内的意外伤害</li>
+        <li><strong>设备保险：</strong>覆盖设备损坏或失窃</li>
+        <li><strong>工人赔偿保险：</strong>覆盖员工工伤（如适用）</li>
+        <li><strong>免责条款 (Waiver)：</strong>客户签署的免责声明，但不能免除疏忽责任</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>记录保存</h3>
+      <ul>
+        <li><strong>客户记录：</strong>保留至少5-7年（不同州法律要求不同）</li>
+        <li><strong>财务记录：</strong>保留至少7年</li>
+        <li><strong>事故报告：</strong>永久保存或按法律规定</li>
+        <li><strong>设备维护记录：</strong>设备使用寿命期间</li>
+        <li><strong>员工培训记录：</strong>员工在职期间及离职后2-3年</li>
+        <li><strong>隐私保护：</strong>客户记录必须保密，符合HIPAA等隐私法规</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>法律考量</h3>
+      <ul>
+        <li><strong>疏忽责任 (Negligence)：</strong>未能提供合理的注意义务，导致客户受伤。四个要素：注意义务、违反义务、因果关系、实际损害</li>
+        <li><strong>严格责任 (Strict Liability)：</strong>即使没有疏忽，产品（如设备）有缺陷导致伤害，制造商/销售商承担责任</li>
+        <li><strong>比较过失 (Comparative Negligence)：</strong>客户自身也有过失时，责任按比例分担</li>
+        <li><strong>免责声明 (Waiver)：</strong>客户自愿承担风险的声明，但不能免除疏忽责任</li>
+        <li><strong>未成年人特殊规定：</strong>所有文件需监护人签署，更高的注意义务</li>
+      </ul>
+    </div>
+
+    <div class="memory-tip animate-in">
+      <h4>记忆口诀：疏忽责任四要素 "义务-违反-因果-损害"</h4>
+      <p><strong>疏忽=违反注意义务+因果关系+实际损害。</strong>考试常考：免责条款不能免除疏忽责任；CSCS持有者必须购买专业责任保险。</p>
+    </div>
+
+    <!-- ==================== SECTION 6: SPECIAL CONSIDERATIONS ==================== -->
+    <h2>六、特殊场景 (Special Considerations)</h2>
+
+    <div class="card animate-in">
+      <h3>青少年运动员管理</h3>
+      <table>
+        <thead><tr><th>管理要点</th><th>具体内容</th></tr></thead>
+        <tbody>
+          <tr><td>训练原则</td><td>技术优先于负荷、趣味性、全面发展、避免过早专项化</td></tr>
+          <tr><td>监督要求</td><td>更高的教练:学员比例、持续监督、家长沟通</td></tr>
+          <tr><td>法律要求</td><td>监护人知情同意、背景调查（接触未成年人的员工）</td></tr>
+          <tr><td>生长发育</td><td>注意生长板安全、避开力量训练禁忌期（如PHV高峰期）</td></tr>
+          <tr><td>心理考量</td><td>竞争压力管理、避免过度训练、保护自尊心</td></tr>
+          <tr><td>安全环境</td><td>适当重量的设备、标准化安全规则、急救计划</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card animate-in">
+      <h3>老年人群管理</h3>
+      <ul>
+        <li><strong>医学筛查：</strong>更严格的健康史评估、医生 clearance 更重要</li>
+        <li><strong>运动处方：</strong>从低强度开始、渐进增加、强调平衡和柔韧性</li>
+        <li><strong>跌倒预防：</strong>平衡训练、环境安全（防滑、扶手）、照明</li>
+        <li><strong>药物影响：</strong>了解常见药物对运动反应的影响（降压药、利尿剂、降糖药）</li>
+        <li><strong>沟通方式：</strong>更大字体、更慢语速、更多耐心、书面指导</li>
+        <li><strong>社会支持：</strong>团体课程可能更适合、社交互动很重要</li>
+        <li><strong>骨质疏松预防：</strong>负重运动、抗阻训练、避免脊柱屈曲</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>特殊人群运动管理</h3>
+      <p>CSCS需要了解如何管理以下特殊人群：</p>
+      <ul>
+        <li><strong>孕妇：</strong>产前运动指导、避免仰卧位运动（仰卧位低血压综合征）、避免高温环境</li>
+        <li><strong>肥胖人群：</strong>关节保护、低冲击有氧、心理支持、渐进式目标设定</li>
+        <li><strong>糖尿病患者：</strong>血糖监控、低血糖预防、胰岛素与运动时机</li>
+        <li><strong>心血管疾病患者：</strong>医生监督下的运动、风险分层、症状监控</li>
+        <li><strong>关节炎患者：</strong>低冲击运动、急性期避免运动、疼痛管理</li>
+        <li><strong>骨质疏松患者：</strong>负重运动、避免跌倒、避免脊柱屈曲</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>旅行队伍与比赛日程管理</h3>
+      <ul>
+        <li><strong>赛前准备：</strong>提前了解比赛场地条件、设备可用性</li>
+        <li><strong>便携训练方案：</strong>无器械或最小器械训练方案</li>
+        <li><strong>旅行疲劳管理：</strong>时差调整、长途飞行的活动建议、水合策略</li>
+        <li><strong>赛前营养：</strong>比赛前2-3天的碳水负荷、比赛日营养时机</li>
+        <li><strong>恢复策略：</strong>赛后恢复流程、压缩衣物、冷水浴</li>
+        <li><strong>沟通协调：</strong>与教练组、运动医学团队的协调</li>
+        <li><strong>文档管理：</strong>旅行中的训练记录、比赛数据</li>
+      </ul>
+    </div>
+
+    <div class="memory-tip animate-in">
+      <h4>记忆口诀：特殊人群管理 "筛查-处方-安全-沟通"</h4>
+      <p><strong>对任何特殊人群：先筛查（医学 clearance）→ 定处方（个性化）→ 保安全（监控+环境）→ 好沟通（文化敏感+通俗语言）。</strong>考试会考不同人群的特殊注意事项。</p>
+    </div>
+
+    <!-- ==================== COMPARE MODULES ==================== -->
+    <h2>对比模块：PAR-Q vs 医学许可 (Medical Clearance)</h2>
+
+    <div class="compare-grid animate-in">
+      <div class="compare-col">
+        <h4>PAR-Q筛查</h4>
+        <ul>
+          <li><strong>目的：</strong>识别需要医学 clearance 的人</li>
+          <li><strong>执行者：</strong>CSCS/CPT（可以执行）</li>
+          <li><strong>结果：</strong>二元结果（是/否）</li>
+          <li><strong>所有"否"：</strong>可安全运动</li>
+          <li><strong>任一"是"：</strong>需医生 clearance</li>
+          <li><strong>频率：</strong>每次新客户咨询时</li>
+          <li><strong>法律地位：</strong>筛查工具，非医学诊断</li>
+          <li><strong>局限性：</strong>不能替代医学评估</li>
+        </ul>
+      </div>
+      <div class="compare-col">
+        <h4>医学许可 (Medical Clearance)</h4>
+        <ul>
+          <li><strong>目的：</strong>确认运动安全性、提供医学指导</li>
+          <li><strong>执行者：</strong>医生/运动医学专家（仅限）</li>
+          <li><strong>结果：</strong>具体运动建议和限制</li>
+          <li><strong>条件：</strong>基于医学检查和评估</li>
+          <li><strong>内容：</strong>可进行的运动类型和强度</li>
+          <li><strong>频率：</strong>按医嘱（通常每年更新）</li>
+          <li><strong>法律地位：</strong>医学文件，具有法律效力</li>
+          <li><strong>重要：</strong>CSCS不能开具——超范围</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试关键区别：</strong>CSCS可以执行PAR-Q筛查（这是筛查，不是诊断），但不能开具医学许可。PAR-Q任一问题回答"是"，必须转介给医生。医学许可只能由医生开具。这是专业范围的核心考点。
+    </div>
+
+    <h2>对比模块：CSCS vs 其他认证的专业范围</h2>
+
+    <div class="compare-grid animate-in">
+      <div class="compare-col">
+        <h4>CSCS认证</h4>
+        <ul>
+          <li><strong>目标人群：</strong>竞技运动员</li>
+          <li><strong>核心能力：</strong>体能训练方案设计与执行</li>
+          <li><strong>学历要求：</strong>学士学位</li>
+          <li><strong>CPR/AED：</strong>必须有效</li>
+          <li><strong>营养指导：</strong>一般性教育（非医学营养治疗）</li>
+          <li><strong>康复训练：</strong>一般性指导（非物理治疗）</li>
+          <li><strong>续证：</strong>6.0 CEUs/3年</li>
+          <li><strong>主要场所：</strong>大学、专业队、训练基地</li>
+        </ul>
+      </div>
+      <div class="compare-col">
+        <h4>CPT认证（私人教练）</h4>
+        <ul>
+          <li><strong>目标人群：</strong>一般健身人群</li>
+          <li><strong>核心能力：</strong>私人训练指导</li>
+          <li><strong>学历要求：</strong>无硬性要求（高中同等学历）</li>
+          <li><strong>CPR/AED：</strong>必须有效</li>
+          <li><strong>营养指导：</strong>一般性教育（非医学营养治疗）</li>
+          <li><strong>康复训练：</strong>不包括（应转介）</li>
+          <li><strong>续证：</strong>2.0 CEUs/2年</li>
+          <li><strong>主要场所：</strong>商业健身房、私人工作室</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试关键区别：</strong>CSCS面向竞技运动员（需要学士学位），CPT面向一般健身客户（无学历硬性要求）。两者都不能进行医学诊断、开具医学许可或提供医学营养治疗。超出范围必须转介。
+    </div>
+
+    <!-- ==================== KEY NUMBERS ==================== -->
+    <h2>关键数字速记表</h2>
+
+    <div class="card animate-in">
+      <h3>考试高频数字</h3>
+      <table>
+        <thead><tr><th>类别</th><th>关键数字</th><th>记忆技巧</th></tr></thead>
+        <tbody>
+          <tr><td>考试权重</td><td>组织管理占12%</td><td>"12%最轻"</td></tr>
+          <tr><td>CSCS续证</td><td>6.0 CEUs/3年</td><td>"6-3"（6学分3年）</td></tr>
+          <tr><td>CEU最低NSCA</td><td>2.4 CEUs</td><td>"2.4"（NSCA认可）</td></tr>
+          <tr><td>续证费用</td><td>$60(会员)/$120(非会员)</td><td>"60-120"</td></tr>
+          <tr><td>EAP演练频率</td><td>至少每年1次</td><td>"一年一练"</td></tr>
+          <tr><td>PAR-Q问题数</td><td>7个问题</td><td>"7问筛查"</td></tr>
+          <tr><td>客户记录保存</td><td>至少5-7年</td><td>"5-7年"</td></tr>
+          <tr><td>SMART</td><td>具体-可衡-可达-相关-限时</td><td>"SMART五维"</td></tr>
+          <tr><td>ACWR安全范围</td><td>0.8-1.3</td><td>"0.8到1.3"</td></tr>
+          <tr><td>CSCS全球持有者</td><td>35,000+</td><td>"3万5千"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== QUIZ ==================== -->
+    <h2>知识检查</h2>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="紧急行动计划(EAP)必须包含四个要素：识别、反应、后续行动和定期演练。考试常考EAP的组成部分，至少每年演练一次。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">紧急行动计划(EAP)必须包含以下哪四个要素？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 预算、人员、设备、保险</button></li>
+        <li><button class="quiz-option" data-value="B">B. 识别、反应、后续行动、定期演练</button></li>
+        <li><button class="quiz-option" data-value="C">C. 计划、执行、检查、改进</button></li>
+        <li><button class="quiz-option" data-value="D">D. 预防、准备、响应、恢复</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="CSCS可以执行PAR-Q筛查，但不能开具医学许可。PAR-Q任一问题回答'是'，必须转介给医生获取医学许可。医学许可只能由医生开具，这是专业范围的核心考点。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">关于PAR-Q筛查和医学许可，以下哪项描述是正确的？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. CSCS可以为客户提供医学许可</button></li>
+        <li><button class="quiz-option" data-value="B">B. PAR-Q所有问题回答"是"才需要转介</button></li>
+        <li><button class="quiz-option" data-value="C">C. CSCS可以执行PAR-Q筛查，但不能开具医学许可</button></li>
+        <li><button class="quiz-option" data-value="D">D. PAR-Q筛查替代医学评估</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="CSCS证书有效期为3年，续证需要6.0 CEUs（继续教育学分），其中至少2.4 CEUs必须来自NSCA认可的课程。会员续证费$60，非会员$120。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">CSCS证书续证的正确要求是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 3年有效期，6.0 CEUs，其中2.4必须来自NSCA</button></li>
+        <li><button class="quiz-option" data-value="B">B. 2年有效期，3.0 CEUs，全部来自NSCA</button></li>
+        <li><button class="quiz-option" data-value="C">C. 5年有效期，无继续教育要求</button></li>
+        <li><button class="quiz-option" data-value="D">D. 终身有效，无需续证</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="CSCS持有者不能提供医学诊断、开具医学许可、进行物理治疗或提供医学营养治疗。这些行为都超出了CSCS的专业范围，必须转介给相应的医疗专业人员。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">以下哪项行为超出了CSCS的专业范围？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 为运动员设计力量训练方案</button></li>
+        <li><button class="quiz-option" data-value="B">B. 进行体能测试和评估</button></li>
+        <li><button class="quiz-option" data-value="C">C. 提供一般性运动营养教育</button></li>
+        <li><button class="quiz-option" data-value="D">D. 为糖尿病患者提供医学营养治疗</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="SMART目标的五个维度是：Specific（具体）、Measurable（可衡量）、Achievable（可实现）、Relevant（相关）、Time-bound（有时限）。考试经常考察SMART原则的含义。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">SMART目标设定中的"T"代表什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Technical（技术性）</button></li>
+        <li><button class="quiz-option" data-value="B">B. Time-bound（有时限）</button></li>
+        <li><button class="quiz-option" data-value="C">C. Total（总量）</button></li>
+        <li><button class="quiz-option" data-value="D">D. Training（训练）</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="免责条款(Waiver)是客户自愿承担风险的声明，但它不能免除疏忽责任。如果教练因疏忽导致伤害，免责条款在法律上可能无效。这是法律考量的重要考点。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">关于免责声明(Waiver)，以下哪项描述是正确的？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 免责声明可以完全免除教练的法律责任</button></li>
+        <li><button class="quiz-option" data-value="B">B. 免责声明不需要客户签名</button></li>
+        <li><button class="quiz-option" data-value="C">C. 免责声明不能免除疏忽责任</button></li>
+        <li><button class="quiz-option" data-value="D">D. 免责声明是可选的，不是必须的</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="紧急行动计划(EAP)必须包含设施的具体地址和联系电话，以便急救人员能快速定位设施位置。同时，EAP应张贴在设施显眼位置，所有员工必须接受培训。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">紧急行动计划(EAP)必须包含以下哪项信息？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 设施的具体地址和联系电话</button></li>
+        <li><button class="quiz-option" data-value="B">B. 所有客户的健康信息</button></li>
+        <li><button class="quiz-option" data-value="C">C. 详细的财务预算</button></li>
+        <li><button class="quiz-option" data-value="D">D. 完整的员工培训手册</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="CSCS和CPT认证持有者都不能进行医学诊断、开具医学许可或提供医学营养治疗。这些都是医疗专业人员（医生、注册营养师等）的职责，超出体能训练师的专业范围。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">CSCS持有者在以下哪种情况下必须转介客户给医疗专业人员？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 客户想要增加力量</button></li>
+        <li><button class="quiz-option" data-value="B">B. 客户想了解运动营养基础知识</button></li>
+        <li><button class="quiz-option" data-value="C">C. 客户想提高柔韧性</button></li>
+        <li><button class="quiz-option" data-value="D">D. PAR-Q筛查任一问题回答"是"</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== RELATED KNOWLEDGE ==================== -->
+    <h2>相关知识</h2>
+
+    <div class="card animate-in">
+      <h3>相关课程链接</h3>
+      <ul>
+        <li><a href="0001-cscs-overview.html">CSCS考试总览</a> — 考试结构、报考条件、四大领域权重</li>
+        <li><a href="0007-testing-evaluation.html">体能测试与评估</a> — 体能测试方法和评估标准</li>
+        <li><a href="0009-special-populations.html">特殊人群训练</a> — 青少年、老年人、特殊人群的运动处方</li>
+        <li><a href="0006-sport-psychology.html">运动心理学</a> — 目标设定、动机理论、沟通技巧</li>
+        <li><a href="0005-nutrition.html">运动营养</a> — 营养教育的范围和限制</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>延伸阅读与考试重点</h3>
+      <ul>
+        <li><strong>NSCA's Essentials of Strength Training and Conditioning（第4版）</strong> — 组织与管理章节</li>
+        <li><strong>NSCA道德规范</strong> — 专业行为标准和伦理要求</li>
+        <li><strong>考试高频考点：</strong>EAP四要素、PAR-Q筛查流程、专业范围界定、CSCS续证要求、SMART原则</li>
+        <li><strong>考试陷阱：</strong>混淆CSCS和CPT的专业范围；忘记免责条款不能免除疏忽责任；不了解CEU的最低要求</li>
+      </ul>
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试策略总结：</strong>组织管理题目以识记为主，记住关键数字（6.0 CEUs、2.4 NSCA认可、12%权重、每年1次EAP演练）和关键流程（PAR-Q筛查→转介→医学许可→运动）。专业范围是最高频考点——CSCS不能做的事必须转介，这是得分关键。
+    </div>
+
+    <div class="lesson-nav">
+      <a href="0012-cardiovascular-disease.html">← 上一课：心血管疾病运动处方</a>
+      <a href="../index.html">返回首页</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>

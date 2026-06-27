@@ -1,0 +1,586 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>训练方案设计 — CSCS备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 训练方案设计 — CSCS备考指南">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">`n  <link rel="stylesheet" href="../assets/components.css">`n  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .variable-table td:first-child { font-weight: 600; color: var(--accent); white-space: nowrap; }
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .phase-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      text-align: center;
+    }
+    .phase-item .phase-name { font-weight: 700; color: var(--accent); font-size: 0.9rem; }
+    .phase-item .phase-detail { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 600px) { .comparison-grid { grid-template-columns: 1fr; } }
+    .comparison-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+    }
+    .comparison-card h4 { margin-top: 0; color: var(--accent); }
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .goal-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .goal-card h4 { margin-top: 0; color: var(--accent); }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 02 / 10</span>
+    <h1>训练方案设计</h1>
+    <p class="subtitle">训练变量、周期化原则、不同训练目标的方案设计</p>
+  </div>
+
+  <div class="container">
+    <div class="card card-accent animate-in">
+      <h3>核心理念</h3>
+      <p>训练方案设计不是随机安排训练内容——它是将科学原理转化为结构化计划的系统过程。CSCS考试要求你理解<strong>为什么</strong>这样设计，而不仅仅是<strong>怎么</strong>设计。</p>
+      <p>一个好的训练方案必须回答三个问题：(1) 练什么？(2) 怎么练？(3) 什么时候练多少？</p>
+    </div>
+
+    <h2>训练变量 (Training Variables)</h2>
+    <p>所有训练方案都由以下变量构成。掌握每个变量的含义和调整方式是设计训练方案的基础。</p>
+
+    <table class="variable-table animate-in">
+      <thead>
+        <tr>
+          <th>变量</th>
+          <th>定义</th>
+          <th>范围</th>
+          <th>调整意义</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>频率 (Frequency)</td>
+          <td>每周训练次数</td>
+          <td>2-6次/周</td>
+          <td>越高量越大，需配合恢复。初学者2-3次，高级4-6次</td>
+        </tr>
+        <tr>
+          <td>强度 (Intensity)</td>
+          <td>训练负荷的相对大小</td>
+          <td>%1RM, RPE, 速度</td>
+          <td>决定适应类型。强度↑=力量/爆发力，强度↓=耐力/恢复</td>
+        </tr>
+        <tr>
+          <td>量 (Volume)</td>
+          <td>总训练量 = 组数 × 次数 × 负荷<br>或 = 组数 × 次数（高次时）</td>
+          <td>变化大</td>
+          <td>量是驱动适应的主要刺激。量↑=肌肥大，量↓=力量/爆发力</td>
+        </tr>
+        <tr>
+          <td>动作选择 (Exercise Selection)</td>
+          <td>训练动作的类型和顺序</td>
+          <td>多关节/单关节</td>
+          <td>多关节动作优先。复合>孤立，自由重量>器械</td>
+        </tr>
+        <tr>
+          <td>动作速度 (Velocity)</td>
+          <td>向心/离心阶段的移动速度</td>
+          <td>慢速→爆发</td>
+          <td>影响肌肉激活和发展类型。爆发力训练要求最快速度</td>
+        </tr>
+        <tr>
+          <td>休息时间 (Rest Interval)</td>
+          <td>组间和动作间休息时间</td>
+          <td>30s-5min</td>
+          <td>影响恢复和代谢环境</td>
+        </tr>
+        <tr>
+          <td>动作顺序 (Exercise Order)</td>
+          <td>动作在训练课中的先后顺序</td>
+          <td>先复合后孤立</td>
+          <td>先做最需要力量和协调的动作（在疲劳前）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>不同训练目标的变量设置</h2>
+    <p>这是考试的核心考点。不同训练目标需要不同的变量组合：</p>
+
+    <div class="goal-grid animate-in">
+      <div class="goal-card">
+        <h4>💪 最大力量 (Maximal Strength)</h4>
+        <table>
+          <tr><td>强度</td><td>≥85% 1RM (1-6RM)</td></tr>
+          <tr><td>量</td><td>低 (2-6组)</td></tr>
+          <tr><td>次数</td><td>1-6次/组</td></tr>
+          <tr><td>休息</td><td>3-5分钟</td></tr>
+          <tr><td>频率</td><td>3-5次/周</td></tr>
+        </table>
+      </div>
+      <div class="goal-card">
+        <h4>⚡ 爆发力 (Power)</h4>
+        <table>
+          <tr><td>强度</td><td>30-60% 1RM (速度主导)</td></tr>
+          <tr><td>量</td><td>低 (3-5组)</td></tr>
+          <tr><td>次数</td><td>1-5次/组</td></tr>
+          <tr><td>休息</td><td>3-5分钟</td></tr>
+          <tr><td>速度</td><td>最快速度！</td></tr>
+        </table>
+      </div>
+      <div class="goal-card">
+        <h4>🏋️ 肌肥大 (Hypertrophy)</h4>
+        <table>
+          <tr><td>强度</td><td>67-85% 1RM (6-12RM)</td></tr>
+          <tr><td>量</td><td>高 (3-6组)</td></tr>
+          <tr><td>次数</td><td>6-12次/组</td></tr>
+          <tr><td>休息</td><td>30-90秒</td></tr>
+          <tr><td>时间张力</td><td>中-高</td></tr>
+        </table>
+      </div>
+      <div class="goal-card">
+        <h4>🏃 肌耐力 (Muscular Endurance)</h4>
+        <table>
+          <tr><td>强度</td><td>≤67% 1RM (≥12RM)</td></tr>
+          <tr><td>量</td><td>高 (2-3组)</td></tr>
+          <tr><td>次数</td><td>≥12次/组</td></tr>
+          <tr><td>休息</td><td>≤30秒</td></tr>
+          <tr><td>频率</td><td>2-3次/周</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      考试必记表格——不同训练目标的变量设置：
+      <br><strong>最大力量：</strong>1-6RM, 3-5min休息
+      <br><strong>爆发力：</strong>30-60% 1RM, 1-5次, 3-5min休息, 最快速度
+      <br><strong>肌肥大：</strong>6-12RM, 30-90秒休息
+      <br><strong>肌耐力：</strong>≥12RM, ≤30秒休息
+    </div>
+
+    <h2>训练原则详解</h2>
+    <div class="card card-success animate-in">
+      <h3>超负荷原则 (Overload)</h3>
+      <p>训练刺激必须<strong>超过</strong>身体已适应的水平，才能驱动进一步适应。没有超负荷=没有进步。</p>
+      <p><strong>实现方式：</strong>增加负荷、增加组数/次数、缩短休息时间、增加训练频率、增加动作复杂度。</p>
+      <p><strong>注意：</strong>超负荷必须是渐进的（Progressive Overload），突然大幅增加会导致过度训练和损伤。</p>
+    </div>
+
+    <div class="card card-success animate-in">
+      <h3>特异性原则 (SAID)</h3>
+      <p>Specific Adaptation to Imposed Demands。身体对训练刺激产生<strong>特定</strong>适应——跑得越多越擅长跑，举得越重越擅长举。</p>
+      <p><strong>应用：</strong>训练动作应模仿运动专项动作模式。篮球运动员练跳跃而非长跑，马拉松运动员练有氧而非最大力量。</p>
+    </div>
+
+    <div class="card card-success animate-in">
+      <h3>个体差异原则 (Individual Differences)</h3>
+      <p>遗传、训练史、恢复能力、年龄、性别都会影响训练反应。<strong>没有万能方案</strong>——必须个性化。</p>
+      <p><strong>影响因素：</strong>基因（约50%的训练反应差异）、训练史（新手进步快，老手进步慢）、恢复能力、生活压力、睡眠质量。</p>
+    </div>
+
+    <div class="card card-success animate-in">
+      <h3>逆转原则 (Reversibility)</h3>
+      <p>停止训练后，适应会<strong>逐渐消退</strong>。消退速度因适应类型而异：</p>
+      <ul>
+        <li><strong>有氧能力：</strong>消退最快，2-4周明显下降（VO2max下降约7%）</li>
+        <li><strong>肌肉耐力：</strong>2-4周开始下降</li>
+        <li><strong>肌肥大：</strong>4-8周开始消退</li>
+        <li><strong>最大力量：</strong>消退最慢，但仍会下降（神经适应保留较久）</li>
+      </ul>
+    </div>
+
+    <div class="card card-success animate-in">
+      <h3>可逆性原则 vs 恢复能力</h3>
+      <p>逆转原则的反面是<strong>恢复能力</strong>——之前训练过的人重新训练时，恢复速度比初次训练快得多（肌肉记忆效应）。这意味着即使中断训练，重新建立适应也比初次更快。</p>
+    </div>
+
+    <h2>周期化训练 (Periodization)</h2>
+    <p>周期化是将训练计划系统地划分为不同阶段，以<strong>优化表现</strong>并<strong>避免过度训练</strong>。核心思想：没有永远的上升——必须有计划地引入变化。</p>
+
+    <div class="key-concept animate-in">
+      <h3>周期层次</h3>
+      <div class="phase-grid">
+        <div class="phase-item">
+          <div class="phase-name">宏观周期</div>
+          <div class="phase-detail">3-12个月<br>完整赛季/年度计划<br>包含所有中观周期</div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-name">中观周期</div>
+          <div class="phase-detail">4-6周<br>特定训练目标<br>如：力量期、爆发力期</div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-name">微观周期</div>
+          <div class="phase-detail">1-7天<br>具体训练安排<br>如：周一推/周三拉</div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-name">训练课</div>
+          <div class="phase-detail">单次训练<br>热身→训练→整理<br>最微观的单位</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>周期化模型详解</h3>
+    <div class="comparison-grid animate-in">
+      <div class="comparison-card">
+        <h4>线性周期化 (Linear)</h4>
+        <p><strong>特点：</strong>强度逐渐↑，训练量逐渐↓</p>
+        <p><strong>适用：</strong>初学者、赛季明确的运动员</p>
+        <p><strong>优势：</strong>简单易行，进步可预测</p>
+        <p><strong>劣势：</strong>可能丢失已发展素质</p>
+        <p><strong>典型12周方案：</strong></p>
+        <ul>
+          <li>第1-4周：肌耐力期（15RM, 3×15）</li>
+          <li>第5-8周：肌肥大期（10RM, 4×10）</li>
+          <li>第9-11周：力量期（6RM, 5×5）</li>
+          <li>第12周：减载/测试</li>
+        </ul>
+      </div>
+      <div class="comparison-card">
+        <h4>非线性周期化 (Nonlinear/Undulating)</h4>
+        <p><strong>特点：</strong>短周期内交替不同强度</p>
+        <p><strong>适用：</strong>有经验的运动员、多项运动</p>
+        <p><strong>优势：</strong>提供多样刺激，避免适应停滞</p>
+        <p><strong>劣势：</strong>方案设计更复杂</p>
+        <p><strong>典型周波动方案：</strong></p>
+        <ul>
+          <li>周一：力量日（5×3 @ 85%）</li>
+          <li>周三：肌肥大日（4×8 @ 72%）</li>
+          <li>周五：爆发力日（5×2 @ 60% 快速）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="comparison-grid animate-in">
+      <div class="comparison-card">
+        <h4>反向周期化 (Reverse)</h4>
+        <p><strong>特点：</strong>先高量低强度，逐步过渡到低量高强度（与线性相反的起点）</p>
+        <p><strong>适用：</strong>耐力运动员、赛季较长</p>
+        <p><strong>示例：</strong></p>
+        <ul>
+          <li>先做大量有氧基础训练</li>
+          <li>逐渐增加高强度间歇</li>
+          <li>赛前达到峰值</li>
+        </ul>
+      </div>
+      <div class="comparison-card">
+        <h4>板块周期化 (Block)</h4>
+        <p><strong>特点：</strong>每个中观周期集中发展1-2个素质</p>
+        <p><strong>适用：</strong>高水平运动员、需要同时发展多种素质</p>
+        <p><strong>三板块模型：</strong></p>
+        <ul>
+          <li>板块1：积累期（高量，发展肌肥大/耐力）</li>
+          <li>板块2：转化期（中量，发展力量）</li>
+          <li>板块3：实现期（低量，发展爆发力/速度）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      考试重点对比：
+      <br>• <strong>线性周期化</strong> → 初学者（简单、有效、进步可预测）
+      <br>• <strong>非线性周期化</strong> → 有经验的运动员（多样刺激、避免停滞）
+      <br>• <strong>反向周期化</strong> → 耐力运动员（先建有氧基础，再加速度）
+      <br>• <strong>板块周期化</strong> → 高水平运动员（集中发展、避免干扰）
+    </div>
+
+    <h2>运动员训练阶段详解</h2>
+    <div class="phase-grid animate-in">
+      <div class="phase-item">
+        <div class="phase-name">一般准备期 (GPP)</div>
+        <div class="phase-detail">4-8周<br>高训练量，低强度<br>建立体能基础<br>全面发展</div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-name">专项准备期 (SPP)</div>
+        <div class="phase-detail">4-8周<br>中等训练量，中高强度<br>向专项过渡<br>发展专项力量</div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-name">赛前期</div>
+        <div class="phase-detail">2-4周<br>降低训练量，保持/增加强度<br>达到竞技状态峰值<br>减载(Taper)</div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-name">竞赛期</div>
+        <div class="phase-detail">赛季中<br>维持体能，关注比赛<br>降低训练量<br>赛间恢复</div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-name">过渡期</div>
+        <div class="phase-detail">1-4周<br>积极恢复<br>心理休息<br>伤病康复</div>
+      </div>
+    </div>
+
+    <h2>热身与整理活动</h2>
+    <div class="card animate-in">
+      <h3>热身 (Warm-up)</h3>
+      <p><strong>目的：</strong>提高核心体温、增加肌肉血流量、激活神经系统、预防损伤。</p>
+      <p><strong>一般热身（5-10分钟）：</strong>慢跑、跳绳、动态拉伸</p>
+      <p><strong>专项热身（5-10分钟）：</strong>训练动作的轻负荷版本、增强式训练激活</p>
+      <p><strong>关键原则：</strong></p>
+      <ul>
+        <li>动态拉伸优于静态拉伸（训练前）</li>
+        <li>热身强度应逐渐增加</li>
+        <li>热身应包含运动专项动作模式</li>
+        <li>冷肌肉做静态拉伸会降低力量输出</li>
+      </ul>
+    </div>
+
+    <div class="card animate-in">
+      <h3>整理活动 (Cool-down)</h3>
+      <p><strong>目的：</strong>促进恢复、减少肌肉酸痛、恢复正常心率和血压。</p>
+      <p><strong>内容：</strong></p>
+      <ul>
+        <li>5-10分钟低强度有氧（慢跑、步行）</li>
+        <li>静态拉伸（每个肌肉群保持15-30秒）</li>
+        <li>泡沫轴放松（可选）</li>
+      </ul>
+      <p><strong>训练后静态拉伸的好处：</strong>改善柔韧性、促进放松、不降低力量（与训练前不同）。</p>
+    </div>
+
+    <div class="exam-tip animate-in">
+      训练前做<strong>动态拉伸</strong>，训练后做<strong>静态拉伸</strong>——这是考试必考点。训练前静态拉伸会暂时降低力量和爆发力输出（约5-7%）。
+    </div>
+
+    <h2>知识检查</h2>
+    <div class="quiz-widget" data-correct="B" data-explanation="非线性周期化在较短周期内（如每周）交替不同训练强度，提供更多样化的刺激。适合有经验的运动员。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">非线性周期化的主要特点是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 训练量和强度同时线性增加</button></li>
+        <li><button class="quiz-option" data-value="B">B. 在短周期内交替不同训练强度</button></li>
+        <li><button class="quiz-option" data-value="C">C. 只在竞赛期使用</button></li>
+        <li><button class="quiz-option" data-value="D">D. 训练量始终不变，只调整强度</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="爆发力训练需要完全恢复ATP-CP系统（3-5分钟），以保证每次动作都能以最大速度完成。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">爆发力训练的组间休息时间通常建议为？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 30-60秒</button></li>
+        <li><button class="quiz-option" data-value="B">B. 60-90秒</button></li>
+        <li><button class="quiz-option" data-value="C">C. 90-120秒</button></li>
+        <li><button class="quiz-option" data-value="D">D. 3-5分钟</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="肌肥大训练的最佳次数范围是6-12RM，休息30-90秒。这个范围提供最佳的机械张力和代谢压力组合。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">肌肥大训练的最佳重复次数范围是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 6-12次/组</button></li>
+        <li><button class="quiz-option" data-value="B">B. 1-5次/组</button></li>
+        <li><button class="quiz-option" data-value="C">C. 15-20次/组</button></li>
+        <li><button class="quiz-option" data-value="D">D. 20-30次/组</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="训练前应做动态拉伸，训练后做静态拉伸。训练前静态拉伸会暂时降低力量和爆发力输出约5-7%。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">关于拉伸的正确做法是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 训练前做静态拉伸</button></li>
+        <li><button class="quiz-option" data-value="B">B. 训练后做动态拉伸</button></li>
+        <li><button class="quiz-option" data-value="C">C. 训练前做动态拉伸，训练后做静态拉伸</button></li>
+        <li><button class="quiz-option" data-value="D">D. 只需要训练后拉伸</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="有氧能力消退最快（2-4周明显下降），最大力量消退最慢（神经适应保留较久）。肌肥大约4-8周开始消退。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">以下哪种训练适应消退最快？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 最大力量</button></li>
+        <li><button class="quiz-option" data-value="B">B. 有氧能力</button></li>
+        <li><button class="quiz-option" data-value="C">C. 肌肥大</button></li>
+        <li><button class="quiz-option" data-value="D">D. 神经适应</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== 对比模块 ==================== -->
+    <div class="compare-section animate-in">
+      <div class="compare-title">
+        <span class="icon">⚖️</span> 易混淆概念对比
+      </div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>线性周期化</th>
+            <th>非线性周期化</th>
+            <th>板块周期化</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>变化节奏</strong></td>
+            <td>数周-数月逐渐变化</td>
+            <td>每周甚至每次训练变化</td>
+            <td>每个板块集中2-6周</td>
+          </tr>
+          <tr>
+            <td><strong>训练量/强度</strong></td>
+            <td>量↓ 强度↑</td>
+            <td>每天交替</td>
+            <td>板块内相对固定</td>
+          </tr>
+          <tr>
+            <td><strong>适用人群</strong></td>
+            <td>初学者、赛季明确</td>
+            <td>有经验者、多项运动</td>
+            <td>高水平运动员</td>
+          </tr>
+          <tr>
+            <td><strong>考试重点</strong></td>
+            <td>最简单的周期模型</td>
+            <td>波动式 = Undulating</td>
+            <td>积累→转化→实现</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== 记忆技巧 ==================== -->
+    <div class="memory-section animate-in">
+      <div class="compare-title">
+        <span class="icon">🧠</span> 记忆技巧
+      </div>
+      <div class="memory-grid">
+        <div class="memory-card">
+          <div class="memory-icon">📊</div>
+          <div class="memory-title">周期化记忆口诀</div>
+          <div class="memory-content">
+            <span class="mnemonic">线性"先肥后壮"</span><br>
+            先肌耐力(15RM) → 肌肥大(10RM) → 最大力量(5RM)<br>
+            <strong>联想：</strong>就像盖房子，先打地基（耐力），再建框架（肥大），最后装修（力量）
+          </div>
+        </div>
+        <div class="memory-card">
+          <div class="memory-icon">🔄</div>
+          <div class="memory-title">非线性 = "每天不同"</span></div>
+          <div class="memory-content">
+            <span class="mnemonic">非线性 = 波动 = Undulating</span><br>
+            周一力量、周三肌肥大、周五爆发力<br>
+            <strong>联想：</strong>像心电图一样上下波动
+          </div>
+        </div>
+        <div class="memory-card">
+          <div class="memory-icon">🧱</div>
+          <div class="memory-title">板块周期 = "三步走"</div>
+          <div class="memory-content">
+            <span class="mnemonic">积转实 = 积累→转化→实现</span><br>
+            先堆量(肌肥大) → 再提质(力量) → 最后爆发(速度)<br>
+            <strong>联想：</strong>像运动员备战奥运，分阶段冲刺
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 案例分析 ==================== -->
+    <div class="case-study animate-in">
+      <div class="case-study-header">
+        <span class="icon">📋</span> 案例分析
+      </div>
+      <div class="case-study-body">
+        <div class="case-study-scenario">
+          <div class="label">场景</div>
+          <p>一名大学篮球运动员，赛季从11月到3月。他希望在赛季前提高力量和爆发力，赛季中保持体能。你会选择哪种周期化模型？为什么？</p>
+        </div>
+        <div class="case-study-questions">
+          <div class="question-label">思考问题：</div>
+          <ol>
+            <li>线性周期化是否适合这个运动员？为什么？</li>
+            <li>非线性周期化有什么优势？</li>
+            <li>赛季中如何安排训练？</li>
+          </ol>
+        </div>
+        <button class="case-study-toggle" onclick="this.nextElementSibling.classList.toggle('show')">查看分析 →</button>
+        <div class="case-study-analysis">
+          <h4>参考分析</h4>
+          <p><strong>推荐方案：非线性周期化</strong></p>
+          <p><strong>原因：</strong></p>
+          <ul>
+            <li>篮球需要同时发展力量、爆发力和耐力，非线性周期可以在一周内提供多种刺激</li>
+            <li>赛季长达5个月，线性周期可能导致某些素质消退</li>
+            <li>非线性周期更容易调整，适应赛季中的比赛安排</li>
+          </ul>
+          <p><strong>赛季中安排：</strong>每周3次训练，每次针对不同素质，比赛日减量训练。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 关联知识 ==================== -->
+    <div class="related-section animate-in">
+      <h3>🔗 关联知识</h3>
+      <div class="related-grid">
+        <a href="0003-resistance-training.html" class="related-card">
+          <div class="related-icon">🏋️</div>
+          <div class="related-info">
+            <div class="related-type">下一课</div>
+            <div class="related-title">力量训练技术</div>
+            <div class="related-reason">训练变量的具体应用：动作选择、负荷确定</div>
+          </div>
+        </a>
+        <a href="0005-nutrition.html" class="related-card">
+          <div class="related-icon">🍎</div>
+          <div class="related-info">
+            <div class="related-type">营养关联</div>
+            <div class="related-title">运动营养与补剂</div>
+            <div class="related-reason">训练方案决定营养需求：高容量→高碳水</div>
+          </div>
+        </a>
+        <a href="0009-special-populations.html" class="related-card">
+          <div class="related-icon">👥</div>
+          <div class="related-info">
+            <div class="related-type">特殊人群</div>
+            <div class="related-title">特殊人群与专项</div>
+            <div class="related-reason">不同人群需要不同的周期化策略</div>
+          </div>
+        </a>
+        <a href="../reference/quick-reference.html" class="related-card">
+          <div class="related-icon">📋</div>
+          <div class="related-info">
+            <div class="related-type">速查</div>
+            <div class="related-title">核心公式速查表</div>
+            <div class="related-reason">训练变量速查：RM、组数、休息时间</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="0001-cscs-overview.html">← 上一课</a>
+      <a href="0003-resistance-training.html">下一课 →</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
+
+

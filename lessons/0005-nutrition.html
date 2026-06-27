@@ -1,0 +1,545 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运动营养与补剂 — CSCS备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 运动营养与补剂 — CSCS备考指南">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">`n  <link rel="stylesheet" href="../assets/components.css">`n  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .macro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 700px) { .macro-grid { grid-template-columns: 1fr; } }
+    .macro-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .macro-card:hover { border-color: var(--accent); }
+    .macro-card .cal { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+    .macro-card h4 { margin: 0.5rem 0; }
+    .macro-card .detail { font-size: 0.85rem; color: var(--text-muted); text-align: left; margin-top: 0.75rem; }
+    .timing-table td:first-child { font-weight: 600; white-space: nowrap; }
+    .supplement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .supp-item {
+      background: var(--bg-alt);
+      border-radius: var(--radius-xs);
+      padding: 1rem;
+      font-size: 0.85rem;
+    }
+    .supp-item .grade {
+      display: inline-block;
+      padding: 0.1em 0.4em;
+      border-radius: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-left: 0.25rem;
+    }
+    .grade-a { background: var(--success-light); color: #065f46; }
+    .grade-b { background: #dbeafe; color: #1e40af; }
+    .grade-c { background: var(--warning-light); color: #92400e; }
+    .grade-d { background: var(--danger-light); color: #991b1b; }
+    .vitamin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .vit-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+    }
+    .vit-item strong { color: var(--accent); }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 05 / 10</span>
+    <h1>运动营养与补剂</h1>
+    <p class="subtitle">宏量营养素、微量营养素、营养时机、水分补充、运动补剂评估</p>
+  </div>
+
+  <div class="container">
+    <div class="card card-accent animate-in">
+      <h3>营养是训练的基础</h3>
+      <p>无论训练方案多么完美，如果营养跟不上，适应就不会发生。CSCS要求你理解<strong>营养如何影响训练适应</strong>，并能为运动员提供基于证据的营养建议。</p>
+    </div>
+
+    <h2>一、三大宏量营养素</h2>
+    <div class="macro-grid animate-in">
+      <div class="macro-card">
+        <div class="cal">4 kcal/g</div>
+        <h4>碳水化合物 (Carbohydrates)</h4>
+        <div class="detail">
+          <ul>
+            <li>运动的<strong>首要燃料</strong>（特别是高强度运动）</li>
+            <li>储存形式：肌糖原（~400g）+ 肝糖原（~100g）</li>
+            <li><strong>推荐量：</strong>3-10 g/kg/天（取决于运动量）</li>
+            <li>简单碳水：快速吸收，适合运动中/后</li>
+            <li>复合碳水：持续供能，适合日常饮食</li>
+            <li>血糖指数 (GI)：低GI食物适合日常，高GI适合运动后</li>
+          </ul>
+        </div>
+      </div>
+      <div class="macro-card">
+        <div class="cal">4 kcal/g</div>
+        <h4>蛋白质 (Protein)</h4>
+        <div class="detail">
+          <ul>
+            <li>肌肉修复和生长的<strong>建筑材料</strong></li>
+            <li><strong>推荐量：</strong></li>
+            <li>力量运动员：1.6-2.0 g/kg/天</li>
+            <li>耐力运动员：1.2-1.4 g/kg/天</li>
+            <li>青少年运动员：1.2-1.8 g/kg/天</li>
+            <li>亮氨酸 (Leucine) 是肌肉蛋白合成的关键信号（阈值约2-3g/餐）</li>
+            <li>分散摄入（每3-4小时20-40g）优于集中摄入</li>
+            <li>训练后30-60分钟摄入20-40g蛋白质效果最佳</li>
+          </ul>
+        </div>
+      </div>
+      <div class="macro-card">
+        <div class="cal">9 kcal/g</div>
+        <h4>脂肪 (Fat)</h4>
+        <div class="detail">
+          <ul>
+            <li>激素合成（睾酮、雌激素）、细胞膜结构</li>
+            <li><strong>推荐量：</strong>20-35% 总热量</li>
+            <li><strong>最低限度：</strong>不能低于20%（影响激素水平）</li>
+            <li>不饱和脂肪：橄榄油、坚果、鱼类（抗炎）</li>
+            <li>饱和脂肪：适量（影响心血管健康）</li>
+            <li>Omega-3：减少运动后炎症反应</li>
+            <li>低强度长时间运动的主要燃料（脂肪氧化）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      考试必记蛋白质推荐量：
+      <br>• <strong>力量运动员：</strong>1.6-2.0 g/kg/天
+      <br>• <strong>耐力运动员：</strong>1.2-1.4 g/kg/天
+      <br>• <strong>青少年运动员：</strong>1.2-1.8 g/kg/天
+      <br>• <strong>普通成人：</strong>0.8 g/kg/天（RDA）
+      <br>注意：过量蛋白质（>2.5g/kg）不会带来额外益处，且可能增加肾脏负担。
+    </div>
+
+    <h2>二、碳水化合物补充策略</h2>
+    <div class="card animate-in">
+      <h3>糖原负荷法 (Carbohydrate Loading)</h3>
+      <p>用于耐力运动前的碳水化合物超量恢复策略：</p>
+      <ul>
+        <li><strong>经典方法（7天）：</strong>先耗竭（低糖饮食+训练）→ 再超量恢复（高糖饮食+减量训练）</li>
+        <li><strong>改良方法（3天）：</strong>逐渐增加碳水化合物至8-10g/kg，同时减少训练量</li>
+        <li><strong>效果：</strong>肌糖原储存可增加到正常的150-200%</li>
+        <li><strong>适用：</strong>持续超过90分钟的耐力运动</li>
+      </ul>
+    </div>
+
+    <h2>三、营养时机详解</h2>
+    <table class="timing-table animate-in">
+      <thead>
+        <tr><th>时间点</th><th>建议</th><th>原理</th><th>具体食物</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>训练前 (2-3h)</td>
+          <td>碳水化合物 + 少量蛋白质 + 低脂肪</td>
+          <td>补充肝糖原，提供能量</td>
+          <td>米饭+鸡胸肉、面食+牛肉</td>
+        </tr>
+        <tr>
+          <td>训练前 (30-60min)</td>
+          <td>简单碳水化合物</td>
+          <td>维持血糖，防止低血糖</td>
+          <td>香蕉、运动饮料、能量棒</td>
+        </tr>
+        <tr>
+          <td>训练中 (<60min)</td>
+          <td>水即可</td>
+          <td>短时间运动不需要额外能量</td>
+          <td>水</td>
+        </tr>
+        <tr>
+          <td>训练中 (>60min)</td>
+          <td>30-60g/h 碳水化合物</td>
+          <td>维持血糖，节省糖原</td>
+          <td>运动饮料、能量胶、香蕉</td>
+        </tr>
+        <tr>
+          <td>训练后 (30-60min)</td>
+          <td>碳水化合物 + 蛋白质 (3:1-4:1)</td>
+          <td>促进糖原恢复和肌肉修复</td>
+          <td>巧克力牛奶、蛋白粉+香蕉</td>
+        </tr>
+        <tr>
+          <td>睡前</td>
+          <td>缓释蛋白质 (酪蛋白)</td>
+          <td>夜间持续提供氨基酸</td>
+          <td>希腊酸奶、酪蛋白粉</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="exam-tip animate-in">
+      <strong>训练后营养窗口：</strong>虽然"30分钟黄金窗口"的概念被过度强调，但训练后尽快补充营养确实有利于恢复。碳水化合物与蛋白质的比例建议为<strong>3:1到4:1</strong>。
+    </div>
+
+    <h2>四、水分与电解质</h2>
+    <div class="card card-success animate-in">
+      <h3>水合策略详解</h3>
+      <ul>
+        <li><strong>运动前2-4小时：</strong>5-7 mL/kg 体重（70kg运动员≈350-490mL）</li>
+        <li><strong>运动前15-20分钟：</strong>200-300mL</li>
+        <li><strong>运动中：</strong>150-350 mL 每15-20分钟（根据出汗率调整）</li>
+        <li><strong>运动后：</strong>补充流失量的150%（汗液重量差）</li>
+        <li><strong>出汗率估算：</strong>运动前后体重差 ÷ 运动时间</li>
+      </ul>
+    </div>
+
+    <div class="card card-danger animate-in">
+      <h3>过度水合 (Hyponatremia) — 高频考点</h3>
+      <p><strong>定义：</strong>长时间运动中<strong>只喝水不补电解质</strong>导致血钠过低（<135 mmol/L）。</p>
+      <p><strong>症状：</strong>恶心、头痛、意识模糊、抽搐、严重时危及生命</p>
+      <p><strong>高风险人群：</strong>马拉松运动员、铁人三项运动员、出汗率低的运动员</p>
+      <p><strong>预防：</strong></p>
+      <ul>
+        <li>长时间运动（>1小时）补充含钠饮料</li>
+        <li>根据出汗率个性化补液方案</li>
+        <li>不要"过度补水"</li>
+        <li>尿液颜色监测（浅黄色=正常）</li>
+      </ul>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>电解质补充</h3>
+      <p><strong>钠：</strong>最重要的运动电解质。长时间运动（>1小时）需要补充含钠饮料（约0.5-0.7g/L钠）。</p>
+      <p><strong>钾：</strong>维持细胞内外液平衡。通过正常饮食即可满足。</p>
+      <p><strong>镁：</strong>参与300+酶反应。运动可能增加镁流失。</p>
+    </div>
+
+    <h2>五、微量营养素</h2>
+    <div class="vitamin-grid animate-in">
+      <div class="vit-item"><strong>铁 (Iron)</strong> — 运输氧气（血红蛋白）。女性运动员和耐力运动员风险高。缺乏导致贫血、疲劳。</div>
+      <div class="vit-item"><strong>钙 (Calcium)</strong> — 骨骼健康、肌肉收缩。推荐1000-1300mg/天。缺乏增加应力性骨折风险。</div>
+      <div class="vit-item"><strong>维生素D</strong> — 骨骼健康、免疫功能。推荐600-1000 IU/天。缺乏影响肌肉功能和免疫。</div>
+      <div class="vit-item"><strong>B族维生素</strong> — 能量代谢。素食运动员需注意B12补充。</div>
+      <div class="vit-item"><strong>锌</strong> — 免疫功能、蛋白质合成。大量出汗可能增加锌流失。</div>
+      <div class="vit-item"><strong>抗氧化剂(VC, VE)</strong> — 减少氧化应激。但过量抗氧化剂可能干扰训练适应。</div>
+    </div>
+
+    <h2>六、运动补剂评估</h2>
+    <p>NSCA对补剂持<strong>谨慎态度</strong>。你需要知道哪些补剂有充分证据支持，哪些缺乏证据。</p>
+
+    <div class="supplement-grid animate-in">
+      <div class="supp-item"><strong>肌酸 (Creatine)</strong> <span class="grade grade-a">A级</span><br>最有效的合法补剂。提高力量、爆发力和训练量。剂量：3-5g/天。副作用：体重增加（水潴留）。</div>
+      <div class="supp-item"><strong>咖啡因 (Caffeine)</strong> <span class="grade grade-a">A级</span><br>提高耐力表现和专注力。剂量：3-6 mg/kg，运动前30-60分钟。副作用：失眠、焦虑、胃肠不适。</div>
+      <div class="supp-item"><strong>β-丙氨酸 (Beta-Alanine)</strong> <span class="grade grade-b">B级</span><br>缓冲H⁺，延长高强度运动时间（30s-10min）。需累积使用（每天3-6g，持续2-4周）。副作用：皮肤刺痛感。</div>
+      <div class="supp-item"><strong>碳酸氢钠 (Sodium Bicarbonate)</strong> <span class="grade grade-b">B级</span><br>缓冲乳酸。剂量：0.3g/kg，运动前60-90分钟。副作用：胃肠反应（腹泻）。</div>
+      <div class="supp-item"><strong>HMB (β-羟基-β-甲基丁酸)</strong> <span class="grade grade-b">B级</span><br>亮氨酸代谢物。可能减少肌肉损伤，对新手和老年人有益。</div>
+      <div class="supp-item"><strong>硝酸盐 (Nitrate)</strong> <span class="grade grade-b">B级</span><br>甜菜根汁。可能提高有氧运动效率。剂量：6-8 mmol，运动前2-3小时。</div>
+      <div class="supp-item"><strong>BCAAs</strong> <span class="grade grade-c">C级</span><br>在蛋白质摄入充足时无额外益处。如果总蛋白质足够，不需要额外补充。</div>
+      <div class="supp-item"><strong>谷氨酰胺 (Glutamine)</strong> <span class="grade grade-d">D级</span><br>对健康运动员的免疫功能和表现无显著益处。身体可自行合成。</div>
+      <div class="supp-item"><strong>维生素C/抗氧化剂</strong> <span class="grade grade-d">D级</span><br>过量抗氧化剂可能<strong>干扰训练适应</strong>（抑制ROS信号通路）。不推荐高剂量补充。</div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      考试重点补剂：<strong>肌酸和咖啡因</strong>是证据最充分的两种补剂。BCAAs在蛋白质摄入充足时无额外益处——这是常见陷阱题。<strong>抗氧化剂过量可能有害</strong>——这也是考点。
+    </div>
+
+    <h2>七、运动员特殊营养考虑</h2>
+    <div class="card animate-in">
+      <h3>体重管理</h3>
+      <p><strong>减脂原则：</strong>热量缺口300-500 kcal/天（不超过总热量的25%），蛋白质摄入增加至2.0-2.4g/kg（防止肌肉流失），缓慢减重（0.5-1%/周）。</p>
+      <p><strong>增肌原则：</strong>热量盈余250-500 kcal/天，蛋白质1.6-2.2g/kg，配合力量训练。</p>
+      <p><strong>警告：</strong>极端限制热量（<1200 kcal/天）会导致代谢适应、激素紊乱、免疫力下降。</p>
+    </div>
+
+    <div class="card animate-in">
+      <h3>快速减重的危险</h3>
+      <p>某些项目（摔跤、拳击）运动员可能尝试赛前快速减重。风险包括：</p>
+      <ul>
+        <li>脱水导致运动表现下降（>2%体重脱水显著降低表现）</li>
+        <li>电解质紊乱（低钠血症）</li>
+        <li>肌肉流失</li>
+        <li>心理状态改变</li>
+        <li>生长发育受限（青少年）</li>
+      </ul>
+      <p><strong>CSCS建议：</strong>不推荐快速减重。通过体脂监测和长期营养计划管理体重。</p>
+    </div>
+
+    <h2>知识检查</h2>
+    <div class="quiz-widget" data-correct="B" data-explanation="力量运动员的蛋白质推荐量为1.6-2.0 g/kg/天。耐力运动员1.2-1.4 g/kg/天。普通成人0.8 g/kg/天。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">力量运动员的蛋白质推荐摄入量约为？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 0.8-1.0 g/kg/天</button></li>
+        <li><button class="quiz-option" data-value="B">B. 1.6-2.0 g/kg/天</button></li>
+        <li><button class="quiz-option" data-value="C">C. 2.5-3.0 g/kg/天</button></li>
+        <li><button class="quiz-option" data-value="D">D. 3.0-4.0 g/kg/天</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="训练后30-60分钟是补充营养的黄金窗口，碳水化合物与蛋白质的比例建议为3:1到4:1。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">训练后营养补充的黄金窗口期是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 训练后立即（5分钟内）</button></li>
+        <li><button class="quiz-option" data-value="B">B. 训练后1-2小时</button></li>
+        <li><button class="quiz-option" data-value="C">C. 训练后30-60分钟</button></li>
+        <li><button class="quiz-option" data-value="D">D. 训练后3小时</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="过度水合（Hyponatremia）发生在长时间运动中只喝水不补电解质，导致血钠过低（<135 mmol/L）。这是考试常见考点。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">关于运动中补液，以下哪项描述是正确的？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 长时间运动中只喝水不补电解质可能导致低钠血症</button></li>
+        <li><button class="quiz-option" data-value="B">B. 补液越多越好</button></li>
+        <li><button class="quiz-option" data-value="C">C. 运动中不需要补充水分</button></li>
+        <li><button class="quiz-option" data-value="D">D. 脱水5%以内不影响运动表现</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="肌酸是证据最充分的运动补剂（A级），能提高力量、爆发力和训练量。咖啡因也是A级补剂。BCAAs在蛋白质充足时无额外益处（C级）。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">以下哪种运动补剂有最充分的科学证据支持？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. BCAAs</button></li>
+        <li><button class="quiz-option" data-value="B">B. 谷氨酰胺</button></li>
+        <li><button class="quiz-option" data-value="C">C. 维生素C大剂量</button></li>
+        <li><button class="quiz-option" data-value="D">D. 肌酸</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="脂肪摄入不能低于总热量的20%，否则会影响激素水平（特别是睾酮和雌激素）。运动员脂肪推荐量为20-35%总热量。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">运动员的脂肪摄入量不应低于总热量的多少？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 10%</button></li>
+        <li><button class="quiz-option" data-value="B">B. 20%</button></li>
+        <li><button class="quiz-option" data-value="C">C. 30%</button></li>
+        <li><button class="quiz-option" data-value="D">D. 40%</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== 对比模块 ==================== -->
+    <div class="compare-section animate-in">
+      <div class="compare-title">
+        <span class="icon">⚖️</span> 三大宏量营养素对比
+      </div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>碳水化合物</th>
+            <th>蛋白质</th>
+            <th>脂肪</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>热量</strong></td>
+            <td>4 kcal/g</td>
+            <td>4 kcal/g</td>
+            <td>9 kcal/g</td>
+          </tr>
+          <tr>
+            <td><strong>运动员推荐量</strong></td>
+            <td>5-10 g/kg/天</td>
+            <td>1.6-2.0 g/kg/天</td>
+            <td>20-35%总热量</td>
+          </tr>
+          <tr>
+            <td><strong>主要功能</strong></td>
+            <td>提供能量、节省蛋白质</td>
+            <td>肌肉修复、合成</td>
+            <td>激素合成、保护器官</td>
+          </tr>
+          <tr>
+            <td><strong>关键时机</strong></td>
+            <td>训练前1-2h + 训练后立即</td>
+            <td>训练后30-60分钟</td>
+            <td>均匀分布在各餐</td>
+          </tr>
+          <tr>
+            <td><strong>最低摄入</strong></td>
+            <td>3-5 g/kg/天</td>
+            <td>1.2 g/kg/天</td>
+            <td>20%总热量</td>
+          </tr>
+          <tr>
+            <td><strong>考试重点</strong></td>
+            <td>碳水与蛋白质比例3:1-4:1</td>
+            <td>力量运动员1.6-2.0 g/kg</td>
+            <td>不能低于20%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== 记忆技巧 ==================== -->
+    <div class="memory-section animate-in">
+      <div class="compare-title">
+        <span class="icon">🧠</span> 记忆技巧
+      </div>
+      <div class="memory-grid">
+        <div class="memory-card">
+          <div class="memory-icon">🔢</div>
+          <div class="memory-title">蛋白质摄入量记忆</div>
+          <div class="memory-content">
+            <span class="mnemonic">普通成人 = 0.8 g/kg</span><br>
+            <span class="mnematic">耐力运动员 = 1.2-1.4 g/kg</span><br>
+            <span class="mnemonic">力量运动员 = 1.6-2.0 g/kg</span><br><br>
+            <strong>口诀：</strong>"力(力量)1.6，耐(耐力)1.2，普(普通)0.8"<br>
+            <strong>联想：</strong>力量越大，需要越多蛋白质来修复肌肉
+          </div>
+        </div>
+        <div class="memory-card">
+          <div class="memory-icon">⏰</div>
+          <div class="memory-title">训练后营养窗口</div>
+          <div class="memory-content">
+            <span class="mnemonic">黄金窗口 = 30-60分钟</span><br>
+            <span class="mnemonic">碳水:蛋白质 = 3:1 到 4:1</span><br><br>
+            <strong>口诀：</strong>"训练后半小时，三碳一蛋白"<br>
+            <strong>联想：</strong>训练后肌肉像海绵，30-60分钟内吸收营养最高效
+          </div>
+        </div>
+        <div class="memory-card">
+          <div class="memory-icon">💧</div>
+          <div class="memory-title">水分补充原则</div>
+          <div class="memory-content">
+            <span class="mnemonic">运动前2h = 5-7 ml/kg</span><br>
+            <span class="mnemonic">运动中 = 每15-20分钟补150-300ml</span><br>
+            <span class="mnemonic">运动后 = 补充丢失量的150%</span><br><br>
+            <strong>警惕：</strong>长时间运动只喝水不补电解质 → 低钠血症！
+          </div>
+        </div>
+        <div class="memory-card">
+          <div class="memory-icon">💊</div>
+          <div class="memory-title">补剂等级记忆</div>
+          <div class="memory-content">
+            <span class="mnemonic">A级（有效）= 肌酸、咖啡因</span><br>
+            <span class="mnemonic">B级（可能有效）= β-丙氨酸、HMB</span><br>
+            <span class="mnemonic">C级（证据不足）= BCAAs、谷氨酰胺</span><br><br>
+            <strong>口诀：</strong>"肌咖A级，丙氨B级，BCAA C级"
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 案例分析 ==================== -->
+    <div class="case-study animate-in">
+      <div class="case-study-header">
+        <span class="icon">📋</span> 案例分析
+      </div>
+      <div class="case-study-body">
+        <div class="case-study-scenario">
+          <div class="label">场景</div>
+          <p>一名80kg的力量举运动员，每天训练2次。他想知道每天需要摄入多少蛋白质、碳水化合物？训练后应该如何补充营养？</p>
+        </div>
+        <div class="case-study-questions">
+          <div class="question-label">思考问题：</div>
+          <ol>
+            <li>他的蛋白质推荐摄入量是多少？</li>
+            <li>碳水化合物推荐量是多少？</li>
+            <li>训练后30分钟内应该补充什么？</li>
+          </ol>
+        </div>
+        <button class="case-study-toggle" onclick="this.nextElementSibling.classList.toggle('show')">查看分析 →</button>
+        <div class="case-study-analysis">
+          <h4>参考分析</h4>
+          <p><strong>蛋白质计算：</strong></p>
+          <ul>
+            <li>力量运动员推荐：1.6-2.0 g/kg/天</li>
+            <li>80kg × 2.0 g/kg = <strong>160g蛋白质/天</strong></li>
+            <li>分4-5餐，每餐32-40g</li>
+          </ul>
+          <p><strong>碳水化合物计算：</strong></p>
+          <ul>
+            <li>高训练量推荐：7-10 g/kg/天</li>
+            <li>80kg × 8 g/kg = <strong>640g碳水/天</strong></li>
+          </ul>
+          <p><strong>训练后补充（30-60分钟内）：</strong></p>
+          <ul>
+            <li>碳水:蛋白质 = 3:1 到 4:1</li>
+            <li>例如：120g碳水 + 40g蛋白质</li>
+            <li>可以是：米饭+鸡胸肉，或蛋白粉+香蕉+燕麦</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 关联知识 ==================== -->
+    <div class="related-section animate-in">
+      <h3>🔗 关联知识</h3>
+      <div class="related-grid">
+        <a href="0002-program-design.html" class="related-card">
+          <div class="related-icon">📋</div>
+          <div class="related-info">
+            <div class="related-type">训练方案</div>
+            <div class="related-title">训练方案设计</div>
+            <div class="related-reason">训练量决定营养需求</div>
+          </div>
+        </a>
+        <a href="0004-cardiovascular.html" class="related-card">
+          <div class="related-icon">❤️</div>
+          <div class="related-info">
+            <div class="related-type">能量系统</div>
+            <div class="related-title">心血管与呼吸系统</div>
+            <div class="related-reason">碳水化合物是主要能量来源</div>
+          </div>
+        </a>
+        <a href="0008-injury-prevention.html" class="related-card">
+          <div class="related-icon">🩹</div>
+          <div class="related-info">
+            <div class="related-type">损伤预防</div>
+            <div class="related-title">损伤预防与康复</div>
+            <div class="related-reason">营养支持对组织修复至关重要</div>
+          </div>
+        </a>
+        <a href="../reference/nutrition-detailed.html" class="related-card">
+          <div class="related-icon">📖</div>
+          <div class="related-info">
+            <div class="related-type">深度参考</div>
+            <div class="related-title">运动营养详解</div>
+            <div class="related-reason">代谢途径、补剂机制、NSCA立场</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="0004-cardiovascular.html">← 上一课</a>
+      <a href="0006-sport-psychology.html">下一课 →</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,639 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>力量训练技术 — CSCS备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 力量训练技术 — CSCS备考指南">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">`n  <link rel="stylesheet" href="../assets/components.css">`n  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .exercise-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+    }
+    .exercise-card h4 { margin-top: 0; color: var(--accent); }
+    .muscle-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 0.15em 0.5em;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-right: 0.25rem;
+    }
+    .contraction-type {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg-alt);
+      border-radius: var(--radius-sm);
+      margin: 0.5rem 0.25rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .contraction-type .icon { font-size: 1.2rem; }
+    .plyo-box {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .plyo-box h3 { color: white; }
+    .plyo-box p { color: rgba(255,255,255,0.9); }
+    .plyo-stages {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .plyo-stage {
+      flex: 1;
+      background: rgba(255,255,255,0.15);
+      border-radius: var(--radius-xs);
+      padding: 0.75rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .plyo-stage .num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      display: block;
+    }
+    .anatomy-table td:first-child { font-weight: 600; white-space: nowrap; }
+    .equip-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 600px) { .equip-compare { grid-template-columns: 1fr; } }
+    .equip-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .equip-card h4 { margin-top: 0; color: var(--accent); }
+    .muscle-group-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .muscle-item {
+      background: var(--bg-alt);
+      border-radius: var(--radius-xs);
+      padding: 0.75rem;
+      font-size: 0.85rem;
+    }
+    .muscle-item strong { color: var(--accent); }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 03 / 10</span>
+    <h1>力量训练技术</h1>
+    <p class="subtitle">肌肉收缩类型、运动解剖、训练动作分类、增强式训练与SAQ训练</p>
+  </div>
+
+  <div class="container">
+    <div class="card card-accent animate-in">
+      <h3>为什么力量训练技术是考试重点？</h3>
+      <p>CSCS要求你不仅知道"做什么"，还要知道"为什么这样做"和"正确怎么做"。理解肌肉收缩类型、动作分类和训练方法是设计有效方案的前提。</p>
+    </div>
+
+    <h2>一、肌肉收缩类型</h2>
+    <div class="animate-in" style="text-align:center; margin: 1.5rem 0;">
+      <div class="contraction-type">
+        <span class="icon">⬆️</span>
+        <span><strong>向心收缩 (Concentric)</strong> — 肌肉缩短产生张力</span>
+      </div>
+      <div class="contraction-type">
+        <span class="icon">⬇️</span>
+        <span><strong>离心收缩 (Eccentric)</strong> — 肌肉在张力下被拉长</span>
+      </div>
+      <div class="contraction-type">
+        <span class="icon">⏸️</span>
+        <span><strong>等长收缩 (Isometric)</strong> — 肌肉产生张力但长度不变</span>
+      </div>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>离心收缩的关键考点</h3>
+      <ul>
+        <li>离心阶段可产生<strong>比向心更大的力量</strong>（约120-140%）</li>
+        <li>离心收缩<strong>代谢需求更低</strong>（更少运动单位激活即可产生相同力量）</li>
+        <li>离心收缩是<strong>延迟性肌肉酸痛 (DOMS)</strong> 的主要原因</li>
+        <li>离心训练引起的肌肉损伤更大，需要更长恢复时间</li>
+        <li>离心训练对<strong>肌腱适应</strong>特别重要（治疗肌腱病变的关键）</li>
+      </ul>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>等速收缩 (Isokinetic)</h3>
+      <p>在恒定速度下产生的最大张力。需要专门的等速测试设备（如Biodex）。特点：在整个运动范围内肌肉都能产生最大张力（与自由重量不同，自由重量受力矩变化影响）。</p>
+      <p><strong>常用测试速度：</strong>60°/s（力量）、180°/s（爆发力）、300°/s（耐力）</p>
+    </div>
+
+    <h2>二、运动解剖基础</h2>
+    <p>理解关节运动平面和轴是分析动作的基础。考试中经常考查"某动作发生在哪个平面"。</p>
+
+    <table class="anatomy-table animate-in">
+      <thead>
+        <tr><th>运动平面</th><th>运动轴</th><th>动作类型</th><th>例子</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>矢状面 (Sagittal)</td><td>前后轴</td><td>屈曲/伸展</td><td>深蹲、弯举、二头弯举</td></tr>
+        <tr><td>额状面 (Frontal)</td><td>前后轴</td><td>外展/内收</td><td>侧平举、侧弓步</td></tr>
+        <tr><td>水平面 (Transverse)</td><td>纵轴</td><td>内旋/外旋、水平屈伸</td><td>转体、反向飞鸟</td></tr>
+      </tbody>
+    </table>
+
+    <div class="exam-tip animate-in">
+      考试高频：<strong>深蹲</strong>主要发生在矢状面（屈曲/伸展）；<strong>侧平举</strong>发生在额状面（外展）；<strong>转体</strong>发生在水平面（旋转）。大多数力量训练动作以矢状面为主。
+    </div>
+
+    <h3>主要关节活动</h3>
+    <table class="anatomy-table animate-in">
+      <thead>
+        <tr><th>关节</th><th>主要运动</th><th>对应训练动作</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>肩关节</td><td>屈曲、伸展、外展、内收、水平屈伸、旋转</td><td>推举、侧平举、面拉</td></tr>
+        <tr><td>肘关节</td><td>屈曲、伸展</td><td>弯举、臂屈伸</td></tr>
+        <tr><td>髋关节</td><td>屈曲、伸展、外展、内收、旋转</td><td>深蹲、硬拉、臀推</td></tr>
+        <tr><td>膝关节</td><td>屈曲、伸展</td><td>深蹲、腿屈伸、腿弯举</td></tr>
+        <tr><td>踝关节</td><td>背屈、跖屈</td><td>提踵</td></tr>
+        <tr><td>脊柱</td><td>屈曲、伸展、侧屈、旋转</td><td>硬拉、转体、背伸</td></tr>
+      </tbody>
+    </table>
+
+    <h3>主要肌群与功能</h3>
+    <div class="muscle-group-grid animate-in">
+      <div class="muscle-item"><strong>胸大肌</strong> — 肩关节水平屈曲、内收<br><small>训练：卧推、俯卧撑、飞鸟</small></div>
+      <div class="muscle-item"><strong>背阔肌</strong> — 肩关节伸展、内收、内旋<br><small>训练：引体向上、划船、下拉</small></div>
+      <div class="muscle-item"><strong>三角肌</strong> — 肩关节屈曲(前束)、外展(中束)、伸展(后束)<br><small>训练：推举、侧平举、反向飞鸟</small></div>
+      <div class="muscle-item"><strong>斜方肌</strong> — 肩胛骨上提、后缩、下压<br><small>训练：耸肩、划船、面拉</small></div>
+      <div class="muscle-item"><strong>竖脊肌</strong> — 脊柱伸展、维持姿态<br><small>训练：背伸、硬拉</small></div>
+      <div class="muscle-item"><strong>腹直肌</strong> — 脊柱屈曲<br><small>训练：卷腹、悬垂举腿</small></div>
+      <div class="muscle-item"><strong>腹外斜肌</strong> — 脊柱旋转、侧屈<br><small>训练：俄罗斯转体、侧卷腹</small></div>
+      <div class="muscle-item"><strong>臀大肌</strong> — 髋关节伸展<br><small>训练：深蹲、臀推、硬拉</small></div>
+      <div class="muscle-item"><strong>股四头肌</strong> — 膝关节伸展、髋关节屈曲<br><small>训练：深蹲、腿屈伸、箭步蹲</small></div>
+      <div class="muscle-item"><strong>腘绳肌</strong> — 膝关节屈曲、髋关节伸展<br><small>训练：腿弯举、罗马尼亚硬拉</small></div>
+      <div class="muscle-item"><strong>腓肠肌/比目鱼肌</strong> — 踝关节跖屈<br><small>训练：提踵</small></div>
+      <div class="muscle-item"><strong>髂腰肌</strong> — 髋关节屈曲<br><small>训练：高抬腿、悬垂举腿</small></div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      考试常考：<strong>股四头肌</strong>跨越髋关节和膝关节（双关节肌）——深蹲时既伸膝又屈髋。<strong>腘绳肌</strong>也是双关节肌——既屈膝又伸髋。理解双关节肌的功能对分析复合动作至关重要。
+    </div>
+
+    <h2>三、训练动作分类</h2>
+    <div class="exercise-grid animate-in">
+      <div class="exercise-card">
+        <h4>多关节复合动作</h4>
+        <p>涉及两个或以上关节，多个肌群协同工作。</p>
+        <p><strong>例子：</strong>深蹲、硬拉、卧推、划船、引体向上、箭步蹲、推举</p>
+        <p><span class="muscle-tag">首选</span> 训练基础，优先安排</p>
+        <p style="font-size:0.85rem;color:var(--text-muted);"><strong>优点：</strong>高效率、功能性、激素反应、协调性</p>
+      </div>
+      <div class="exercise-card">
+        <h4>单关节孤立动作</h4>
+        <p>只涉及一个关节，针对特定肌群。</p>
+        <p><strong>例子：</strong>弯举、三头臂屈伸、腿屈伸、腿弯举、侧平举</p>
+        <p><span class="muscle-tag">辅助</span> 补充训练，放在复合动作之后</p>
+        <p style="font-size:0.85rem;color:var(--text-muted);"><strong>优点：</strong>针对性强、纠正不平衡、康复训练</p>
+      </div>
+      <div class="exercise-card">
+        <h4>开放链运动 (OKC)</h4>
+        <p>远端肢体自由移动，如踢腿、弯举、腿屈伸。</p>
+        <p><strong>特点：</strong>更针对特定肌群，适合隔离训练</p>
+        <p><strong>注意：</strong>对关节剪切力较大（如ACL损伤风险）</p>
+      </div>
+      <div class="exercise-card">
+        <h4>闭合链运动 (CKC)</h4>
+        <p>远端肢体固定在地面/器械上，如深蹲、俯卧撑、引体向上。</p>
+        <p><strong>特点：</strong>更接近功能性动作，多肌群协同</p>
+        <p><strong>优点：</strong>关节剪切力小，更适合康复训练</p>
+      </div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      考试中，<strong>多关节复合动作应优先安排</strong>在训练课中（在疲劳前完成高要求动作）。动作顺序原则：(1) 爆发力动作 → (2) 多关节复合动作 → (3) 单关节孤立动作 → (4) 核心训练。
+    </div>
+
+    <h2>四、自由重量 vs 器械</h2>
+    <div class="equip-compare animate-in">
+      <div class="equip-card">
+        <h4>自由重量 (Free Weights)</h4>
+        <p><strong>包括：</strong>杠铃、哑铃、壶铃</p>
+        <p><strong>优点：</strong></p>
+        <ul>
+          <li>允许多平面运动</li>
+          <li>激活更多稳定肌群</li>
+          <li>更接近功能性动作</li>
+          <li>训练协调性和本体感觉</li>
+          <li>设备成本低</li>
+        </ul>
+        <p><strong>缺点：</strong></p>
+        <ul>
+          <li>技术要求高</li>
+          <li>需要保护设备</li>
+          <li>受伤风险较高</li>
+        </ul>
+      </div>
+      <div class="equip-card">
+        <h4>器械 (Machines)</h4>
+        <p><strong>包括：</strong>固定轨迹器械、 cable 机器</p>
+        <p><strong>优点：</strong></p>
+        <ul>
+          <li>安全，适合初学者</li>
+          <li>固定轨迹，技术要求低</li>
+          <li>可以安全地训练到力竭</li>
+          <li>适合孤立训练</li>
+        </ul>
+        <p><strong>缺点：</strong></p>
+        <ul>
+          <li>固定运动轨迹</li>
+          <li>稳定肌群激活少</li>
+          <li>功能性较差</li>
+          <li>设备成本高</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card card-success animate-in">
+      <h3>CSCS建议</h3>
+      <p>训练方案应<strong>以自由重量为主</strong>，器械为辅。自由重量训练对运动员的功能性发展更重要。但器械在以下情况有价值：</p>
+      <ul>
+        <li>初学者学习动作模式时</li>
+        <li>孤立训练特定肌群时</li>
+        <li>康复训练时</li>
+        <li>安全地进行高组数训练时</li>
+      </ul>
+    </div>
+
+    <h2>五、增强式训练 (Plyometrics)</h2>
+    <div class="plyo-box animate-in">
+      <h3>牵张-缩短周期 (Stretch-Shortening Cycle, SSC)</h3>
+      <p>增强式训练的核心原理：利用肌肉快速的离心-向心转换，产生更大的爆发力。</p>
+      <div class="plyo-stages">
+        <div class="plyo-stage">
+          <span class="num">1</span>
+          离心阶段<br>肌肉被拉长<br>储存弹性势能<br>激活牵张反射
+        </div>
+        <div class="plyo-stage">
+          <span class="num">2</span>
+          过渡阶段<br>离心→向心转换<br>时间越短越好<br>(&lt;250ms)
+        </div>
+        <div class="plyo-stage">
+          <span class="num">3</span>
+          向心阶段<br>肌肉快速收缩<br>释放弹性势能<br>产生更大力量
+        </div>
+      </div>
+    </div>
+
+    <div class="card animate-in">
+      <h3>增强式训练的三个阶段</h3>
+      <table>
+        <thead><tr><th>阶段</th><th>描述</th><th>关键</th></tr></thead>
+        <tbody>
+          <tr><td>拉长阶段 (Eccentric)</td><td>肌肉被动拉长，储存弹性势能</td><td>快速、控制</td></tr>
+          <tr><td>转换阶段 (Amortization)</td><td>离心到向心的过渡</td><td>越短越好！</td></tr>
+          <tr><td>缩短阶段 (Concentric)</td><td>释放储存的能量</td><td>爆发性收缩</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card animate-in">
+      <h3>常见增强式训练动作与负荷分级</h3>
+      <table>
+        <thead>
+          <tr><th>动作</th><th>目标</th><th>冲击力</th><th>组×次</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>跳深 (Depth Jump)</td><td>下肢爆发力</td><td>高</td><td>3-5×3-5</td></tr>
+          <tr><td>箱跳 (Box Jump)</td><td>下肢爆发力</td><td>中-高</td><td>3-5×5-8</td></tr>
+          <tr><td>蹲跳 (Squat Jump)</td><td>下肢爆发力</td><td>中</td><td>3×8-10</td></tr>
+          <tr><td>立定跳远 (Broad Jump)</td><td>水平爆发力</td><td>中</td><td>3-5×5-8</td></tr>
+          <tr><td>跳箱 (Hurdle Jump)</td><td>垂直爆发力</td><td>中-高</td><td>3-5×5-8</td></tr>
+          <tr><td>药球抛掷 (Med Ball Throw)</td><td>上肢/核心爆发力</td><td>低</td><td>3-5×6-10</td></tr>
+          <tr><td>增强式俯卧撑 (Plyo Push-up)</td><td>上肢爆发力</td><td>中</td><td>3×5-10</td></tr>
+          <tr><td>交替跳箭步 (Split Jump)</td><td>下肢爆发力/稳定性</td><td>中</td><td>3×6-10</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>增强式训练注意事项</h3>
+      <ul>
+        <li><strong>前提条件：</strong>先建立足够的力量基础（深蹲≥1.5倍体重）</li>
+        <li><strong>转换阶段：</strong>如果过渡时间太长，SSC效果消失</li>
+        <li><strong>冲击力管理：</strong>从低冲击开始，逐渐增加</li>
+        <li><strong>地面：</strong>避免在坚硬水泥地上做高冲击动作</li>
+        <li><strong>恢复：</strong>组间充分恢复（3-5分钟），保证动作质量</li>
+        <li><strong>训练量：</strong>初始每次训练80-100次脚触地</li>
+      </ul>
+    </div>
+
+    <h2>六、SAQ 训练 (Speed, Agility, Quickness)</h2>
+    <div class="card card-success animate-in">
+      <h3>速度 (Speed)</h3>
+      <p><strong>定义：</strong>在最短时间内完成直线移动的能力。</p>
+      <p><strong>决定因素：</strong>步频、步幅、身体姿态、地面反作用力</p>
+      <p><strong>训练方法：</strong>冲刺、下坡跑、阻力跑（雪橇/弹力带）、辅助跑（下坡/弹力带牵引）</p>
+      <p><strong>关键原则：</strong>在疲劳前训练（速度训练放在训练课前部）、高质量低次数、充分恢复</p>
+    </div>
+    <div class="card card-success animate-in">
+      <h3>敏捷性 (Agility)</h3>
+      <p><strong>定义：</strong>快速改变方向的能力，包含<strong>认知决策</strong>成分。不仅是变向速度，还包括对刺激的反应和决策。</p>
+      <p><strong>关键区分：</strong>敏捷性 (Agility) ≠ 变向速度 (COD Speed)。敏捷性包含感知-决策过程。</p>
+      <p><strong>训练方法：</strong>反应性敏捷训练（教练信号、对手动作）、T字跑、5-10-5测试、伊利诺斯敏捷测试</p>
+    </div>
+    <div class="card card-success animate-in">
+      <h3>反应速度 (Quickness)</h3>
+      <p><strong>定义：</strong>对特定刺激做出快速反应的能力。</p>
+      <p><strong>训练方法：</strong>信号跑（视觉/听觉信号）、手眼协调训练、视觉反应训练、认知决策训练</p>
+    </div>
+
+    <div class="exam-tip animate-in">
+      敏捷性 (Agility) 和变向速度 (Change of Direction Speed) 的区别是<strong>高频考点</strong>：<strong>敏捷性包含认知决策</strong>，变向速度不包含。例如：5-10-5测试是COD Speed（预设路线），而教练喊方向的变向跑是Agility。
+    </div>
+
+    <h2>七、开放链 vs 闭合链运动</h2>
+    <table class="anatomy-table animate-in">
+      <thead><tr><th>特征</th><th>开放链 (OKC)</th><th>闭合链 (CKC)</th></tr></thead>
+      <tbody>
+        <tr><td>远端肢体</td><td>自由移动</td><td>固定</td></tr>
+        <tr><td>例子</td><td>腿屈伸、弯举、踢腿</td><td>深蹲、俯卧撑、引体向上</td></tr>
+        <tr><td>关节剪切力</td><td>较大</td><td>较小</td></tr>
+        <tr><td>稳定肌激活</td><td>较少</td><td>较多</td></tr>
+        <tr><td>功能性</td><td>较低</td><td>较高</td></tr>
+        <tr><td>适用场景</td><td>隔离训练、康复后期</td><td>功能性训练、康复早期</td></tr>
+        <tr><td>ACL康复</td><td>慎用（膝关节剪切力）</td><td>首选（减少ACL负荷）</td></tr>
+      </tbody>
+    </table>
+
+    <div class="exam-tip animate-in">
+      <strong>ACL康复训练原则：</strong>优先使用闭合链运动（减少膝关节前向剪切力），限制开放链运动（增加ACL负荷）。这是考试高频考点。
+    </div>
+
+    <h2>知识检查</h2>
+    <div class="quiz-widget" data-correct="C" data-explanation="在弯举的下降阶段（离心阶段），肱二头肌在张力下被拉长，进行离心收缩。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">在弯举的下降阶段，肱二头肌主要进行哪种收缩？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 向心收缩</button></li>
+        <li><button class="quiz-option" data-value="B">B. 等长收缩</button></li>
+        <li><button class="quiz-option" data-value="C">C. 离心收缩</button></li>
+        <li><button class="quiz-option" data-value="D">D. 等速收缩</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="增强式训练利用牵张-缩短周期（SSC），通过快速的离心-向心转换（转换阶段越短越好）产生更大的爆发力。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">增强式训练的核心原理是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 代谢压力</button></li>
+        <li><button class="quiz-option" data-value="B">B. 牵张-缩短周期</button></li>
+        <li><button class="quiz-option" data-value="C">C. 肌肉肥大</button></li>
+        <li><button class="quiz-option" data-value="D">D. 有氧耐力</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="敏捷性（Agility）包含认知决策成分——运动员需要对环境刺激做出反应和决策。变向速度（COD Speed）不包含认知决策。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">敏捷性（Agility）与变向速度（COD Speed）的主要区别是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 敏捷性只在跑步中使用</button></li>
+        <li><button class="quiz-option" data-value="B">B. 变向速度更慢</button></li>
+        <li><button class="quiz-option" data-value="C">C. 没有区别</button></li>
+        <li><button class="quiz-option" data-value="D">D. 敏捷性包含认知决策成分</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="深蹲发生在矢状面（前后轴），主要动作是髋关节和膝关节的屈曲/伸展。侧平举发生在额状面（外展）。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">深蹲主要发生在哪个运动平面？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 矢状面</button></li>
+        <li><button class="quiz-option" data-value="B">B. 额状面</button></li>
+        <li><button class="quiz-option" data-value="C">C. 水平面</button></li>
+        <li><button class="quiz-option" data-value="D">D. 所有平面</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="增强式训练的转换阶段（amortization）越短越好，如果时间太长，储存的弹性势能会以热量形式消散，SSC效果消失。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">增强式训练中，哪个阶段的时间应该尽可能短？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 离心阶段</button></li>
+        <li><button class="quiz-option" data-value="B">B. 转换阶段</button></li>
+        <li><button class="quiz-option" data-value="C">C. 向心阶段</button></li>
+        <li><button class="quiz-option" data-value="D">D. 恢复阶段</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- ==================== 对比模块 ==================== -->
+    <div class="compare-section animate-in">
+      <div class="compare-title">
+        <span class="icon">⚖️</span> OKC vs CKC 深度对比
+      </div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>开放链 (OKC)</th>
+            <th>闭合链 (CKC)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>远端肢体</strong></td>
+            <td>自由移动（如踢腿）</td>
+            <td>固定（如深蹲）</td>
+          </tr>
+          <tr>
+            <td><strong>关节剪切力</strong></td>
+            <td>较大（增加ACL负荷）</td>
+            <td>较小（保护ACL）</td>
+          </tr>
+          <tr>
+            <td><strong>肌肉激活</strong></td>
+            <td>单关节、孤立</td>
+            <td>多关节、协同</td>
+          </tr>
+          <tr>
+            <td><strong>功能性</strong></td>
+            <td>较低（特定肌群）</td>
+            <td>较高（模拟运动）</td>
+          </tr>
+          <tr>
+            <td><strong>康复应用</strong></td>
+            <td>康复后期、特定强化</td>
+            <td>康复早期、首选</td>
+          </tr>
+          <tr>
+            <td><strong>代表动作</strong></td>
+            <td>腿屈伸、弯举、飞鸟</td>
+            <td>深蹲、俯卧撑、引体向上</td>
+          </tr>
+          <tr>
+            <td><strong>考试重点</strong></td>
+            <td>ACL康复慎用</td>
+            <td>ACL康复首选</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== 记忆技巧 ==================== -->
+    <div class="memory-section animate-in">
+      <div class="compare-title">
+        <span class="icon">🧠</span> 记忆技巧
+      </div>
+      <div class="memory-grid">
+        <div class="memory-card">
+          <div class="memory-icon">🦵</div>
+          <div class="memory-title">OKC vs CKC 记忆法</div>
+          <div class="memory-content">
+            <span class="mnemonic">OKC = "Open = 自由"</span><br>
+            远端自由移动 → 踢腿、腿屈伸<br><br>
+            <span class="mnemonic">CKC = "Closed = 固定"</span><br>
+            远端固定在地面 → 深蹲、俯卧撑<br><br>
+            <strong>联想：</strong>打开(Open)的门可以自由摆动，关闭(Closed)的门固定不动
+          </div>
+        </div>
+        <div class="memory-card">
+          <div class="memory-icon">⚡</div>
+          <div class="memory-title">SSC三阶段记忆</div>
+          <div class="memory-content">
+            <span class="mnemonic">离心→转换→向心</span><br>
+            蓄力→爆发→释放<br><br>
+            <strong>关键：</strong>转换阶段越短越好！<br>
+            <span class="mnemonic">转换 = "弹簧压缩"</span><br>
+            弹簧压下去(离心)→瞬间弹起(转换)→弹出去(向心)<br>
+            如果停顿太久，弹性势能就消散了
+          </div>
+        </div>
+        <div class="memory-card">
+          <div class="memory-icon">🏃</div>
+          <div class="memory-title">Agility vs COD Speed</div>
+          <div class="memory-content">
+            <span class="mnemonic">Agility = COD + 大脑</span><br>
+            敏捷性 = 变向速度 + 认知决策<br><br>
+            <strong>例子：</strong><br>
+            5-10-5测试 = COD Speed（预设路线）<br>
+            教练喊方向 = Agility（需要反应）<br><br>
+            <span class="mnemonic">Agility有"A"，像大脑思考</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 案例分析 ==================== -->
+    <div class="case-study animate-in">
+      <div class="case-study-header">
+        <span class="icon">📋</span> 案例分析
+      </div>
+      <div class="case-study-body">
+        <div class="case-study-scenario">
+          <div class="label">场景</div>
+          <p>一名ACL重建术后6周的运动员开始力量训练。作为体能教练，你会选择OKC还是CKC训练？为什么？</p>
+        </div>
+        <div class="case-study-questions">
+          <div class="question-label">思考问题：</div>
+          <ol>
+            <li>为什么ACL康复优先选择CKC？</li>
+            <li>什么时候可以引入OKC训练？</li>
+            <li>如何渐进增加训练难度？</li>
+          </ol>
+        </div>
+        <button class="case-study-toggle" onclick="this.nextElementSibling.classList.toggle('show')">查看分析 →</button>
+        <div class="case-study-analysis">
+          <h4>参考分析</h4>
+          <p><strong>6周时：优先CKC训练</strong></p>
+          <ul>
+            <li><strong>原因：</strong>CKC减少膝关节前向剪切力，保护重建的ACL</li>
+            <li><strong>动作选择：</strong>靠墙静蹲、浅蹲（0-45°）、腿举（限制角度）</li>
+            <li><strong>避免：</strong>深蹲（>90°）、腿屈伸（OKC，增加ACL负荷）</li>
+          </ul>
+          <p><strong>8-12周：逐步引入OKC</strong></p>
+          <ul>
+            <li>从轻负荷开始（<30% 1RM）</li>
+            <li>限制膝关节角度（60-90°范围内）</li>
+            <li>监控疼痛和肿胀反应</li>
+          </ul>
+          <p><strong>渐进原则：</strong>先CKC后OKC，先小角度后大角度，先轻负荷后重负荷。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 关联知识 ==================== -->
+    <div class="related-section animate-in">
+      <h3>🔗 关联知识</h3>
+      <div class="related-grid">
+        <a href="0002-program-design.html" class="related-card">
+          <div class="related-icon">📋</div>
+          <div class="related-info">
+            <div class="related-type">训练方案</div>
+            <div class="related-title">训练方案设计</div>
+            <div class="related-reason">训练变量如何影响力量训练效果</div>
+          </div>
+        </a>
+        <a href="0004-cardiovascular.html" class="related-card">
+          <div class="related-icon">❤️</div>
+          <div class="related-info">
+            <div class="related-type">能量系统</div>
+            <div class="related-title">心血管与呼吸系统</div>
+            <div class="related-reason">力量训练依赖ATP-CP系统（0-10秒）</div>
+          </div>
+        </a>
+        <a href="0008-injury-prevention.html" class="related-card">
+          <div class="related-icon">🩹</div>
+          <div class="related-info">
+            <div class="related-type">损伤预防</div>
+            <div class="related-title">损伤预防与康复</div>
+            <div class="related-reason">OKC/CKC在康复中的应用</div>
+          </div>
+        </a>
+        <a href="../reference/anatomy-reference.html" class="related-card">
+          <div class="related-icon">🦴</div>
+          <div class="related-info">
+            <div class="related-type">解剖参考</div>
+            <div class="related-title">运动解剖速查</div>
+            <div class="related-reason">肌肉起止点、功能、训练动作</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="0002-program-design.html">← 上一课</a>
+      <a href="0004-cardiovascular.html">下一课 →</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
+
+

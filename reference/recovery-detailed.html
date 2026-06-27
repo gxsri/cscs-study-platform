@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>恢复与再生详解 — CSCS考试复习</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 恢复与再生详解">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .annotation-box {
+      background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(59,130,246,0.02));
+      border: 1px dashed var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem 1.5rem;
+      margin: 1.25rem 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .annotation-box::before {
+      content: '💡 注解 Annotation';
+      display: block;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .section-toc {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+    }
+    .section-toc h3 { margin-top: 0; font-size: 1rem; }
+    .section-toc ol { margin: 0.5rem 0 0 1.25rem; }
+    .section-toc li { margin-bottom: 0.3rem; font-size: 0.95rem; }
+    .section-toc a { font-weight: 500; }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 768px) {
+      .comparison-grid { grid-template-columns: 1fr; }
+    }
+    .flow-diagram {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 2;
+      overflow-x: auto;
+    }
+    .definition-box {
+      background: var(--bg-alt);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    }
+    .definition-box strong { color: var(--accent); }
+    .protocol-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin: 0.75rem 0;
+    }
+    .protocol-step .step-num {
+      background: var(--accent);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .evidence-badge {
+      display: inline-block;
+      padding: 0.2em 0.6em;
+      border-radius: var(--radius-xs);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    .evidence-strong { background: var(--success-light); color: #065f46; }
+    .evidence-moderate { background: var(--warning-light); color: #92400e; }
+    .evidence-weak { background: var(--danger-light); color: #991b1b; }
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--accent);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      text-decoration: none;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+      z-index: 100;
+    }
+    .back-to-top:hover { background: var(--accent-dark); transform: translateY(-2px); }
+  </style>
+  <link rel="stylesheet" href="../../assets/nav.css">
+  <script src="../../assets/progress.js" defer></script>
+</head>
+<body>
+
+<header class="lesson-header">
+  <div class="lesson-tag">CSCS · 体能训练科学</div>
+  <h1>恢复与再生详解</h1>
+  <p class="subtitle">Recovery & Regeneration — 教科书级别的全面参考，涵盖13个核心模块</p>
+</header>
+
+<div class="container">
+
+  <div class="section-toc animate-in">
+    <h3>📑 目录 Table of Contents</h3>
+    <ol>
+      <li><a href="#sec1">恢复科学基础 Science of Recovery</a></li>
+      <li><a href="#sec2">睡眠与恢复 Sleep & Recovery</a></li>
+      <li><a href="#sec3">主动恢复 vs 被动恢复 Active vs Passive Recovery</a></li>
+      <li><a href="#sec4">冷疗法详解 Cold Therapy / Cryotherapy</a></li>
+      <li><a href="#sec5">热疗法详解 Heat Therapy</a></li>
+      <li><a href="#sec6">压缩疗法 Compression Therapy</a></li>
+      <li><a href="#sec7">按摩与软组织治疗 Massage & Soft Tissue</a></li>
+      <li><a href="#sec8">拉伸与柔韧性 Stretching & Flexibility</a></li>
+      <li><a href="#sec9">心理恢复 Psychological Recovery</a></li>
+      <li><a href="#sec10">营养恢复策略 Nutritional Recovery</a></li>
+      <li><a href="#sec11">恢复监测 Monitoring Recovery</a></li>
+      <li><a href="#sec12">恢复周期化 Periodization of Recovery</a></li>
+      <li><a href="#sec13">特殊情况恢复 Special Recovery Situations</a></li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 1 -->
+  <!-- ============================================================ -->
+  <section id="sec1">
+    <h2 class="animate-in">1. 恢复科学基础 Science of Recovery</h2>
+
+    <div class="key-concept animate-in">
+      <h3>核心概念 Key Concept</h3>
+      <p><strong>恢复（Recovery）</strong>是指机体在训练应激后，通过生物学过程恢复稳态（homeostasis）并产生超量补偿（supercompensation）的综合过程。它不仅是"休息"，更是一个主动的、多系统的适应性重建。</p>
+    </div>
+
+    <h3>1.1 恢复 vs 休息 vs 再生 Recovery vs Rest vs Regeneration</h3>
+
+    <div class="definition-box">
+      <strong>恢复 Recovery：</strong>训练后机体从生理和心理应激中回归稳态并产生适应的全过程，包括能量储备补充、组织修复、神经内分泌调节等。
+    </div>
+    <div class="definition-box">
+      <strong>休息 Rest：</strong>广义上的停止活动状态，是恢复的一种手段但不等于恢复本身。单纯的被动休息（卧床）缺乏主动干预，恢复效率较低。
+    </div>
+    <div class="definition-box">
+      <strong>再生 Regeneration：</strong>更强调主动干预手段（冷疗、按摩、压缩等）加速恢复过程，是恢复策略的主动应用。
+    </div>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>维度</th><th>恢复 Recovery</th><th>休息 Rest</th><th>再生 Regeneration</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>定义</strong></td><td>多系统适应性修复过程</td><td>停止活动状态</td><td>主动干预加速恢复</td></tr>
+        <tr><td><strong>主动性</strong></td><td>可主动/被动</td><td>被动</td><td>主动</td></tr>
+        <tr><td><strong>包含手段</strong></td><td>所有恢复方式</td><td>睡眠、停训</td><td>冷疗、按摩、压缩等</td></tr>
+        <tr><td><strong>CSCS考试侧重</strong></td><td>核心概念框架</td><td>作为对照基线</td><td>具体技术应用</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.2 稳态与恢复过程 Homeostasis and the Recovery Process</h3>
+    <p>训练打破稳态 → 触发应激反应 → 恢复过程启动 → 超量补偿（如果刺激适当且恢复充分）。超量补偿的大小取决于训练刺激强度、恢复时间和营养支持三个变量。</p>
+
+    <div class="flow-diagram animate-in">
+      训练应激 → 稳态破坏 → 损伤/疲劳 → <strong>恢复阶段</strong> → 超量补偿<br>
+      &nbsp;&nbsp;&nbsp;↓&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+      糖原耗竭&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;能量补充 → 肌糖原超量储存<br>
+      肌纤维微损伤&nbsp;&nbsp;&nbsp;&nbsp;蛋白质合成增加 → 肌纤维增粗<br>
+      神经疲劳&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;神经适应 → 运动单位募集效率提高<br>
+      激素紊乱&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;内分泌重建 → 合成代谢主导
+    </div>
+
+    <h3>1.3 训练后的激素反应 Hormonal Responses to Training</h3>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>激素</th><th>类型</th><th>训练后变化</th><th>恢复功能</th><th>恢复时间</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>皮质醇 Cortisol</strong></td><td>分解代谢</td><td>急性升高</td><td>动员能量底物、抗炎</td><td>24-48h恢复正常</td></tr>
+        <tr><td><strong>睾酮 Testosterone</strong></td><td>合成代谢</td><td>急性升高后可能下降</td><td>促进蛋白质合成、肌肥大</td><td>24-72h</td></tr>
+        <tr><td><strong>生长激素 GH</strong></td><td>合成代谢</td><td>运动中/后显著升高</td><td>脂肪分解、组织修复、骨生长</td><td>深睡眠时达峰值</td></tr>
+        <tr><td><strong>IGF-1</strong></td><td>合成代谢</td><td>肝脏产生增加</td><td>介导GH作用、促进肌肉生长</td><td>持续数小时</td></tr>
+        <tr><td><strong>儿茶酚胺</strong></td><td>分解代谢</td><td>急性升高</td><td>动员脂肪和碳水、心输出量增加</td><td>30-60min</td></tr>
+      </tbody>
+    </table>
+
+    <div class="exam-tip animate-in">
+      CSCS考试重点：皮质醇/睾酮比值（T/C ratio）是评估过度训练和恢复不足的经典指标。比值持续下降提示恢复不足或过度训练风险。
+    </div>
+
+    <h3>1.4 交感 vs 副交感神经恢复 Sympathetic vs Parasympathetic</h3>
+    <p><strong>交感神经系统（SNS）</strong>在训练中主导"战或逃"反应，训练后应逐渐降低其活性。<strong>副交感神经系统（PNS）</strong>主导"休息与消化"，促进恢复。理想的恢复应促进从SNS主导向PNS主导的转换。</p>
+    <p>心率变异性（HRV）是评估这种转换的无创指标：HRV升高 = PNS占优 = 恢复良好；HRV降低 = SNS占优 = 恢复不足。</p>
+
+    <h3>1.5 炎症反应作为恢复机制 Inflammation as Recovery</h3>
+
+    <div class="annotation-box animate-in">
+      <strong>为什么某些炎症对适应是必要的？</strong><br>
+      急性炎症是组织修复的启动信号。巨噬细胞（macrophages）浸润受损肌肉，清除坏死组织碎片，释放生长因子（如IGF-1、FGF）和细胞因子（如IL-6、IL-10），这些信号分子激活卫星细胞（satellite cells）增殖与分化，最终完成肌纤维修复与重塑。如果用抗炎药物或冷疗完全抑制急性炎症，会削弱这些修复信号，导致适应不良。这就是为什么NSCA建议在训练后24-48小时内避免过度使用抗炎干预。
+    </div>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>类型</th><th>特征</th><th>持续时间</th><th>作用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>急性炎症 Acute</strong></td><td>红、肿、热、痛；中性粒细胞/巨噬细胞浸润</td><td>24-72小时</td><td>启动修复、清除坏死组织、释放修复信号</td></tr>
+        <tr><td><strong>慢性炎症 Chronic</strong></td><td>低度持续性；系统性炎症标志物升高</td><td>数周至数月</td><td>阻碍恢复、增加损伤风险、与过度训练相关</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.6 肌肉损伤与修复 Muscle Damage and Repair</h3>
+    <p><strong>延迟性肌肉酸痛（DOMS）</strong>通常在运动后12-24小时出现，48-72小时达峰。其机制包括：</p>
+    <ul>
+      <li><strong>机械损伤：</strong>离心收缩（eccentric contraction）导致肌节（sarcomere）Z线断裂</li>
+      <li><strong>钙离子失衡：</strong>肌膜损伤导致Ca²⁺内流，激活蛋白酶（calpains）降解细胞骨架</li>
+      <li><strong>炎症级联：</strong>损伤组织释放趋化因子，招募炎症细胞</li>
+      <li><strong>敏感化：</strong>缓激肽（bradykinin）、前列腺素（prostaglandins）和P物质降低痛觉阈值</li>
+    </ul>
+
+    <div class="key-concept animate-in">
+      <h3>卫星细胞与肌核域理论</h3>
+      <p><strong>卫星细胞（Satellite Cells）</strong>是位于肌纤维基底膜与肌膜之间的干细胞。肌肉损伤后，卫星细胞被激活，增殖并与现有肌纤维融合，提供新的细胞核（myonuclei）。<strong>肌核域理论（Myonuclear Domain Theory）</strong>认为每个细胞核控制一定体积的细胞质（即"域"），肌纤维增大需要成比例增加细胞核数量，而卫星细胞融合是提供新核的主要途径。这就是为什么充分恢复对肌肉生长至关重要——卫星细胞的激活和融合需要时间。</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2 -->
+  <!-- ============================================================ -->
+  <section id="sec2">
+    <h2 class="animate-in">2. 睡眠与恢复 Sleep & Recovery</h2>
+
+    <div class="key-concept animate-in">
+      <h3>核心概念</h3>
+      <p>睡眠是人体最强大的恢复工具。在深度睡眠期间，生长激素分泌达到峰值，蛋白质合成加速，免疫功能增强，记忆巩固发生。睡眠不足会显著损害运动表现、增加 injury risk 并扰乱激素环境。</p>
+    </div>
+
+    <h3>2.1 睡眠阶段与恢复功能 Sleep Stages</h3>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>阶段</th><th>名称</th><th>占比</th><th>恢复功能</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>NREM 1</strong></td><td>入睡期 Light sleep</td><td>5%</td><td>过渡阶段，肌肉逐渐放松</td></tr>
+        <tr><td><strong>NREM 2</strong></td><td>浅睡眠 Light sleep</td><td>45-55%</td><td>体温下降，心率减慢，运动学习巩固</td></tr>
+        <tr><td><strong>NREM 3</strong></td><td>深度睡眠 Deep sleep / SWS</td><td>15-25%</td><td><strong>GH分泌峰值</strong>，组织修复，免疫增强，糖原补充</td></tr>
+        <tr><td><strong>REM</strong></td><td>快速眼动睡眠</td><td>20-25%</td><td>记忆巩固，情绪调节，神经可塑性</td></tr>
+      </tbody>
+    </table>
+
+    <div class="annotation-box animate-in">
+      <strong>为什么睡眠是第一恢复工具？</strong><br>
+      证据总结：① 深度睡眠期间GH分泌量占全天的70%以上，直接驱动组织修复和肌肉生长；② 睡眠剥夺6天可使睾酮水平降低10-15%；③ 睡眠不足(< 6h)使受伤风险增加1.7倍（研究：Mah et al., 2011）；④ 认知功能（反应时间、决策）在睡眠剥夺后下降幅度与酒精中毒相当；⑤ 睡眠不足使胰岛素敏感性降低30%，影响糖原恢复和营养利用。
+    </div>
+
+    <h3>2.2 睡眠剥夺的影响 Effects of Sleep Deprivation</h3>
+
+    <div class="card-danger card animate-in">
+      <h4>⚠️ 睡眠不足的系统性影响</h4>
+      <ul>
+        <li><strong>运动表现：</strong>力量下降5-10%，爆发力下降3-5%，反应时间延长10-15%</li>
+        <li><strong>受伤风险：</strong>增加1.7倍（青少年运动员增加2.7倍）</li>
+        <li><strong>代谢：</strong>胰岛素敏感性降低，瘦素（leptin）下降，饥饿素（ghrelin）上升，体重增加风险</li>
+        <li><strong>激素：</strong>睾酮降低，皮质醇升高，GH分泌减少，IGF-1下降</li>
+        <li><strong>免疫：</strong>NK细胞活性降低，上呼吸道感染风险增加</li>
+        <li><strong>心理：</strong>情绪波动、焦虑、抑郁症状增加，训练动机下降</li>
+      </ul>
+    </div>
+
+    <h3>2.3 推荐睡眠时长 Recommendations</h3>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>人群</th><th>最低推荐</th><th>理想范围</th><th>备注</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>普通成人</td><td>7小时</td><td>7-9小时</td><td>NSCA / AASM建议</td></tr>
+        <tr><td>运动员（训练期）</td><td>8小时</td><td>8-10小时</td><td>高训练负荷需求更多恢复</td></tr>
+        <tr><td>青少年运动员</td><td>8小时</td><td>9-10小时</td><td>生长发育需求 + 训练恢复</td></tr>
+        <tr><td>赛前/密集训练期</td><td>8小时</td><td>9-11小时</td><td>可增加午睡补充</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2.4 睡眠卫生策略 Sleep Hygiene</h3>
+    <ul>
+      <li><strong>规律作息：</strong>每天同一时间入睡和起床（包括周末），稳定昼夜节律</li>
+      <li><strong>环境优化：</strong>卧室温度18-20°C，完全黑暗（遮光窗帘），安静环境</li>
+      <li><strong>光照管理：</strong>早晨接受自然光照射（15-30min），晚间避免蓝光（手机、电脑）</li>
+      <li><strong>咖啡因截止：</strong>训练后至少6小时避免咖啡因（半衰期5-6小时）</li>
+      <li><strong>酒精限制：</strong>酒精抑制REM睡眠，即使少量也影响睡眠质量</li>
+      <li><strong>睡前程序：</strong>建立放松的睡前仪式（阅读、拉伸、呼吸练习）</li>
+      <li><strong>避免过饱/过饿：</strong>睡前2-3小时避免大量进食，但可少量碳水零食</li>
+    </ul>
+
+    <h3>2.5 午睡策略 Napping Guidelines</h3>
+
+    <div class="card-success card animate-in">
+      <h4>✅ 最佳午睡方案</h4>
+      <ul>
+        <li><strong>时长：</strong>20-30分钟（避免进入深度睡眠，防止睡眠惯性 sleep inertia）</li>
+        <li><strong>时机：</strong>午餐后1-2pm（符合昼夜节律低谷期）</li>
+        <li><strong>避免：</strong>下午3点后午睡，以免干扰夜间睡眠</li>
+        <li><strong>运动员午睡：</strong>可延长至60-90分钟（完整睡眠周期），但需预留30min恢复清醒</li>
+        <li><strong>赛后午睡：</strong>强烈推荐，可显著加速恢复</li>
+      </ul>
+    </div>
+
+    <h3>2.6 昼夜节律与表现 Circadian Rhythm</h3>
+    <p>体温、激素分泌和运动表现均呈现昼夜节律波动。核心体温在下午4-6pm达到峰值，此时力量、爆发力和反应时间通常最佳。皮质醇在早晨6-8am达峰（帮助觉醒），GH在入睡后1-2小时达峰。训练安排应尽量与昼夜节律同步。</p>
+
+    <div class="exam-tip animate-in">
+      考试常见考点：深度睡眠（NREM 3）是GH分泌的主要时段，REM睡眠主要负责记忆巩固和情绪调节。睡眠剥夺首先影响REM睡眠（因为REM主要出现在后半夜）。
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 3 -->
+  <!-- ============================================================ -->
+  <section id="sec3">
+    <h2 class="animate-in">3. 主动恢复 vs 被动恢复 Active vs Passive Recovery</h2>
+
+    <div class="key-concept animate-in">
+      <h3>核心概念</h3>
+      <p><strong>主动恢复（Active Recovery）</strong>指在训练后进行低强度运动（通常为最大心率的30-60%），通过增加血流促进代谢废物清除和营养物质输送。<strong>被动恢复（Passive Recovery）</strong>指完全休息或静止不动。大多数研究支持主动恢复在多数情况下优于被动恢复。</p>
+    </div>
+
+    <h3>3.1 主动恢复的机制 Mechanisms</h3>
+    <ul>
+      <li><strong>增加血流量：</strong>低强度运动使肌肉泵作用增强，加速静脉回流，促进代谢废物（乳酸、H⁺）清除</li>
+      <li><strong>促进淋巴回流：</strong>运动帮助淋巴系统排出组织间液，减少肿胀</li>
+      <li><strong>维持肌肉泵功能：</strong>防止血液在下肢淤积，维持心血管功能</li>
+      <li><strong>神经调节：</strong>低强度运动促进副交感神经激活，加速从SNS到PNS的转换</li>
+      <li><strong>心理效应：</strong>维持运动习惯感，减少完全停训带来的心理负担</li>
+    </ul>
+
+    <h3>3.2 主动恢复方案 Active Recovery Protocols</h3>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>参数</th><th>推荐范围</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>强度</strong></td><td>最大心率的30-60%</td><td>主观感觉"轻松"，可正常对话</td></tr>
+        <tr><td><strong>持续时间</strong></td><td>10-30分钟</td><td>取决于训练量和恢复需求</td></tr>
+        <tr><td><strong>时机</strong></td><td>训练后立即或24h内</td><td>越早开始效果越好</td></tr>
+        <tr><td><strong>方式</strong></td><td>骑车、步行、游泳、轻度拉伸</td><td>低冲击、全身性运动最佳</td></tr>
+        <tr><td><strong>频率</strong></td><td>每天或训练日次日</td><td>密集训练期尤为重要</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.3 被动恢复 Passive Recovery</h3>
+    <p>被动恢复包括完全休息、卧床、静坐等。其适用场景包括：</p>
+    <ul>
+      <li>急性损伤后（遵循POLICE/PEACE&LOVE原则）</li>
+      <li>极度疲劳或过度训练状态下</li>
+      <li>疾病或感染期间</li>
+      <li>睡眠不足时（优先补觉而非主动恢复）</li>
+    </ul>
+
+    <div class="annotation-box animate-in">
+      <strong>为什么主动恢复在大多数情况下优于被动恢复？</strong><br>
+      核心原因是血流动力学差异：主动恢复通过肌肉泵效应增加心输出量和局部血流（可增加3-5倍），加速代谢废物清除和营养物质输送。被动恢复时血流仅维持基础水平，清除速率显著降低。研究显示主动恢复可使乳酸清除速率提高约50%。此外，主动恢复维持了从训练到恢复的平滑过渡，避免了突然停训导致的血液淤积和心血管功能骤降。但在急性损伤初期（0-72h），被动休息（保护、冰敷、加压、抬高）仍然是首选，因为此时需要减少血流以控制肿胀和出血。
+    </div>
+
+    <div class="exam-tip animate-in">
+      CSCS考试常考：主动恢复的最佳强度为最大心率的30-60%（或< 4 mmol/L血乳酸）。高于此强度反而增加代谢需求，低于此强度则泵效应不足。
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 4 -->
+  <!-- ============================================================ -->
+  <section id="sec4">
+    <h2 class="animate-in">4. 冷疗法详解 Cold Therapy / Cryotherapy</h2>
+
+    <div class="key-concept animate-in">
+      <h3>核心概念</h3>
+      <p>冷疗法通过降低组织温度产生血管收缩、减缓神经传导速度和降低代谢率，从而减轻疼痛、减少肿胀和炎症。但近年研究揭示了一个重要争议：过度冷疗可能通过抑制炎症反应而削弱长期训练适应。</p>
+    </div>
+
+    <h3>4.1 作用机制 Mechanisms of Action</h3>
+    <ul>
+      <li><strong>血管收缩（Vasoconstriction）：</strong>降低组织温度 → 血管收缩 → 减少局部血流 → 减少出血和水肿</li>
+      <li><strong>神经传导减慢：</strong>降低感觉神经传导速度（约2.5m/s/°C下降）→ 镇痛效果</li>
+      <li><strong>代谢率降低：</strong>组织温度每降低10°C，代谢率降低约50% → 减少继发性损伤</li>
+      <li><strong>肌肉痉挛缓解：</strong>降低肌梭敏感性和γ运动神经元活性</li>
+      <li><strong>炎症调节：</strong>减少中性粒细胞浸润和炎症介质释放</li>
+    </ul>
+
+    <h3>4.2 冷疗类型 Types</h3>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>类型</th><th>温度</th><th>持续时间</th><th>特点</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>冷水浸泡 CWI</strong></td><td>10-15°C</td><td>10-15分钟</td><td>全身浸没，效果均匀，证据最多</td></tr>
+        <tr><td><strong>冰浴 Ice Bath</strong></td><td>5-10°C</td><td>5-10分钟</td><td>更冷，可能不舒适</td></tr>
+        <tr><td><strong>冰敷 Ice Pack</strong></td><td>约0°C（隔布）</td><td>15-20分钟</td><td>局部应用，适合特定部位</td></tr>
+        <tr><td><strong>冷喷 Cold Spray</strong></td><td>约-40°C蒸发</td><td>10-15秒</td><td>表面冷却，浅层镇痛</td></tr>
+        <tr><td><strong>全身冷疗 WBC</strong></td><td>-110至-140°C</td><td>2-3分钟</td><td>极端低温，争议大，昂贵</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.3 冷水浸泡方案 CWI Protocol</h3>
+    <div class="protocol-step"><span class="step-num">1</span><span>温度：10-15°C（最常用12°C）</span></div>
+    <div class="protocol-step"><span class="step-num">2</span><span>持续时间：10-15分钟</span></div>
+    <div class="protocol-step"><span class="step-num">3</span><span>时机：训练后尽快开始（理想在30分钟内）</span></div>
+    <div class="protocol-step"><span class="step-num">4</span><span>浸没深度：至腰部或胸部（确保下肢完全浸没）</span></div>
+    <div class="protocol-step"><span class="step-num">5</span><span>频率：高强度训练日或赛间恢复</span></div>
+
+    <div class="annotation-box animate-in">
+      <strong>冷疗争议：恢复 vs 适应的两难</strong><br>
+      这是CSCS考试的高级考点。CWI确实能有效减轻DOMS和主观疲劳感，但多项研究（Roberts et al., 2015; Fyfe et al., 2019）表明，训练后常规使用CWI会抑制mTOR信号通路、减少卫星细胞活化、降低蛋白质合成，从而削弱肌肥大和力量增长的长期适应。其机制与抑制急性炎症反应有关——而炎症是启动修复和适应的必要信号。<br><br>
+      <strong>实用建议：</strong>在以增肌或力量为主要目标的训练阶段，避免训练后立即冷疗；在赛季中需要快速恢复以维持比赛表现时，可短期使用CWI。这是"恢复需求"与"适应需求"之间的权衡。
+    </div>
+
+    <h3>4.4 禁忌症 When NOT to Use</h3>
+    <ul>
+      <li>雷诺氏综合征（Raynaud's disease）</li>
+      <li>冷球蛋白血症（Cryoglobulinemia）</li>
+      <li>冷敏感性荨麻疹</li>
+      <li>开放性伤口或感染区域</li>
+      <li>周围神经病变（感觉缺失区域）</li>
+      <li><strong>以长期适应为目标的训练后（增肌期）</strong></li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 5 -->
+  <!-- ============================================================ -->
+  <section id="sec5">
+    <h2 class="animate-in">5. 热疗法详解 Heat Therapy</h2>
+
+    <div class="key-concept animate-in">
+      <h3>核心概念</h3>
+      <p>热疗法通过升高组织温度引起血管扩张、增加血流、提高组织延展性，主要用于慢性疼痛、肌肉僵硬和活动前准备。热疗与冷疗的应用时机截然不同，错误使用可能加重病情。</p>
+    </div>
+
+    <h3>5.1 作用机制</h3>
+    <ul>
+      <li><strong>血管扩张（Vasodilation）：</strong>增加局部血流 → 加速营养输送和代谢废物清除</li>
+      <li><strong>组织延展性增加：</strong>胶原纤维弹性增加 → 有利于拉伸和关节活动度恢复</li>
+      <li><strong>痛觉阈值升高：</strong>热刺激通过门控理论（Gate Control Theory）抑制痛觉传导</li>
+      <li><strong>肌肉松弛：</strong>降低肌梭敏感性，减轻肌肉痉挛</li>
+      <li><strong>代谢率增加：</strong>组织温度升高 → 酶活性增加 → 组织修复加速</li>
+    </ul>
+
+    <h3>5.2 热疗类型</h3>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>类型</th><th>温度</th><th>持续时间</th><th>应用部位</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>热敷 Hot Pack</strong></td><td>40-45°C</td><td>15-20分钟</td><td>大肌群（腰背、肩颈）</td></tr>
+        <tr><td><strong>温水浸泡</strong></td><td>36-40°C</td><td>15-30分钟</td><td>全身或局部</td></tr>
+        <tr><td><strong>桑拿 Sauna</strong></td><td>70-100°C（干热）</td><td>10-20分钟</td><td>全身（促进GH分泌）</td></tr>
+        <tr><td><strong>石蜡浴 Paraffin</strong></td><td>52-54°C</td><td>20-30分钟</td><td>手、足等小关节</td></tr>
+        <tr><td><strong>红外线</strong></td><td>深层渗透</td><td>15-30分钟</td><td>局部，穿透深度2-3cm</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.3 冷热疗法决策 Cold vs Heat Decision Tree</h3>
+
+    <div class="annotation-box animate-in">
+      <strong>冷热选择决策流程</strong><br>
+      <strong>急性损伤（0-72小时）→ 冷疗：</strong>肿胀、疼痛、急性炎症期 → RICE/PEACE原则<br>
+      <strong>亚急性期（72h-2周）→ 对比疗法或交替：</strong>肿胀减轻但仍需控制<br>
+      <strong>慢性问题（>2周）→ 热疗：</strong>肌肉僵硬、慢性疼痛、活动前准备<br>
+      <strong>训练前准备 → 热疗或动态热身：</strong>增加组织温度和延展性<br>
+      <strong>训练后恢复 → 根据目标选择：</strong>快速恢复用冷疗（短期），长期适应避免冷疗
+    </div>
+
+    <h3>5.4 对比水疗 Contrast Water Therapy (CWT)</h3>
+    <p>CWT交替使用热水（38-40°C, 1min）和冷水（10-15°C, 1min），通常进行3-5个循环，以冷水结束。其机制利用血管的交替扩张和收缩（"血管泵"效应），促进血液循环和代谢废物清除。研究表明CWT在改善主观恢复感方面与CWI效果相当，但可能更好地维持训练适应。</p>
+
+    <div class="exam-tip animate-in">
+      热疗禁忌症：急性损伤/炎症、出血倾向、感觉障碍区域、感染区域、恶性肿瘤区域。考试常问"什么时候不该用热？"——答案：急性期（48-72h内）。
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 6 -->
+  <!-- ============================================================ -->
+  <section id="sec6">
+    <h2 class="animate-in">6. 压缩疗法 Compression Therapy</h2>
+
+    <div class="key-concept animate-in">
+      <h3>核心概念</h3>
+      <p>压缩疗法通过外部施加压力减少组织间隙液体积聚、增强静脉回流、减少肌肉振荡，从而加速恢复。包括间歇性气压压缩（IPC）设备和分级压缩服装两大类。</p>
+    </div>
+
+    <h3>6.1 压缩疗法机制</h3>
+    <ul>
+      <li><strong>减少肿胀：</strong>外部压力增加组织间压，促进淋巴和静脉回流</li>
+      <li><strong>增强静脉回流：</strong>分级压缩（脚踝压力最高，向近端递减）帮助静脉血回流心脏</li>
+      <li><strong>减少肌肉振荡：</strong>运动中压缩服装减少肌肉振动，可能降低微损伤</li>
+      <li><strong>本体感觉增强：</strong>皮肤压缩刺激机械感受器，可能改善运动控制</li>
+      <li><strong>代谢废物清除：</strong>改善循环可能加速乳酸等代谢物清除</li>
+    </ul>
+
+    <h3>6.2 压缩类型</h3>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>类型</th><th>机制</th><th>压力范围</th><th>使用场景</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>IPC 间歇气压</strong></td><td>气囊序贯充气/放气</td><td>30-60 mmHg</td><td>训练后恢复，临床环境</td></tr>
+        <tr><td><strong>分级压缩袜</strong></td><td>持续梯度压力</td><td>15-30 mmHg（1-3级）</td><td>跑后恢复、旅行、站立</td></tr>
+        <tr><td><strong>压缩裤/袖</strong></td><td>目标肌群覆盖</td><td>15-25 mmHg</td><td>训练后穿着</td></tr>
+        <tr><td><strong>绷带加压</strong></td><td>弹性绷带缠绕</td><td>可变</td><td>急性损伤（PEACE原则）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>6.3 压缩等级 Compression Classes</h3>
+    <table class="animate-in">
+      <thead>
+        <tr><th>等级</th><th>压力 (mmHg)</th><th>适应症</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Class I</td><td>15-20</td><td>轻度肿胀，预防性使用，运动恢复</td></tr>
+        <tr><td>Class II</td><td>20-30</td><td>中度静脉功能不全，运动后恢复</td></tr>
+        <tr><td>Class III</td><td>30-40</td><td>重度静脉疾病（需医生指导）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>6.4 实用指南 Practical Guidelines</h3>
+    <ul>
+      <li><strong>穿着时机：</strong>训练后尽快穿着，持续2-4小时或过夜</li>
+      <li><strong>IPC使用：</strong>每次20-30分钟，训练后尽快开始</li>
+      <li><strong>选择依据：</strong>压缩袜适合日常使用，IPC设备效果可能更强</li>
+      <li><strong>正确尺码：</strong>根据腿围测量选择，过大无效，过紧有害</li>
+    </ul>
+
+    <div class="annotation-box animate-in">
+      <strong>压缩疗法证据：中等强度</strong><br>
+      系统性综述（Hill et al., 2014; Venter et al., 2021）显示压缩服装在减轻DOMS和改善主观恢复方面有中等效果，但在改善客观运动表现方面证据不一致。IPC设备的研究结果更积极，但设备昂贵且不便携。总体而言，压缩疗法是一种安全的辅助恢复手段，但不应作为主要恢复策略。其最大的优势在于无副作用且可与其他恢复方法联合使用。
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 7 -->
+  <!-- ============================================================ -->
+  <section id="sec7">
+    <h2 class="animate-in">7. 按摩与软组织治疗 Massage & Soft Tissue</h2>
+
+    <div class="key-concept animate-in">
+      <h3>核心概念</h3>
+      <p>运动按摩（Sports Massage）结合多种手法技术，旨在减轻肌肉酸痛、改善关节活动度、促进放松和心理恢复。自我筋膜放松（如泡沫轴）已成为运动员常用的恢复工具。</p>
+    </div>
+
+    <h3>7.1 运动按摩手法 Massage Techniques</h3>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>手法</th><th>技术描述</th><th>主要作用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>轻抚法 Effleurage</strong></td><td>沿肌纤维方向长推，压力由轻到中</td><td>促进血液/淋巴回流，放松，评估组织状态</td></tr>
+        <tr><td><strong>揉捏法 Petrissage</strong></td><td>揉、捏、挤压肌肉组织</td><td>改善局部血流，松解粘连，减轻肌肉紧张</td></tr>
+        <tr><td><strong>摩擦法 Friction</strong></td><td>深层横向或纵向摩擦，针对特定点</td><td>松解疤痕组织，改善纤维排列</td></tr>
+        <tr><td><strong>叩击法 Tapotement</strong></td><td>快速节律性拍打、砍击</td><td>刺激神经兴奋，增加血流（运动前使用）</td></tr>
+        <tr><td><strong>振动法 Vibration</strong></td><td>快速摇晃或振颤</td><td>放松肌肉，减轻痉挛</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.2 按摩的益处</h3>
+    <ul>
+      <li><strong>生理：</strong>减轻肌肉酸痛（DOMS），改善关节活动度，促进淋巴回流</li>
+      <li><strong>心理：</strong>降低焦虑和皮质醇水平，增加副交感神经活性，改善情绪</li>
+      <li><strong>神经：</strong>降低肌肉张力，改善本体感觉</li>
+    </ul>
+
+    <h3>7.3 自我筋膜释放 Self-Myofascial Release (SMR)</h3>
+    <ul>
+      <li><strong>泡沫轴 Foam Roller：</strong>利用自身体重产生压力，适合大肌群（股四头肌、腘绳肌、IT带、背部）</li>
+      <li><strong>筋膜球 Lacrosse Ball：</strong>更精确的压力点，适合深层组织（臀部、足底、肩胛周围）</li>
+      <li><strong>使用指南：</strong>每个紧张区域滚动30-120秒，在痛点停留20-30秒并深呼吸</li>
+      <li><strong>时机：</strong>训练前（激活）和训练后（放松）均可使用</li>
+    </ul>
+
+    <h3>7.4 触发点治疗 Trigger Point Therapy</h3>
+    <p><strong>触发点（Trigger Point）</strong>是肌肉内可触摸的紧张条索中的高度敏感点，可引起局部疼痛和牵涉痛。治疗方式包括直接按压（ischemic compression）、拉伸和干针（dry needling）。</p>
+
+    <h3>7.5 器械辅助软组织松动 IASTM</h3>
+    <p>使用特殊工具（如Graston、IASTM刀）对软组织施加压力，旨在改善筋膜活动度、促进胶原重塑。适用于慢性软组织问题和疤痕组织。</p>
+
+    <div class="annotation-box animate-in">
+      <strong>按摩是心理多于生理？</strong><br>
+      研究分析（Crane et al., 2012; Poppendieck et al., 2016）显示，按摩在减轻DOMS方面效果量（effect size）为小到中等，但主观放松感和心理恢复效果一致且显著。按摩降低皮质醇（约30%）、增加血清素和多巴胺的效果在多项研究中得到验证。这提示按摩的恢复效益中，心理和神经内分泌调节可能比纯粹的机械效应更重要。对于运动员而言，心理恢复本身就是有价值的恢复——降低焦虑、改善睡眠质量、增强训练动机。
+    </div>
+
+    <div class="exam-tip animate-in">
+      按摩禁忌症：急性损伤/炎症区域、感染/皮肤病变、深静脉血栓（DVT）、骨折未愈合、肿瘤区域。考试常考"何时不该按摩"。
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 8 -->
+  <!-- ============================================================ -->
+  <section id="sec8">
+    <h2 class="animate-in">8. 拉伸与柔韧性 Stretching & Flexibility</h2>
+
+    <div class="key-concept animate-in">
+      <h3>核心概念</h3>
+      <p>柔韧性（Flexibility）是关节在其全活动范围内运动的能力。拉伸是改善柔韧性的主要手段，但不同类型拉伸的使用时机和效果差异很大。动态拉伸用于活动前准备，静态拉伸用于活动后放松。</p>
+    </div>
+
+    <h3>8.1 拉伸类型</h3>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>类型</th><th>技术描述</th><th>最佳时机</th><th>持续时间</th><th>效果</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>静态拉伸 Static</strong></td><td>缓慢拉伸至终点并保持</td><td>训练后/独立柔韧训练</td><td>15-60秒/次</td><td>改善ROM，降低肌肉张力</td></tr>
+        <tr><td><strong>动态拉伸 Dynamic</strong></td><td>有控制的运动中拉伸</td><td>训练前热身</td><td>8-12次/动作</td><td>增加温度，激活肌肉，改善ROM</td></tr>
+        <tr><td><strong>PNF拉伸</strong></td><td>收缩-放松循环</td><td>独立柔韧训练</td><td>6秒收缩 + 30秒拉伸</td><td>最有效的ROM改善方法</td></tr>
+        <tr><td><strong>弹震式 Ballistic</strong></td><td>快速弹跳式拉伸</td><td>不推荐常规使用</td><td>多次弹跳</td><td>可能增加损伤风险</td></tr>
+        <tr><td><strong>主动拉伸 Active</strong></td><td>拮抗肌收缩拉伸目标肌</td><td>热身/激活</td><td>保持10-15秒</td><td>改善主动ROM和控制</td></tr>
+      </tbody>
+    </table>
+
+    <h3>8.2 PNF拉伸技术详解</h3>
+    <p><strong>本体感觉神经肌肉促进法（PNF）</strong>利用神经反射机制最大化拉伸效果：</p>
+
+    <div class="card-accent card animate-in">
+      <h4>收缩-放松法 Contract-Relax (CR)</h4>
+      <ol>
+        <li>被动拉伸目标肌至终点（30秒）</li>
+        <li>目标肌等长收缩6秒（对抗阻力）</li>
+        <li>放松，被动拉伸至新终点（30秒）</li>
+        <li>重复3-4个循环</li>
+      </ol>
+      <p><strong>原理：</strong>等长收缩激活高尔基腱器官（GTO），触发自体抑制反射（autogenic inhibition），使目标肌在拉伸时更放松。</p>
+    </div>
+
+    <div class="card-accent card animate-in">
+      <h4>收缩-放松-收缩法 Contract-Relax-Agonist Contract (CRAC)</h4>
+      <ol>
+        <li>被动拉伸目标肌至终点（30秒）</li>
+        <li>目标肌等长收缩6秒</li>
+        <li>放松后，<strong>主动收缩拮抗肌</strong>拉伸目标肌</li>
+      </ol>
+      <p><strong>原理：</strong>结合自体抑制和交互抑制（reciprocal inhibition）双重机制，效果更强。</p>
+    </div>
+
+    <h3>8.3 影响柔韧性的因素</h3>
+    <ul>
+      <li><strong>年龄：</strong>胶原交联增加，组织弹性下降</li>
+      <li><strong>性别：</strong>女性通常ROM更大（激素影响、结缔组织差异）</li>
+      <li><strong>温度：</strong>组织温度升高 → 弹性增加 → ROM改善</li>
+      <li><strong>训练历史：</strong>规律拉伸训练可显著改善ROM</li>
+      <li><strong>解剖因素：</strong>关节结构、骨形状、韧带弹性</li>
+      <li><strong>神经因素：</strong>肌肉张力、疼痛感知、GTO敏感性</li>
+    </ul>
+
+    <h3>8.4 柔韧性评估</h3>
+    <ul>
+      <li><strong>坐位体前屈 Sit-and-Reach：</strong>评估腘绳肌和下背柔韧性</li>
+      <li><li><strong>肩部柔韧性：</strong>背后拉手距离（Shoulder Reach Behind）</li>
+      <li><strong>直腿抬高 SLR：</strong>评估腘绳肌柔韧性</li>
+      <li><strong>关节角度计 Goniometry：</strong>精确测量各关节ROM</li>
+      <li><strong>功能性动作筛查 FMS：</strong>综合评估多个关节柔韧性</li>
+    </ul>
+
+    <div class="annotation-box animate-in">
+      <strong>动态在前，静态在后——证据总结</strong><br>
+      系统性综述（Simic et al., 2013; Opplert & Babault, 2018）明确表明：训练前静态拉伸会降低力量输出（约5-7%）、爆发力（约2-3%）和垂直跳跃高度，且不会降低受伤风险。相比之下，动态拉伸在增加肌肉温度、激活神经肌肉系统的同时维持或提升运动表现。因此，NSCA和ACSM均建议：训练前用动态热身替代静态拉伸，静态拉伸保留在训练后或独立的柔韧性训练课中。
+    </div>
+
+    <div class="exam-tip animate-in">
+      CSCS考试高频考点：训练前静态拉伸会暂时降低力量和爆发力（尤其在青少年运动员中更明显），但不影响受伤风险。训练后静态拉伸可改善ROM且无负面影响。
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 9 -->
+  <!-- ============================================================ -->
+  <section id="sec9">
+    <h2 class="animate-in">9. 心理恢复 Psychological Recovery</h2>
+
+    <div class="key-concept animate-in">
+      <h3>核心概念</h3>
+      <p>心理恢复（Psychological Recovery）指通过策略性干预减轻训练和比赛带来的心理疲劳、认知负荷和情绪压力，恢复认知功能、动机和心理韧性。这是恢复金字塔中常被忽视但对持续高水平表现至关重要的层面。</p>
+    </div>
+
+    <h3>9.1 心理疲劳 Mental Fatigue</h3>
+    <p>心理疲劳是由长期认知需求和情绪压力累积引起的主观疲惫状态，表现为注意力下降、决策能力减弱、训练动机降低和情绪波动。研究表明心理疲劳可使运动表现降低15-20%，其影响程度可与生理疲劳相当。</p>
+
+    <h3>9.2 压力管理技术 Stress Management</h3>
+    <ul>
+      <li><strong>渐进性肌肉放松（PMR）：</strong>系统性紧张-放松各肌群，感知紧张与放松的差异</li>
+      <li><strong>呼吸技巧：</strong>腹式呼吸（4-7-8呼吸法）、箱式呼吸（4-4-4-4）</li>
+      <li><strong>意象训练（Imagery）：</strong>可视化放松场景或成功表现</li>
+      <li><strong>认知重构：</strong>识别和改变消极思维模式</li>
+    </ul>
+
+    <h3>9.3 正念与冥想 Mindfulness & Meditation</h3>
+    <ul>
+      <li><strong>正念冥想：</strong>不评判地觉察当下，通常10-20分钟/天</li>
+      <li><strong>身体扫描：</strong>系统性觉察身体各部位感受</li>
+      <li><strong>行走冥想：</strong>结合低强度运动和正念觉察</li>
+      <li><strong>证据：</strong>8周正念训练可降低皮质醇水平、改善注意力和情绪调节（Bühlmayer et al., 2017）</li>
+    </ul>
+
+    <h3>9.4 社会支持 Social Support</h3>
+    <p>社会支持是心理恢复的重要缓冲器：</p>
+    <ul>
+      <li><strong>情感支持：</strong>队友和教练的鼓励与共情</li>
+      <li><strong>信息支持：</strong>教练的建设性反馈和指导</li>
+      <li><strong>团队活动：</strong>非训练的社交活动（聚餐、游戏）可增强归属感</li>
+      <li><strong>家庭支持：</strong>家人对运动员职业选择的理解和支持</li>
+    </ul>
+
+    <h3>9.5 心理负荷周期化 Periodization of Psychological Load</h3>
+    <p>心理负荷应像训练负荷一样进行周期化管理：</p>
+    <ul>
+      <li>高强度训练/比赛期安排更多的心理恢复策略</li>
+      <li>过渡期安排心理脱钩（psychological detachment）活动</li>
+      <li>赛季前建立心理韧性储备</li>
+      <li>监控主观疲劳感、训练动机和情绪状态</li>
+    </ul>
+
+    <div class="annotation-box animate-in">
+      <strong>被忽视但至关重要</strong><br>
+      心理恢复在传统恢复方案中常被低估，但研究一致表明心理状态直接影响生理恢复。慢性心理压力通过HPA轴升高皮质醇，抑制免疫功能，干扰睡眠质量，延缓组织修复。认知疲劳还会降低训练质量，形成"练不好 → 更疲劳 → 更练不好"的恶性循环。顶级运动队已开始配备运动心理学家，将心理恢复纳入系统恢复方案。对于CSCS从业者，理解心理恢复并将其整合到综合恢复计划中是关键能力。
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 10 -->
+  <!-- ============================================================ -->
+  <section id="sec10">
+    <h2 class="animate-in">10. 营养恢复策略 Nutritional Recovery</h2>
+
+    <div class="key-concept animate-in">
+      <h3>核心概念</h3>
+      <p>营养是恢复的基石。没有充足的营养支持，其他所有恢复手段的效果都会大打折扣。训练后的营养干预主要包括三大目标：补充糖原、修复肌肉组织和重新水合。</p>
+    </div>
+
+    <h3>10.1 训练后营养时机 Post-Exercise Nutrition Timing</h3>
+
+    <div class="card-success card animate-in">
+      <h4>✅ "合成代谢窗口" Anabolic Window</h4>
+      <p>传统认为训练后30-60分钟是营养摄入的"黄金窗口"，但近年研究表明这个窗口可能比想象的更宽（特别是对于非空腹训练者）。然而，训练后尽早摄入营养仍然是最佳实践。</p>
+      <ul>
+        <li><strong>碳水化合物：</strong>训练后立即开始，持续2-6小时</li>
+        <li><strong>蛋白质：</strong>训练后2小时内摄入20-40g优质蛋白</li>
+        <li><strong>液体：</strong>训练后立即开始重新水合</li>
+      </ul>
+    </div>
+
+    <h3>10.2 糖原补充 Carbohydrate Replenishment</h3>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>参数</th><th>推荐</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>摄入量</strong></td><td>1.0-1.2 g/kg/h</td><td>前4小时内（高训练量时更高）</td></tr>
+        <tr><td><strong>类型</strong></td><td>高GI碳水化合物</td><td>快速吸收，最大化糖原合成速率</td></tr>
+        <tr><td><strong>时机</strong></td><td>训练后立即开始</td><td>糖原合酶活性在运动后最高</td></tr>
+        <tr><td><strong>配合</strong></td><td>与蛋白质同服</td><td>蛋白质可促进胰岛素分泌，进一步加速糖原合成</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>糖原合成速率：</strong>休息状态下约5 mmol/kg/h，训练后可达7-10 mmol/kg/h（摄入碳水后）。完全恢复肌糖原储备通常需要24-48小时。</p>
+
+    <h3>10.3 蛋白质与肌肉修复</h3>
+    <ul>
+      <li><strong>摄入量：</strong>训练后20-40g优质蛋白（乳清蛋白吸收最快）</li>
+      <li><strong>氨基酸需求：</strong>亮氨酸（Leucine）是mTOR信号通路的关键激活剂，阈值约2-3g/餐</li>
+      <li><strong>全天蛋白需求：</strong>运动员1.6-2.2 g/kg/天，分4-5餐摄入</li>
+      <li><strong>睡前蛋白：</strong>酪蛋白（casein）30-40g可促进夜间肌肉蛋白质合成</li>
+    </ul>
+
+    <h3>10.4 抗炎食物 Anti-Inflammatory Foods</h3>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>食物/补充剂</th><th>活性成分</th><th>证据强度</th><th>机制</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>酸樱桃汁 Tart Cherry Juice</strong></td><td>花青素</td><td><span class="evidence-badge evidence-strong">Strong</span></td><td>减少氧化应激，降低CRP和IL-6</td></tr>
+        <tr><td><strong>Omega-3鱼油</strong></td><td>EPA/DHA</td><td><span class="evidence-badge evidence-moderate">Moderate</span></td><td>竞争性抑制花生四烯酸通路，减少促炎前列腺素</td></tr>
+        <tr><td><strong>姜黄素 Curcumin</strong></td><td>姜黄素</td><td><span class="evidence-badge evidence-moderate">Moderate</span></td><td>抑制NF-κB通路，减少炎症因子</td></tr>
+        <tr><td><strong>浆果类 Berries</strong></td><td>多酚类</td><td><span class="evidence-badge evidence-moderate">Moderate</span></td><td>抗氧化，减少氧化应激</td></tr>
+        <tr><td><strong>绿茶 Green Tea</strong></td><td>EGCG</td><td><span class="evidence-badge evidence-weak">Weak</span></td><td>抗氧化，轻度抗炎</td></tr>
+      </tbody>
+    </table>
+
+    <h3>10.5 重新水合策略 Rehydration</h3>
+    <ul>
+      <li><strong>目标：</strong>补充汗液丢失的水分和电解质（主要是钠）</li>
+      <li><strong>计算：</strong>每减轻1kg体重 = 约1.5L液体（包括不显性失水）</li>
+      <li><strong>钠补充：</strong>含钠饮料（电解质运动饮料）比纯水更有效维持血浆容量</li>
+      <li><strong>速率：</strong>每小时400-800mL，避免过快导致低钠血症</li>
+      <li><strong>尿液监测：</strong>目标尿液颜色为浅黄色（比色卡1-3级）</li>
+    </ul>
+
+    <div class="annotation-box animate-in">
+      <strong>营养是恢复的基础</strong><br>
+      所有其他恢复手段（冷疗、按摩、压缩等）的效果都建立在充足营养的基础上。没有足够的能量和蛋白质，肌肉无法修复，糖原无法补充，激素环境无法优化。CSCS从业者应首先确保运动员的营养方案到位，再考虑其他恢复策略。研究显示营养干预的效果量（effect size）通常大于大多数被动恢复手段。
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 11 -->
+  <!-- ============================================================ -->
+  <section id="sec11">
+    <h2 class="animate-in">11. 恢复监测 Monitoring Recovery</h2>
+
+    <div class="key-concept animate-in">
+      <h3>核心概念</h3>
+      <p>有效的恢复管理需要客观和主观的监测手段来评估运动员的恢复状态。没有单一的完美指标——最佳实践是结合多种指标（多维监测模型），综合判断恢复程度。</p>
+    </div>
+
+    <h3>11.1 心率变异性 HRV Monitoring</h3>
+    <p><strong>心率变异性（Heart Rate Variability, HRV）</strong>是连续心跳间期（R-R间期）的时间变异，反映自主神经系统平衡。HRV升高 = 副交感神经占优 = 恢复良好；HRV降低 = 交感神经占优 = 恢复不足/过度训练。</p>
+    <ul>
+      <li><strong>测量方式：</strong>晨起静息HRV（最标准化），使用胸带或指夹传感器</li>
+      <li><strong>常用指标：</strong>RMSSD（最推荐，反映副交感活性）、LnRMSSD</li>
+      <li><strong>趋势分析：</strong>关注7天滚动平均值而非单日数据</li>
+      <li><strong>警报阈值：</strong>低于个人基线的>1SD持续3天以上</li>
+    </ul>
+
+    <h3>11.2 静息心率 Resting Heart Rate</h3>
+    <p>晨起静息心率持续升高（>5-7 bpm）可能提示恢复不足、过度训练或即将发生疾病。简单易行但不如HRV敏感。</p>
+
+    <h3>11.3 主观问卷 Subjective Wellness</h3>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>工具</th><th>评估内容</th><th>格式</th><th>使用场景</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>DALDA</strong></td><td>Daily Analysis of Life Demands for Athletes</td><td>35项问卷，A/B/C三级</td><td>日常监控，检测过度训练</td></tr>
+        <tr><td><strong>RESTQ-Sport</strong></td><td>恢复-应激问卷</td><td>76项，19个维度</td><td>综合评估应激和恢复状态</td></tr>
+        <tr><td><strong>ACWR</strong></td><td>急慢性训练负荷比</td><td>基于RPE或GPS数据</td><td>预测损伤风险</td></tr>
+        <tr><td><strong>Wellness问卷</strong></td><td>睡眠质量、疲劳、情绪、肌肉酸痛、压力</td><td>1-5或1-10分</td><td>每日快速评估</td></tr>
+      </tbody>
+    </table>
+
+    <h3>11.4 基于表现的标记 Performance Markers</h3>
+    <ul>
+      <li><strong>垂直跳跃高度：</strong>CMJ（countermovement jump）高度下降>5%提示神经肌肉疲劳</li>
+      <li><strong>握力：</strong>简单快速的全身力量指标</li>
+      <li><strong>短跑时间：</strong>30m冲刺时间延长提示速度能力下降</li>
+      <li><strong>反应时间：</strong>认知功能和中枢疲劳的指标</li>
+    </ul>
+
+    <h3>11.5 生化标记 Biochemical Markers</h3>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>标记物</th><th>反映什么</th><th>临床意义</th><th>局限性</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>CK (肌酸激酶)</strong></td><td>肌肉损伤程度</td><td>升高提示肌肉损伤，恢复中应下降</td><td>个体差异大，不能单独诊断</td></tr>
+        <tr><td><strong>T/C比值</strong></td><td>合成/分解代谢平衡</td><td>比值下降>30%提示过度训练</td><td>受昼夜节律和营养影响</td></tr>
+        <tr><td><strong>IL-6</strong></td><td>炎症状态</td><td>训练后急性升高正常，持续升高异常</td><td>急性期反应，非特异性</td></tr>
+        <tr><td><strong>铁蛋白 Ferritin</strong></td><td>铁储备</td><td>低铁储备影响氧运输和恢复</td><td>需结合血清铁和TIBC</td></tr>
+      </tbody>
+    </table>
+
+    <h3>11.6 训练负荷监测 Training Load Monitoring</h3>
+    <ul>
+      <li><strong>RPE (自觉努力程度)：</strong>0-10分主观评分</li>
+      <li><strong>Session-RPE：</strong>RPE × 训练时间(分钟) = 训练负荷单元</li>
+      <li><strong>GPS数据：</strong>总跑动距离、高速跑距离、加速/减速次数</li>
+      <li><strong>外部负荷：</strong>速度、距离、负荷（力学输出）</li>
+      <li><strong>内部负荷：</strong>心率、RPE、生理应答</li>
+      <li><strong>ACWR (急慢性负荷比)：</strong>急性负荷/慢性负荷，理想范围0.8-1.3</li>
+    </ul>
+
+    <div class="annotation-box animate-in">
+      <strong>没有单一的完美指标</strong><br>
+      每种监测手段都有其优势和局限性。HRV对自主神经变化敏感但受睡眠、饮食、情绪影响；CK反映肌肉损伤但个体差异极大；主观问卷简单但受心理因素干扰。最佳实践是采用"多维监测模型"：结合客观指标（HRV、CK、CMJ）、主观指标（wellness问卷、RPE）和行为指标（睡眠质量、食欲）。当多个指标同时显示异常时，恢复不足的判断更可靠。CSCS从业者应建立运动员个人基线，并关注纵向趋势而非单次测量值。
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 12 -->
+  <!-- ============================================================ -->
+  <section id="sec12">
+    <h2 class="animate-in">12. 恢复周期化 Periodization of Recovery</h2>
+
+    <div class="key-concept animate-in">
+      <h3>核心概念</h3>
+      <p>恢复需求应随训练周期的变化而调整。不同训练阶段（积累期、强化期、实现期、过渡期）的恢复策略应有针对性。恢复应像训练一样进行周期化管理。</p>
+    </div>
+
+    <h3>12.1 不同训练阶段的恢复需求</h3>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>训练阶段</th><th>训练特征</th><th>恢复重点</th><th>推荐策略</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>积累期 Accumulation</strong></td><td>高容量，中等强度</td><td>营养充足，睡眠质量</td><td>主动恢复，按摩，营养优化</td></tr>
+        <tr><td><strong>强化期 Intensification</strong></td><td>中等容量，高强度</td><td>神经恢复，心理恢复</td><td>HRV监测，正念，CWT</td></tr>
+        <tr><td><strong>实现期 Realization</strong></td><td>低容量，极高强度</td><td>最大恢复，保持活力</td><td>充足睡眠，营养时机，心理准备</td></tr>
+        <tr><td><strong>过渡期 Transition</strong></td><td>极低容量，积极恢复</td><td>身心完全恢复</td><td>交叉训练，心理脱钩，社交活动</td></tr>
+      </tbody>
+    </table>
+
+    <h3>12.2 减量策略 Taper Strategies</h3>
+    <p><strong>减量（Taper）</strong>是赛前降低训练负荷以消除疲劳、同时维持体能的过程。减量的核心原则是"减少疲劳但不减少体能"。</p>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>类型</th><th>方式</th><th>持续时间</th><th>效果</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>指数减量 Exponential</strong></td><td>负荷每周递减（如每周减至上周的80%）</td><td>2-3周</td><td>最常用，效果最佳</td></tr>
+        <tr><td><strong>阶梯减量 Step</strong></td><td>负荷突然降低并维持</td><td>1-2周</td><td>简单但可能丢失体能</td></tr>
+        <tr><td><strong>线性减量 Linear</strong></td><td>负荷线性降低</td><td>2-3周</td><td>效果中等</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>减量关键参数：</strong></p>
+    <ul>
+      <li><strong>训练量减少：</strong>40-60%（主要变量）</li>
+      <li><strong>训练强度维持：</strong>保持或略高于比赛强度</li>
+      <li><strong>训练频率：</strong>尽量维持（减少不超过20%）</li>
+      <li><strong>持续时间：</strong>1-3周（取决于初始训练量）</li>
+    </ul>
+
+    <h3>12.3 减载周 Deload Weeks</h3>
+    <div class="card-success card animate-in">
+      <h4>✅ 减载周设置指南</h4>
+      <ul>
+        <li><strong>频率：</strong>每3-6周安排一个减载周（取决于训练阶段和运动员恢复能力）</li>
+        <li><strong>容量减少：</strong>40-60%（减少组数×次数）</li>
+        <li><strong>强度维持：</strong>保持当前强度水平</li>
+        <li><strong>频率维持：</strong>训练次数不变或略减</li>
+        <li><strong>额外恢复：</strong>增加按摩、拉伸和心理恢复活动</li>
+      </ul>
+    </div>
+
+    <h3>12.4 过渡期恢复 Transition Period</h3>
+    <p>赛季结束后的过渡期（通常2-4周）应包括：</p>
+    <ul>
+      <li><strong>积极恢复：</strong>低强度交叉训练（游泳、骑车），维持心肺基础</li>
+      <li><strong>心理脱钩：</strong>完全脱离训练和比赛压力</li>
+      <li><strong>伤病治疗：</strong>处理累积的慢性伤病</li>
+      <li><strong>社会活动：</strong>恢复家庭和社交生活</li>
+      <li><strong>逐步回归：</strong>最后1-2周逐步增加训练量</li>
+    </ul>
+
+    <div class="annotation-box animate-in">
+      <strong>恢复应该像训练一样周期化</strong><br>
+      许多训练计划详细规划了训练量、强度和频率的变化，但对恢复策略的安排却很随意。最佳实践是将恢复策略与训练周期同步：高负荷期增加恢复手段的种类和频率，低负荷期以基础恢复（睡眠、营养）为主。减载周不仅减少训练负荷，也应增加恢复资源的投入。过渡期则需要最全面的恢复——不仅是生理的，还包括心理和社交层面。这种系统化的恢复周期化可以最大化训练适应，减少过度训练风险。
+    </div>
+
+    <div class="exam-tip animate-in">
+      减量（Taper）是CSCS考试的高频考点。关键要点：① 减量主要减少训练量而非强度；② 减量持续1-3周；③ 减量可提升表现2-3%；④ 减量不足导致疲劳残留，减量过多导致体能丢失。
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 13 -->
+  <!-- ============================================================ -->
+  <section id="sec13">
+    <h2 class="animate-in">13. 特殊情况恢复 Special Recovery Situations</h2>
+
+    <div class="key-concept animate-in">
+      <h3>核心概念</h3>
+      <p>旅行、高温适应、高原训练和疾病等特殊情况会显著扰乱正常恢复过程，需要专门的恢复策略。这些情况在竞技运动中非常常见，CSCS从业者必须了解其影响和应对方案。</p>
+    </div>
+
+    <h3>13.1 旅行恢复 Travel Recovery</h3>
+
+    <h4>时差反应 Jet Lag Management</h4>
+    <p><strong>时差反应（Jet Lag）</strong>是跨时区旅行后昼夜节律与新时区不同步导致的睡眠障碍、疲劳和认知下降。向东旅行（时差"前进"）比向西旅行更难适应（因为人体自然节律略长于24小时）。</p>
+
+    <table class="animate-in">
+      <thead>
+        <tr><th>策略</th><th>方法</th><th>时机</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>光照管理</strong></td><td>向东：傍晚光照；向西：早晨光照</td><td>到达后立即开始</td></tr>
+        <tr><td><strong>褪黑素</strong></td><td>0.5-5mg，目标睡眠前1-2小时服用</td><td>到达后前3-5天</td></tr>
+        <tr><td><strong>睡眠时间调整</strong></td><td>出发前3天逐步调整睡眠时间</td><td>出发前</td></tr>
+        <tr><td><strong>战术性小睡</strong></td><td>20-30分钟，避免>90分钟</td><td>当地时间白天</td></tr>
+        <tr><td><strong>运动时机</strong></td><td>在目标时区的早晨运动帮助重置节律</td><td>到达后</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card-warning card animate-in">
+      <h4>⚠️ 旅行时差对运动表现的影响</h4>
+      <ul>
+        <li>向东飞行5+时区可降低反应时间和力量输出5-10%</li>
+        <li>每跨越1个时区约需1天适应</li>
+        <li>飞行本身导致脱水、下肢肿胀、睡眠质量下降</li>
+        <li>赛前到达时间建议：每跨越1个时区提前1天</li>
+      </ul>
+    </div>
+
+    <h3>13.2 高温适应恢复 Heat Acclimatization Recovery</h3>
+    <p>高温训练增加热应激，延长恢复需求。高温适应期间（通常7-14天）的恢复策略：</p>
+    <ul>
+      <li><strong>水合强化：</strong>增加液体摄入（每小时500-1000mL含钠饮料）</li>
+      <li><strong>冷疗辅助：</strong>训练后冷水浸泡加速降温</li>
+      <li><strong>训练调整：</strong>初始阶段降低强度，逐步增加</li>
+      <li><strong>监测：</strong>核心体温、心率、体重变化、尿液颜色</li>
+    </ul>
+
+    <h3>13.3 高原恢复 Altitude Recovery</h3>
+    <p>高原训练（>1500m）通过低氧刺激增加红细胞生成，但也增加氧化应激和铁需求：</p>
+    <ul>
+      <li><strong>铁补充：</strong>高原训练前确保铁储备充足（铁蛋白>30 ng/mL），可能需要额外补充</li>
+      <li><strong>抗氧化支持：</strong>增加维生素C、E和多酚类摄入</li>
+      <li><strong>睡眠监测：</strong>高原睡眠质量普遍下降，可能需要更多睡眠时间</li>
+      <li><strong>训练负荷：</strong>初始3-5天降低训练量20-30%</li>
+      <li><strong>重新水合：</strong>高原干燥环境增加不显性失水</li>
+    </ul>
+
+    <h3>13.4 疾病恢复与回归训练 Illness Recovery</h3>
+
+    <div class="card-danger card animate-in">
+      <h4>⚠️ 回归训练指南 Return to Training</h4>
+      <p><strong>"颈部以上规则"（Neck Check）：</strong></p>
+      <ul>
+        <li><strong>症状在颈部以上</strong>（流鼻涕、轻微咽痛）：可进行轻度到中度训练</li>
+        <li><strong>症状在颈部以下</strong>（胸闷、全身酸痛、发烧、腹泻）：禁止训练，完全休息</li>
+      </ul>
+      <p><strong>回归训练步骤：</strong></p>
+      <ol>
+        <li>完全退烧后至少24-48小时</li>
+        <li>第1-2天：正常训练量的50%，低强度</li>
+        <li>第3-4天：正常训练量的75%</li>
+        <li>第5天：评估后恢复正常训练</li>
+      </ol>
+      <p>发热性疾病后，心肌炎风险增加，应避免高强度训练直到完全康复。</p>
+    </div>
+
+    <div class="annotation-box animate-in">
+      <strong>旅行对恢复的干扰远超运动员的认知</strong><br>
+      竞技运动中的旅行不仅是时差问题。长途飞行导致的脱水（飞行中每小时丢失约1.5L水分）、下肢静脉淤血（DVT风险增加）、睡眠质量下降、饮食不规律、时差导致的训练和进食时间紊乱，以及心理压力（陌生环境、比赛压力），这些因素叠加显著损害恢复。研究表明跨6个以上时区的旅行可在到达后3-5天内使运动表现降低5-10%。CSCS从业者应将旅行恢复纳入赛前准备计划，包括飞行中的水合管理、到达后的光照调整和训练时间安排、以及额外的恢复手段投入。
+    </div>
+
+    <div class="exam-tip animate-in">
+      CSCS考试常考旅行相关考点：① 时差反应向东比向西更难适应；② 褪黑素对跨时区旅行后的睡眠调整有中等效果；③ 赛前到达建议每跨越1个时区提前1天；④ 高原训练前铁储备必须充足。
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SUMMARY TABLE -->
+  <!-- ============================================================ -->
+  <section>
+    <h2 class="animate-in">恢复方法总览 Summary Comparison</h2>
+
+    <table class="animate-in">
+      <thead>
+        <tr>
+          <th>方法</th>
+          <th>证据强度</th>
+          <th>主要益处</th>
+          <th>最佳时机</th>
+          <th>注意事项</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>睡眠</strong></td>
+          <td><span class="evidence-badge evidence-strong">Strong</span></td>
+          <td>GH分泌，组织修复，记忆巩固</td>
+          <td>每晚8-10h + 午睡</td>
+          <td>第一恢复工具，无可替代</td>
+        </tr>
+        <tr>
+          <td><strong>营养</strong></td>
+          <td><span class="evidence-badge evidence-strong">Strong</span></td>
+          <td>糖原补充，蛋白质合成，抗炎</td>
+          <td>训练后立即</td>
+          <td>所有恢复的基础</td>
+        </tr>
+        <tr>
+          <td><strong>主动恢复</strong></td>
+          <td><span class="evidence-badge evidence-strong">Strong</span></td>
+          <td>血流增加，代谢清除，PNS激活</td>
+          <td>训练后24h内</td>
+          <td>强度30-60% HRmax</td>
+        </tr>
+        <tr>
+          <td><strong>冷疗 CWI</strong></td>
+          <td><span class="evidence-badge evidence-moderate">Moderate</span></td>
+          <td>减轻DOMS，镇痛</td>
+          <td>赛间恢复/急性损伤</td>
+          <td>可能削弱长期适应</td>
+        </tr>
+        <tr>
+          <td><strong>热疗</strong></td>
+          <td><span class="evidence-badge evidence-moderate">Moderate</span></td>
+          <td>增加血流，改善ROM</td>
+          <td>慢性问题/活动前</td>
+          <td>急性期禁用</td>
+        </tr>
+        <tr>
+          <td><strong>压缩</strong></td>
+          <td><span class="evidence-badge evidence-moderate">Moderate</span></td>
+          <td>减少肿胀，增强静脉回流</td>
+          <td>训练后穿着</td>
+          <td>正确尺码和压力</td>
+        </tr>
+        <tr>
+          <td><strong>按摩/SMR</strong></td>
+          <td><span class="evidence-badge evidence-moderate">Moderate</span></td>
+          <td>减轻酸痛，心理放松</td>
+          <td>训练后/独立课</td>
+          <td>更多心理效应</td>
+        </tr>
+        <tr>
+          <td><strong>拉伸</strong></td>
+          <td><span class="evidence-badge evidence-moderate">Moderate</span></td>
+          <td>改善ROM，降低肌肉张力</td>
+          <td>训练后静态/前动态</td>
+          <td>训练前避免静态拉伸</td>
+        </tr>
+        <tr>
+          <td><strong>正念/心理</strong></td>
+          <td><span class="evidence-badge evidence-moderate">Moderate</span></td>
+          <td>降低皮质醇，改善情绪</td>
+          <td>每天10-20min</td>
+          <td>长期效果更佳</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- NAVIGATION -->
+  <!-- ============================================================ -->
+  <nav class="lesson-nav">
+    <a href="../index.html">← 返回主页</a>
+    <a href="periodization-detailed.html">下一页：周期化详解 →</a>
+  </nav>
+
+</div>
+
+<a href="#" class="back-to-top" title="回到顶部">↑</a>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const animateElements = document.querySelectorAll('.animate-in');
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    }, { threshold: 0.1 });
+    animateElements.forEach(function(el) {
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+  });
+</script>
+
+</body>
+</html>

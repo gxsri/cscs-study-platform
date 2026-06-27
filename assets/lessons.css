@@ -1,0 +1,1068 @@
+/* NSCA-CSCS Learning Platform — Lesson Page Styles */
+/* Extracted from inline styles in lesson HTML files */
+
+/* ============================================
+   1. DOMAIN GRID (Lesson 01)
+   ============================================ */
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.domain-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.domain-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.domain-card .pct {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.domain-card .label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+.domain-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.domain-card:hover::after { transform: scaleX(1); }
+
+/* Domain-specific colors */
+.domain-card:nth-child(1)::after { background: var(--domain-design); }
+.domain-card:nth-child(2)::after { background: var(--domain-science); }
+.domain-card:nth-child(3)::after { background: var(--domain-testing); }
+.domain-card:nth-child(4)::after { background: var(--domain-management); }
+
+/* ============================================
+   2. STAT ROW
+   ============================================ */
+.stat-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin: 1.5rem 0;
+}
+
+.stat-item {
+  flex: 1;
+  min-width: 140px;
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.stat-item .num {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.stat-item .desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ============================================
+   3. TIMELINE
+   ============================================ */
+.timeline {
+  position: relative;
+  margin: 2rem 0;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px; top: 0;
+  width: 2px; height: 100%;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.55rem; top: 6px;
+  width: 12px; height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.timeline-item h4 {
+  margin-top: 0;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+.timeline-item p {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   4. ELIGIBILITY LIST
+   ============================================ */
+.eligibility-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+  list-style: none;
+}
+
+.eligibility-list li {
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  border-left: 3px solid var(--accent);
+}
+
+/* ============================================
+   5. COMPARISON GRID (Lesson 02)
+   ============================================ */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.comparison-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: var(--transition);
+}
+
+.comparison-card:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+
+.comparison-card h4 {
+  margin-top: 0;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.comparison-card p {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.comparison-card ul {
+  margin-top: 0.75rem;
+}
+
+.comparison-card li {
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   6. PHASE GRID
+   ============================================ */
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.phase-item {
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  text-align: center;
+}
+
+.phase-item .phase-name {
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.phase-item .phase-detail {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ============================================
+   7. VARIABLE TABLE (Lesson 02)
+   ============================================ */
+.variable-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+}
+
+.variable-table th {
+  background: var(--domain-design);
+  color: white;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.variable-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.variable-table tr:hover td {
+  background: var(--domain-design-bg);
+}
+
+/* ============================================
+   8. MUSCLE GROUP GRID (Lesson 03)
+   ============================================ */
+.muscle-group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.muscle-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  transition: var(--transition);
+}
+
+.muscle-item:hover {
+  border-color: var(--domain-science);
+  box-shadow: var(--shadow);
+}
+
+.muscle-item .muscle-name {
+  font-weight: 700;
+  color: var(--domain-science);
+  margin-bottom: 0.25rem;
+}
+
+.muscle-item .muscle-action {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Muscle Tags */
+.muscle-tag {
+  display: inline-block;
+  background: var(--domain-science-bg);
+  color: var(--domain-science);
+  padding: 0.2em 0.5em;
+  border-radius: var(--radius-xs);
+  font-size: 0.8rem;
+  margin: 0.15rem;
+}
+
+/* ============================================
+   9. EXERCISE GRID (Lesson 03)
+   ============================================ */
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.exercise-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  transition: var(--transition);
+}
+
+.exercise-card:hover {
+  border-color: var(--domain-science);
+  box-shadow: var(--shadow);
+}
+
+.exercise-card h4 {
+  margin-top: 0;
+  color: var(--domain-science);
+  font-size: 1rem;
+}
+
+/* ============================================
+   10. PLYO BOX (Lesson 03)
+   ============================================ */
+.plyo-box {
+  background: linear-gradient(135deg, var(--domain-science) 0%, var(--accent-dark) 100%);
+  color: white;
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.plyo-box h3 {
+  margin-top: 0;
+  color: white;
+}
+
+.plyo-box .ssc-stages {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.plyo-box .ssc-stage {
+  flex: 1;
+  min-width: 120px;
+  background: rgba(255,255,255,0.15);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  text-align: center;
+}
+
+.plyo-box .ssc-stage .stage-num {
+  font-size: 2rem;
+  font-weight: 800;
+  opacity: 0.8;
+}
+
+.plyo-box .ssc-stage .stage-name {
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+/* ============================================
+   11. EQUIPMENT COMPARE (Lesson 03)
+   ============================================ */
+.equip-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.equip-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.equip-card h4 {
+  margin-top: 0;
+  color: var(--accent);
+}
+
+/* ============================================
+   12. ENERGY SYSTEM (Lesson 04)
+   ============================================ */
+.energy-system {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.energy-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.energy-card:hover {
+  border-color: var(--domain-science);
+  box-shadow: var(--shadow);
+}
+
+.energy-card .energy-time {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--domain-science);
+  margin-bottom: 0.5rem;
+}
+
+.energy-card h4 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+/* ============================================
+   13. HEART RATE ZONES (Lesson 04)
+   ============================================ */
+.heart-rate-zones {
+  margin: 1.5rem 0;
+}
+
+.hr-zone {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.5rem;
+  transition: var(--transition);
+}
+
+.hr-zone:hover {
+  transform: translateX(4px);
+}
+
+.hr-zone .zone-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.hr-zone:nth-child(1) .zone-num { background: #3b82f6; }
+.hr-zone:nth-child(2) .zone-num { background: #10b981; }
+.hr-zone:nth-child(3) .zone-num { background: #f59e0b; }
+.hr-zone:nth-child(4) .zone-num { background: #ef4444; }
+.hr-zone:nth-child(5) .zone-num { background: #7c3aed; }
+
+.hr-zone .zone-info {
+  flex: 1;
+}
+
+.hr-zone .zone-info .zone-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.hr-zone .zone-info .zone-range {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   14. FIBER COMPARE (Lesson 04)
+   ============================================ */
+.fiber-compare {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.fiber-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.fiber-card h4 {
+  margin-top: 0;
+  color: var(--domain-science);
+}
+
+.fiber-card ul {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   15. MACRO GRID (Lesson 05)
+   ============================================ */
+.macro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.macro-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.macro-card .calories {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--domain-science);
+}
+
+.macro-card h4 {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+}
+
+/* ============================================
+   16. SUPPLEMENT GRID (Lesson 05)
+   ============================================ */
+.supplement-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.supplement-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.supplement-item .grade {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.grade-a { background: var(--success); }
+.grade-b { background: var(--domain-testing); }
+.grade-c { background: var(--text-muted); }
+.grade-d { background: var(--danger); }
+
+/* ============================================
+   17. VITAMIN GRID (Lesson 05)
+   ============================================ */
+.vitamin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.vitamin-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+}
+
+.vitamin-item .vit-name {
+  font-weight: 700;
+  color: var(--domain-science);
+  margin-bottom: 0.25rem;
+}
+
+.vitamin-item .vit-function {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   18. MOTIVATION GRID (Lesson 06)
+   ============================================ */
+.motivation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.motivation-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.motivation-card h4 {
+  margin-top: 0;
+  color: var(--domain-science);
+}
+
+/* ============================================
+   19. PSYCH SKILL CARDS (Lesson 06)
+   ============================================ */
+.psych-skill {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin: 1rem 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.psych-skill .skill-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.psych-skill h4 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.psych-skill p {
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* ============================================
+   20. AROUSAL CURVE (Lesson 06)
+   ============================================ */
+.arousal-curve {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.arousal-curve svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================
+   21. TEST PRINCIPLE (Lesson 07)
+   ============================================ */
+.test-principle {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.test-principle:last-child {
+  border-bottom: none;
+}
+
+.test-principle .principle-num {
+  width: 32px;
+  height: 32px;
+  background: var(--domain-testing);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.test-principle .principle-text {
+  flex: 1;
+}
+
+.test-principle .principle-text strong {
+  color: var(--domain-testing);
+}
+
+/* ============================================
+   22. RM PREDICTION (Lesson 07)
+   ============================================ */
+.rm-prediction {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.rm-prediction h4 {
+  margin-top: 0;
+  color: var(--domain-testing);
+}
+
+.rm-formula {
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  margin: 0.75rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   23. TEST GRID (Lesson 07)
+   ============================================ */
+.test-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.test-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  transition: var(--transition);
+}
+
+.test-card:hover {
+  border-color: var(--domain-testing);
+  box-shadow: var(--shadow);
+}
+
+.test-card h4 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.test-card .validity-badge {
+  display: inline-block;
+  padding: 0.2em 0.6em;
+  border-radius: var(--radius-xs);
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.validity-gold { background: #fef3c7; color: #92400e; }
+.validity-good { background: #d1fae5; color: #065f46; }
+.validity-fair { background: #e0e7ff; color: #3730a3; }
+
+/* ============================================
+   24. INJURY DETAIL (Lesson 08)
+   ============================================ */
+.injury-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.injury-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  border-top: 4px solid var(--danger);
+}
+
+.injury-card h4 {
+  margin-top: 0;
+  color: var(--danger);
+}
+
+/* ============================================
+   25. PROTOCOL COMPARE (Lesson 08)
+   ============================================ */
+.protocol-compare {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.protocol-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.protocol-card h4 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.protocol-card ul {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.protocol-card li {
+  margin-bottom: 0.3rem;
+}
+
+/* ============================================
+   26. TIMELINE BAR (Lesson 08)
+   ============================================ */
+.timeline-bar {
+  display: flex;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin: 1.5rem 0;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.timeline-bar > div {
+  flex: 1;
+  padding: 0.75rem 0.5rem;
+  color: white;
+  font-weight: 600;
+}
+
+.tb-1 { background: #ef4444; }
+.tb-2 { background: #f59e0b; }
+.tb-3 { background: #3b82f6; }
+.tb-4 { background: #10b981; }
+.tb-5 { background: #8b5cf6; }
+
+/* ============================================
+   27. REHAB PHASE (Lesson 08)
+   ============================================ */
+.rehab-phase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.rehab-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+}
+
+.rehab-card h4 {
+  margin-top: 0;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.rehab-card .detail {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ============================================
+   28. RISK FACTOR PILLS (Lesson 08)
+   ============================================ */
+.risk-factor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  background: var(--bg-alt);
+  border-radius: 100px;
+  padding: 0.3em 0.8em;
+  font-size: 0.85rem;
+  margin: 0.2rem;
+}
+
+.risk-factor .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot-modifiable { background: var(--success); }
+.dot-nonmodifiable { background: var(--danger); }
+
+/* ============================================
+   29. LTAD GRID (Lesson 09)
+   ============================================ */
+.ltad-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.ltad-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  text-align: center;
+}
+
+.ltad-card .age-range {
+  font-weight: 700;
+  color: var(--domain-management);
+  margin-bottom: 0.5rem;
+}
+
+.ltad-card h4 {
+  margin-top: 0;
+  font-size: 0.9rem;
+}
+
+.ltad-card p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+/* ============================================
+   30. SPORT COMPARISON (Lesson 09)
+   ============================================ */
+.sport-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.sport-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.sport-card h4 {
+  margin-top: 0;
+  color: var(--domain-management);
+}
+
+/* Sport Tags */
+.sport-tag {
+  display: inline-block;
+  background: var(--domain-management-bg);
+  color: var(--domain-management);
+  padding: 0.2em 0.6em;
+  border-radius: var(--radius-xs);
+  font-size: 0.8rem;
+  margin: 0.15rem;
+}
+
+/* ============================================
+   31. ENERGY GRID (Lesson 09)
+   ============================================ */
+.energy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.energy-sport-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.energy-sport-card h4 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+/* ============================================
+   32. RESPONSIVE ADJUSTMENTS
+   ============================================ */
+@media (max-width: 768px) {
+  .domain-grid,
+  .comparison-grid,
+  .equip-compare,
+  .injury-detail,
+  .motivation-grid,
+  .sport-comparison {
+    grid-template-columns: 1fr;
+  }
+  
+  .energy-system,
+  .fiber-compare,
+  .macro-grid,
+  .protocol-compare,
+  .ltad-grid,
+  .energy-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .stat-row {
+    flex-direction: column;
+  }
+  
+  .stat-item {
+    min-width: auto;
+  }
+  
+  .plyo-box .ssc-stages {
+    flex-direction: column;
+  }
+  
+  .timeline-bar {
+    flex-direction: column;
+  }
+  
+  .hr-zone {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ============================================
+   33. DARK MODE ENHANCEMENTS
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  .validity-gold { background: #451a03; color: #fde68a; }
+  .validity-good { background: #064e3b; color: #a7f3d0; }
+  .validity-fair { background: #1e1b4b; color: #c7d2fe; }
+  
+  .plyo-box {
+    background: linear-gradient(135deg, #1e3a5f 0%, #1e40af 100%);
+  }
+  
+  .energy-card,
+  .fiber-card,
+  .macro-card,
+  .supplement-item,
+  .vitamin-item,
+  .motivation-card,
+  .psych-skill,
+  .test-card,
+  .injury-card,
+  .protocol-card,
+  .rehab-card,
+  .ltad-card,
+  .sport-card,
+  .energy-sport-card {
+    background: var(--bg-card);
+  }
+}

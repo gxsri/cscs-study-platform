@@ -1,0 +1,416 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心血管与呼吸系统 — CSCS备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 心血管与呼吸系统 — CSCS备考指南">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">`n  <link rel="stylesheet" href="../assets/components.css">`n  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .energy-system {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 700px) { .energy-system { grid-template-columns: 1fr; } }
+    .energy-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .energy-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .energy-card .time { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
+    .energy-card h4 { margin: 0.5rem 0 0.25rem; }
+    .energy-card .fuel { font-size: 0.8rem; color: var(--text-muted); }
+    .energy-card .detail { text-align: left; margin-top: 0.75rem; font-size: 0.85rem; }
+    .heart-rate-zones {
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+    }
+    .hr-zone {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .hr-zone:last-child { border-bottom: none; }
+    .hr-zone .zone-num {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .hr-zone .zone-name { font-weight: 600; min-width: 120px; }
+    .hr-zone .zone-detail { color: var(--text-muted); font-size: 0.85rem; flex: 1; }
+    .adapt-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 600px) { .adapt-compare { grid-template-columns: 1fr; } }
+    .adapt-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .adapt-card h4 { margin-top: 0; }
+    .fiber-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 700px) { .fiber-compare { grid-template-columns: 1fr; } }
+    .fiber-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      font-size: 0.9rem;
+    }
+    .fiber-card h4 { margin-top: 0; font-size: 0.95rem; }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 04 / 10</span>
+    <h1>心血管与呼吸系统</h1>
+    <p class="subtitle">三大能量系统、心率训练区间、肌肉纤维类型、有氧与无氧训练适应</p>
+  </div>
+
+  <div class="container">
+    <div class="card card-accent animate-in">
+      <h3>为什么需要理解能量系统？</h3>
+      <p>不同运动项目依赖不同的能量系统。作为CSCS，你需要根据运动项目的<strong>能量需求</strong>来设计训练方案。短跑运动员和马拉松运动员的训练完全不同——原因就在于能量系统的差异。</p>
+    </div>
+
+    <h2>一、三大能量系统详解</h2>
+    <div class="energy-system animate-in">
+      <div class="energy-card">
+        <div class="time">0-10s</div>
+        <h4>ATP-CP 系统</h4>
+        <div class="fuel">磷酸肌酸 (PCr)</div>
+        <div class="detail">
+          <ul>
+            <li>无需氧气</li>
+            <li>无乳酸产生</li>
+            <li>功率输出最高（ATP产生速率最快）</li>
+            <li>持续时间：0-10秒</li>
+            <li>恢复：3-5分钟（PCr再合成）</li>
+            <li>典型运动：100m冲刺、举重、投掷、跳跃</li>
+          </ul>
+        </div>
+      </div>
+      <div class="energy-card">
+        <div class="time">10-120s</div>
+        <h4>乳酸系统</h4>
+        <div class="fuel">肌糖原 → 乳酸 + H⁺</div>
+        <div class="detail">
+          <ul>
+            <li>无需氧气</li>
+            <li>产生乳酸（H⁺积累导致疲劳）</li>
+            <li>中等功率输出</li>
+            <li>持续时间：10-120秒</li>
+            <li>ATP产生速率快于有氧系统</li>
+            <li>典型运动：400m跑、200m游泳、篮球突破</li>
+          </ul>
+        </div>
+      </div>
+      <div class="energy-card">
+        <div class="time">>2min</div>
+        <h4>有氧系统</h4>
+        <div class="fuel">碳水化合物 + 脂肪 → CO₂ + H₂O</div>
+        <div class="detail">
+          <ul>
+            <li>需要氧气</li>
+            <li>ATP产出最多（理论上无限）</li>
+            <li>功率输出最低</li>
+            <li>可持续时间最长</li>
+            <li>底物：碳水化合物（高强度）+ 脂肪（低强度）</li>
+            <li>典型运动：马拉松、长距离骑行、铁人三项</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>能量系统过渡是渐进的</h3>
+      <p>任何运动都同时使用三个系统，只是比例不同。没有"非此即彼"的切换——三个系统始终同时工作，只是根据运动强度和持续时间改变贡献比例。</p>
+      <p><strong>关键时间节点：</strong></p>
+      <ul>
+        <li><strong>0-6秒：</strong>ATP-CP系统主导（几乎100%）</li>
+        <li><strong>6-30秒：</strong>ATP-CP + 乳酸系统混合</li>
+        <li><strong>30-120秒：</strong>乳酸系统 + 有氧系统混合</li>
+        <li><strong>>2分钟：</strong>有氧系统主导</li>
+      </ul>
+    </div>
+
+    <div class="exam-tip animate-in">
+      考试高频考点：能量系统的<strong>过渡是渐进的</strong>，不是非此即彼。<strong>10秒和2分钟</strong>是关键时间节点。ATP-CP系统在0-10秒主导，有氧系统在2分钟后主导。100m主要依赖ATP-CP，400m主要依赖乳酸系统，马拉松主要依赖有氧系统。
+    </div>
+
+    <h2>二、心率训练区间详解</h2>
+    <div class="heart-rate-zones animate-in">
+      <div class="hr-zone">
+        <div class="zone-num">1</div>
+        <div class="zone-name">恢复区</div>
+        <div class="zone-detail">50-60% HRmax · 积极恢复、热身、整理活动 · 主要使用脂肪供能</div>
+      </div>
+      <div class="hr-zone">
+        <div class="zone-num">2</div>
+        <div class="zone-name">有氧基础区</div>
+        <div class="zone-detail">60-70% HRmax · 脂肪氧化为主、建立有氧基础、长时间耐力训练</div>
+      </div>
+      <div class="hr-zone">
+        <div class="zone-num">3</div>
+        <div class="zone-name">节奏训练区</div>
+        <div class="zone-detail">70-80% HRmax · 乳酸阈值训练、提高有氧效率、"舒适地困难"</div>
+      </div>
+      <div class="hr-zone">
+        <div class="zone-num">4</div>
+        <div class="zone-name">乳酸阈值区</div>
+        <div class="zone-detail">80-90% HRmax · 提高乳酸耐受和清除能力、提高LT强度</div>
+      </div>
+      <div class="hr-zone">
+        <div class="zone-num">5</div>
+        <div class="zone-name">无氧区 / VO2max区</div>
+        <div class="zone-detail">90-100% HRmax · 最大摄氧量训练、间歇训练、提高VO2max</div>
+      </div>
+    </div>
+
+    <div class="card animate-in">
+      <h3>最大心率估算公式</h3>
+      <p><strong>传统公式：</strong>HRmax = 220 - 年龄（误差±10-12 bpm）</p>
+      <p><strong>更准确公式：</strong>HRmax = 208 - (0.7 × 年龄)（Tanaka公式，误差±7 bpm）</p>
+      <p><strong>储备心率法 (Karvonen)：</strong></p>
+      <p><code>目标HR = [(HRmax - HRrest) × %intensity] + HRrest</code></p>
+      <p>储备心率法比单纯百分比法更准确，因为它考虑了个体的静息心率差异。</p>
+    </div>
+
+    <h2>三、肌肉纤维类型</h2>
+    <div class="fiber-compare animate-in">
+      <div class="fiber-card">
+        <h4>Slow-Twitch (Type I)</h4>
+        <p><strong>特点：</strong>收缩慢、抗疲劳、有氧能力高</p>
+        <p><strong>代谢：</strong>以有氧代谢为主</p>
+        <p><strong>毛细血管：</strong>密度高</p>
+        <p><strong>线粒体：</strong>数量多、体积大</p>
+        <p><strong>肌红蛋白：</strong>含量高（红色）</p>
+        <p><strong>适合：</strong>耐力运动（马拉松、长距离游泳）</p>
+      </div>
+      <div class="fiber-card">
+        <h4>Fast-Twitch A (Type IIa)</h4>
+        <p><strong>特点：</strong>收缩快、中等抗疲劳、有氧和无氧兼备</p>
+        <p><strong>代谢：</strong>混合代谢</p>
+        <p><strong>毛细血管：</strong>中等密度</p>
+        <p><strong>线粒体：</strong>中等数量</p>
+        <p><strong>肌红蛋白：</strong>中等含量</p>
+        <p><strong>适合：</strong>800m-1500m跑、篮球、足球</p>
+      </div>
+      <div class="fiber-card">
+        <h4>Fast-Twitch (Type IIx/IIb)</h4>
+        <p><strong>特点：</strong>收缩最快、易疲劳、无氧能力高</p>
+        <p><strong>代谢：</strong>以无氧代谢为主</p>
+        <p><strong>毛细血管：</strong>密度低</p>
+        <p><strong>线粒体：</strong>数量少、体积小</p>
+        <p><strong>肌红蛋白：</strong>含量低（白色）</p>
+        <p><strong>适合：</strong>短跑、举重、投掷</p>
+      </div>
+    </div>
+
+    <div class="exam-tip animate-in">
+      考试重点：肌肉纤维类型可以相互转化（Type IIx ↔ Type IIa），但Type I和Type II之间<strong>不能转化</strong>。耐力训练使Type IIx→Type IIa（更偏有氧），力量/爆发力训练维持或增加Type II比例。
+    </div>
+
+    <h2>四、训练适应详解</h2>
+    <div class="adapt-compare animate-in">
+      <div class="adapt-card">
+        <h4>有氧训练适应 (中央)</h4>
+        <ul>
+          <li><strong>心输出量↑：</strong>每搏输出量↑（最重要的适应）</li>
+          <li><strong>静息心率↓：</strong>窦性心动过缓</li>
+          <li><strong>心室容积↑：</strong>离心性肥大（腔室扩大）</li>
+          <li><strong>血容量↑：</strong>血浆容量增加先于红细胞</li>
+          <li><strong>毛细血管密度↑：</strong>骨骼肌内毛细血管增生</li>
+        </ul>
+      </div>
+      <div class="adapt-card">
+        <h4>有氧训练适应 (外周)</h4>
+        <ul>
+          <li><strong>线粒体↑：</strong>数量和体积增加</li>
+          <li><strong>氧化酶活性↑：</strong>TCA循环酶活性增加</li>
+          <li><strong>肌红蛋白↑：</strong>氧运输能力增强</li>
+          <li><strong>脂肪氧化能力↑：</strong>节省糖原</li>
+          <li><strong>VO2max↑：</strong>有氧能力提高</li>
+        </ul>
+      </div>
+      <div class="adapt-card">
+        <h4>力量/无氧训练适应</h4>
+        <ul>
+          <li><strong>肌糖原储存↑</strong></li>
+          <li><strong>乳酸缓冲能力↑</strong></li>
+          <li><strong>乳酸脱氢酶活性↑</strong></li>
+          <li><strong>PCr储存↑</strong></li>
+          <li><strong>快肌纤维选择性肥大</strong></li>
+          <li><strong>心室壁增厚：</strong>向心性肥大</li>
+          <li><strong>无氧功率输出↑</strong></li>
+        </ul>
+      </div>
+      <div class="adapt-card">
+        <h4>力量训练的心血管适应</h4>
+        <ul>
+          <li><strong>注意：</strong>力量训练的心血管适应与有氧训练不同</li>
+          <li>心室壁增厚（向心性肥大）而非腔室扩大</li>
+          <li>静息心率变化不大</li>
+          <li>血压可能暂时升高（Valsalva效应）</li>
+          <li>大重量力量训练也有一定有氧效益</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>VO2max 详解</h3>
+      <p><strong>最大摄氧量 (VO2max)</strong> 是有氧能力的金标准指标。它表示身体在最大强度运动时利用氧气的最大速率。</p>
+      <p><strong>计算公式：</strong>VO2max = 心输出量 × 动静脉氧差 (a-vO₂ diff)</p>
+      <p><strong>影响因素：</strong></p>
+      <ul>
+        <li><strong>中央因素（心输出量）：</strong>每搏输出量是最重要的限制因素</li>
+        <li><strong>外周因素（肌肉氧化能力）：</strong>线粒体密度、毛细血管密度</li>
+        <li><strong>遗传因素：</strong>约50%由遗传决定</li>
+      </ul>
+      <p><strong>提高方法：</strong></p>
+      <ul>
+        <li>持续训练：60-80% HRmax，20-60分钟</li>
+        <li>间歇训练：90-100% HRmax，30s-5min交替</li>
+        <li>高强度间歇训练 (HIIT)：效果与持续训练相当或更好</li>
+      </ul>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>乳酸阈值 (Lactate Threshold) 详解</h3>
+      <p><strong>定义：</strong>运动强度增加到乳酸产生速率超过清除速率的转折点。通常对应血乳酸约4 mmol/L。</p>
+      <p><strong>训练意义：</strong>训练可以提高乳酸阈值对应的强度百分比，让运动员在更高强度下维持有氧代谢。</p>
+      <p><strong>测试方法：</strong>乳酸阶梯测试（递增负荷测试，每级取血测乳酸）</p>
+      <p><strong>训练方法：</strong>节奏训练（Tempo Run）、乳酸阈值间歇（20min @ LT强度）</p>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>EPOC (运动后过量氧耗)</h3>
+      <p><strong>定义：</strong>运动结束后身体维持较高代谢率以恢复稳态的过程。</p>
+      <p><strong>影响因素：</strong></p>
+      <ul>
+        <li>运动强度越高，EPOC越大</li>
+        <li>运动持续时间越长，EPOC越大</li>
+        <li>无氧运动比有氧运动产生更大EPOC</li>
+        <li>离心运动产生更大EPOC</li>
+      </ul>
+      <p><strong>恢复过程包括：</strong>ATP-CP再合成、乳酸清除、体温恢复、激素恢复、肌糖原恢复</p>
+    </div>
+
+    <h2>五、呼吸系统基础</h2>
+    <div class="card animate-in">
+      <h3>关键概念</h3>
+      <table>
+        <thead><tr><th>概念</th><th>定义</th><th>正常值</th></tr></thead>
+        <tbody>
+          <tr><td>潮气量 (TV)</td><td>每次平静呼吸的气体量</td><td>~500 mL</td></tr>
+          <tr><td>肺活量 (VC)</td><td>最大吸气后最大呼气的气体量</td><td>~4.8L(男) ~3.2L(女)</td></tr>
+          <tr><td>最大通气量 (MVV)</td><td>每分钟最大呼吸气体量</td><td>~120-170 L/min</td></tr>
+          <tr><td>通气阈值 (VT)</td><td>通气量非线性增加的转折点</td><td>对应LT</td></tr>
+          <tr><td>呼吸商 (RQ)</td><td>VCO₂/VO₂，反映代谢底物</td><td>0.7(脂肪)-1.0(碳水)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>知识检查</h2>
+    <div class="quiz-widget" data-correct="A" data-explanation="ATP-CP系统（磷酸原系统）在0-10秒内提供能量，功率输出最高，无需氧气，无乳酸产生。100m冲刺主要依赖此系统。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">100m冲刺主要依赖哪个能量系统？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. ATP-CP系统</button></li>
+        <li><button class="quiz-option" data-value="B">B. 乳酸系统</button></li>
+        <li><button class="quiz-option" data-value="C">C. 有氧系统</button></li>
+        <li><button class="quiz-option" data-value="D">D. 三个系统等比例使用</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="心输出量 = 心率 × 每搏输出量。有氧训练的主要适应是每搏输出量增加（心脏腔室扩大，离心性肥大），从而提高心输出量。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">有氧训练引起的心血管适应中，最重要的变化是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 静息心率降低</button></li>
+        <li><button class="quiz-option" data-value="B">B. 血压降低</button></li>
+        <li><button class="quiz-option" data-value="C">C. 每搏输出量增加</button></li>
+        <li><button class="quiz-option" data-value="D">D. 呼吸频率增加</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="乳酸阈值是乳酸产生速率超过清除速率的转折点，通常对应血乳酸约4 mmol/L。训练可以提高这个阈值对应的运动强度百分比。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">乳酸阈值（Lactate Threshold）的定义是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 乳酸完全不产生的运动强度</button></li>
+        <li><button class="quiz-option" data-value="B">B. 乳酸产生速率超过清除速率的转折点</button></li>
+        <li><button class="quiz-option" data-value="C">C. 血乳酸达到最高值的时刻</button></li>
+        <li><button class="quiz-option" data-value="D">D. 有氧系统完全关闭的点</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="Type IIx/IIb纤维收缩最快但最容易疲劳，适合短跑、举重等爆发力运动。Type I纤维收缩最慢但抗疲劳能力最强。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">哪种肌肉纤维类型的收缩速度最快但最容易疲劳？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. Type I (慢缩)</button></li>
+        <li><button class="quiz-option" data-value="B">B. Type IIa</button></li>
+        <li><button class="quiz-option" data-value="C">C. Type I/IIa混合</button></li>
+        <li><button class="quiz-option" data-value="D">D. Type IIx/IIb</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="有氧训练的主要心脏适应是每搏输出量增加（心室腔室扩大，离心性肥大）。力量训练引起心室壁增厚（向心性肥大）。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">有氧训练引起的心脏适应主要是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 心室腔室扩大（离心性肥大）</button></li>
+        <li><button class="quiz-option" data-value="B">B. 心室壁增厚（向心性肥大）</button></li>
+        <li><button class="quiz-option" data-value="C">C. 心脏体积缩小</button></li>
+        <li><button class="quiz-option" data-value="D">D. 心率永久升高</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="0003-resistance-training.html">← 上一课</a>
+      <a href="0005-nutrition.html">下一课 →</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,182 @@
+/* === Navigation & UI Components === */
+
+/* --- Top Navigation --- */
+.nsca-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nsca-nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nsca-nav-home {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+  border: none;
+}
+
+.nsca-nav-home:hover { color: var(--text); border: none; }
+
+.nsca-nav-center {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nsca-nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+  border: none;
+}
+
+.nsca-nav-link:hover { color: var(--text); border: none; }
+.nsca-nav-link.disabled { opacity: 0.3; pointer-events: none; }
+
+.nsca-nav-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.nsca-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nsca-nav-progress {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* --- Progress Bar --- */
+.nsca-progress-bar {
+  height: 2px;
+  background: var(--border);
+}
+
+.nsca-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-glow));
+  transition: width 0.3s ease;
+}
+
+/* --- Back to Top --- */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-to-top.visible { opacity: 1; transform: translateY(0); }
+.back-to-top:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+/* --- Content offset for nav --- */
+body { padding-top: 0; }
+.nsca-nav + .hero,
+.nsca-nav + .lesson-header,
+.nsca-nav + .container { padding-top: 56px; }
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .nsca-nav-center { display: none; }
+  .nsca-nav-inner { padding: 0 1rem; }
+  
+  /* Mobile Bottom Navigation */
+  .nsca-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 0.5rem 0;
+    padding-bottom: env(safe-area-inset-bottom, 0.5rem);
+  }
+  
+  .nsca-bottom-nav-inner {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .nsca-bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.7rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-xs);
+    transition: var(--transition);
+    border: none;
+  }
+  
+  .nsca-bottom-nav-item:hover,
+  .nsca-bottom-nav-item.active {
+    color: var(--accent);
+    border: none;
+  }
+  
+  .nsca-bottom-nav-item .nav-icon {
+    font-size: 1.2rem;
+  }
+  
+  /* Adjust body padding for bottom nav */
+  .nsca-nav + .hero,
+  .nsca-nav + .lesson-header,
+  .nsca-nav + .container { 
+    padding-top: 56px;
+    padding-bottom: 80px;
+  }
+  
+  .back-to-top {
+    bottom: 5rem;
+  }
+}
+
+/* --- Desktop: hide bottom nav --- */
+@media (min-width: 769px) {
+  .nsca-bottom-nav { display: none; }
+}

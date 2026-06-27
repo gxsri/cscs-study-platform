@@ -1,0 +1,490 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>特殊人群与运动专项训练 — CSCS备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - 特殊人群与运动专项训练 — CSCS备考指南">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">`n  <link rel="stylesheet" href="../assets/components.css">`n  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .pop-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      margin: 1rem 0;
+    }
+    .pop-card h4 { color: var(--accent); margin-top: 0; }
+    .sport-comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 600px) { .sport-comparison { grid-template-columns: 1fr; } }
+    .sport-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .sport-card h4 { margin-top: 0; }
+    .sport-tag {
+      display: inline-block;
+      padding: 0.15em 0.5em;
+      border-radius: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-right: 0.25rem;
+    }
+    .tag-power { background: #fee2e2; color: #991b1b; }
+    .tag-endurance { background: #dbeafe; color: #1e40af; }
+    .tag-speed { background: #fef3c7; color: #92400e; }
+    .tag-team { background: #d1fae5; color: #065f46; }
+    .ltad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.6rem;
+      margin: 1.5rem 0;
+    }
+    .ltad-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .ltad-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+    }
+    .ltad-card:nth-child(1)::before { background: #8b5cf6; }
+    .ltad-card:nth-child(2)::before { background: #3b82f6; }
+    .ltad-card:nth-child(3)::before { background: #10b981; }
+    .ltad-card:nth-child(4)::before { background: #f59e0b; }
+    .ltad-card:nth-child(5)::before { background: #ef4444; }
+    .ltad-card h5 { font-size: 0.8rem; margin: 0.3rem 0; }
+    .ltad-card .age { font-size: 0.7rem; color: var(--text-muted); }
+    .ltad-card .focus { font-size: 0.72rem; margin-top: 0.3rem; }
+    .energy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .energy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+    }
+    .energy-card h4 { margin-top: 0; }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 09 / 10</span>
+    <h1>特殊人群与运动专项训练</h1>
+    <p class="subtitle">青少年、女性运动员、老年运动员的训练调整；运动专项体能需求分析</p>
+  </div>
+
+  <div class="container">
+    <div class="card card-accent animate-in">
+      <h3>没有万能方案 — 个体化原则</h3>
+      <p>CSCS要求你根据运动员的<strong>年龄、性别、训练经验和运动需求</strong>调整训练方案。一刀切的方案不仅无效，还可能有害。考试中经常考察不同人群的训练调整策略。</p>
+    </div>
+
+    <h2>青少年运动员训练</h2>
+
+    <div class="key-concept animate-in">
+      <h3>长期运动员发展模型 (Long-Term Athlete Development, LTAD)</h3>
+      <p>LTAD模型描述了运动员从儿童到成年的发展阶段，每个阶段有不同的训练重点。CSCS考试要求掌握各阶段的特征和训练原则。</p>
+      <div class="ltad-grid">
+        <div class="ltad-card">
+          <div class="age">5-8岁</div>
+          <h5>Active Start</h5>
+          <div class="focus">基本动作技能、运动乐趣、多方向移动</div>
+        </div>
+        <div class="ltad-card">
+          <div class="age">8-12岁</div>
+          <h5>FUNdamentals</h5>
+          <div class="focus">运动技能学习、一般身体素质、多样运动体验</div>
+        </div>
+        <div class="ltad-card">
+          <div class="age">12-16岁</div>
+          <h5>Training to Train</h5>
+          <div class="focus">身体素质发展、技术细化、心理技能培养</div>
+        </div>
+        <div class="ltad-card">
+          <div class="age">16-18岁</div>
+          <h5>Train to Compete</h5>
+          <div class="focus">高强度专项训练、比赛策略、竞技能力</div>
+        </div>
+        <div class="ltad-card">
+          <div class="age">18+岁</div>
+          <h5>Train to Win</h5>
+          <div class="focus">精英水平训练、全面竞技能力、巅峰表现</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pop-card animate-in">
+      <h4>儿童 (6-12岁) — FUNdamentals阶段</h4>
+      <ul>
+        <li><strong>重点：</strong>动作技能学习（跑、跳、投、接）、一般身体素质、运动乐趣</li>
+        <li><strong>力量训练：</strong>可以开始！使用自身体重和轻负荷，重点是动作模式学习</li>
+        <li><strong>频率：</strong>2-3次/周，每次20-30分钟</li>
+        <li><strong>避免：</strong>过早专项化（早期专项化增加损伤风险30-50%）、最大力量测试、高负荷训练</li>
+      </ul>
+      <div class="card card-warning" style="margin-top:0.75rem;">
+        <strong>骨骺（Growth Plate）考虑：</strong>
+        <ul>
+          <li>儿童骨骺未闭合，对高冲击和过度负荷更敏感</li>
+          <li>避免高冲击性增强式训练（如深跳）</li>
+          <li>力量训练应以<strong>技术正确</strong>为前提，负荷可以非常轻甚至无负荷</li>
+          <li>研究显示：正确指导下力量训练<strong>不会损伤骨骺</strong>，反而促进骨骼健康</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pop-card animate-in">
+      <h4>青少年 (13-18岁) — Training to Train / Train to Compete</h4>
+      <ul>
+        <li><strong>重点：</strong>渐进力量训练、爆发力发展、动作质量</li>
+        <li><strong>力量训练：</strong>可以系统训练，从技术学习开始，逐步增加负荷</li>
+        <li><strong>关键期：</strong>青春期是发展速度和爆发力的<strong>敏感期</strong>（Sensitive Period）</li>
+        <li><strong>避免：</strong>过早最大力量测试、忽视恢复、过度训练</li>
+        <li><strong>频率：</strong>3-4次/周，注意训练量管理</li>
+      </ul>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>生物成熟度时序 (Maturation Timing)</h3>
+      <p><strong>早熟 vs 晚熟运动员</strong>的训练考虑：</p>
+      <ul>
+        <li><strong>早熟（Early Maturers）：</strong>更早达到成人身体素质，可能在青少年比赛中占优势。但需注意：不要因为身体优势而忽视技术发展。</li>
+        <li><strong>晚熟（Late Maturers）：</strong>可能在青少年比赛中处于劣势，但长期发展潜力可能更大。需要更多耐心和鼓励。</li>
+        <li><strong>CSCS策略：</strong>根据<strong>生物年龄</strong>（而非实际年龄）安排训练负荷。使用身高速度增长峰值（PHV）来判断成熟度。</li>
+      </ul>
+      <p><strong>PHV（Peak Height Velocity）：</strong>身高增长速度最快的时期，通常女孩11-12岁，男孩13-14岁。PHV前后是速度和爆发力发展的关键窗口。</p>
+    </div>
+
+    <div class="exam-tip animate-in">
+      考试重点：青少年力量训练<strong>不是禁忌</strong>——在正确指导下是安全且有益的。关键是要<strong>循序渐进</strong>，先学技术再加负荷。早期专项化（Early Sport Specialization）在12岁前会增加损伤风险和退出率。
+    </div>
+
+    <h2>女性运动员特殊考虑</h2>
+    <div class="pop-card animate-in">
+      <h4>女性运动员三联征 (Female Athlete Triad)</h4>
+      <p>三个相互关联的状况，形成恶性循环：</p>
+      <ol>
+        <li><strong>能量可用性低 (Low Energy Availability)</strong> — 能量摄入不足以支持训练消耗和基本生理功能。注意：不一定伴随饮食障碍。</li>
+        <li><strong>月经功能障碍 (Menstrual Dysfunction)</strong> — 从月经不规律到功能性下丘脑性闭经（FHA）</li>
+        <li><strong>骨密度降低 (Decreased Bone Mineral Density)</strong> — 增加应力性骨折风险，可能发展为骨质疏松</li>
+      </ol>
+      <div class="card card-warning" style="margin-top:0.75rem;">
+        <strong>能量可用性（EA）计算：</strong>
+        <p><strong>EA = (能量摄入 - 运动消耗) ÷ 去脂体重(FFM)</strong></p>
+        <ul>
+          <li><strong>正常EA：</strong>≥45 kcal/kg FFM/天</li>
+          <li><strong>低EA：</strong>&lt;30 kcal/kg FFM/天 → 出现月经紊乱和骨密度下降</li>
+          <li><strong>RED-S风险：</strong>EA持续低于20 kcal/kg FFM/天</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pop-card animate-in">
+      <h4>RED-S — 相对能量不足综合征</h4>
+      <p><strong>Relative Energy Deficiency in Sport</strong> 是三联征的扩展概念（2014年IOC提出），涵盖了更广泛的健康和表现影响：</p>
+      <table>
+        <thead>
+          <tr><th>系统</th><th>影响</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>代谢</strong></td><td>静息代谢率降低、甲状腺功能下降、瘦素降低</td></tr>
+          <tr><td><strong>内分泌</strong></td><td>月经紊乱、睾酮降低、生长激素减少、皮质醇升高</td></tr>
+          <tr><td><strong>骨骼</strong></td><td>骨密度降低、应力性骨折风险增加</td></tr>
+          <tr><td><strong>免疫</strong></td><td>免疫功能下降、上呼吸道感染增加</td></tr>
+          <tr><td><strong>心血管</strong></td><td>血脂异常、内皮功能受损</td></tr>
+          <tr><td><strong>心理</strong></td><td>抑郁、焦虑、易怒</td></tr>
+          <tr><td><strong>表现</strong></td><td>耐力下降、力量下降、恢复变慢、认知功能受损</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="exam-tip animate-in">
+      考试关键：RED-S不仅影响女性！男性运动员也会出现相对能量不足。三联征的核心是<strong>能量可用性</strong>，不一定是临床饮食障碍。RED-S的长期影响可能不可逆（如骨密度）。
+    </div>
+
+    <div class="pop-card animate-in">
+      <h4>ACL损伤预防 — 女性运动员</h4>
+      <p>女性运动员前交叉韧带 (ACL) 损伤风险是男性的<strong>2-8倍</strong>。原因是多因素的：</p>
+      <table>
+        <thead>
+          <tr><th>因素类型</th><th>具体内容</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>解剖因素</strong></td><td>Q角较大、髁间窝较窄、股骨髁间窝指数较小</td></tr>
+          <tr><td><strong>激素因素</strong></td><td>雌激素影响韧带松弛度和刚度，月经周期可能影响损伤风险</td></tr>
+          <tr><td><strong>神经肌肉因素</strong></td><td>着地时膝外翻、股四头肌主导（腘绳肌激活不足）、躯干控制差</td></tr>
+          <tr><td><strong>生物力学因素</strong></td><td>膝关节屈曲角度小、地面反作用力大、髋关节内收内旋</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem;"><strong>预防策略（证据支持）：</strong></p>
+      <ul>
+        <li><strong>神经肌肉训练：</strong>FIFA 11+、PEP Program — 可降低ACL损伤风险50-70%</li>
+        <li><strong>增强式训练：</strong>改善着地力学，减少膝外翻</li>
+        <li><strong>核心稳定性训练：</strong>改善躯干控制，减少膝关节负荷</li>
+        <li><strong>腘绳肌强化：</strong>改善股四头肌/腘绳肌比值</li>
+        <li><strong>平衡训练：</strong>改善本体感觉和动态稳定性</li>
+      </ul>
+    </div>
+
+    <h2>老年运动员 (Masters Athletes)</h2>
+    <div class="pop-card animate-in">
+      <h4>年龄相关生理变化 — 详细适应</h4>
+      <table>
+        <thead>
+          <tr><th>系统</th><th>变化</th><th>速率</th><th>训练影响</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>肌肉</strong></td>
+            <td>肌量减少（肌少症）、快肌纤维优先萎缩、运动单位重组</td>
+            <td>30岁后每10年减少3-8%</td>
+            <td>力量和爆发力下降</td>
+          </tr>
+          <tr>
+            <td><strong>骨骼</strong></td>
+            <td>骨密度下降、骨折风险增加</td>
+            <td>女性绝经后加速</td>
+            <td>需要负重训练刺激</td>
+          </tr>
+          <tr>
+            <td><strong>心肺</strong></td>
+            <td>VO2max下降、最大心率降低、血管弹性下降</td>
+            <td>每年下降约1%</td>
+            <td>有氧能力维持需要更多努力</td>
+          </tr>
+          <tr>
+            <td><strong>柔韧性</strong></td>
+            <td>关节活动度减小、肌腱弹性降低</td>
+            <td>逐渐发生</td>
+            <td>需要更多热身和拉伸</td>
+          </tr>
+          <tr>
+            <td><strong>恢复</strong></td>
+            <td>恢复时间延长、需要更长休息间隔</td>
+            <td>逐渐加速</td>
+            <td>训练频率和强度需要调整</td>
+          </tr>
+          <tr>
+            <td><strong>激素</strong></td>
+            <td>睾酮/雌激素下降、生长激素减少</td>
+            <td>30岁后每年下降1-2%</td>
+            <td>影响恢复和肌肉适应</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pop-card animate-in">
+      <h4>老年运动员训练调整策略</h4>
+      <ul>
+        <li><strong>热身：</strong>延长热身时间（15-20分钟），增加动态拉伸</li>
+        <li><strong>训练强度：</strong>降低高强度训练比例，但不要完全放弃——高强度训练对维持快肌纤维至关重要</li>
+        <li><strong>恢复：</strong>延长组间休息时间（3-5分钟）、训练日间隔增加</li>
+        <li><strong>柔韧性：</strong>增加PNF拉伸和动态柔韧性训练</li>
+        <li><strong>营养：</strong>增加蛋白质摄入（1.2-1.6 g/kg/天）、钙（1000-1200mg/天）、维生素D（800-1000IU/天）</li>
+        <li><strong>监控：</strong>更密切监控训练负荷和恢复指标</li>
+      </ul>
+      <div class="card card-success" style="margin-top:0.75rem;">
+        <strong>好消息：</strong>研究表明，通过适当的抗阻训练，70-80岁老年人可以显著增加肌力和肌量。训练适应的原理与年轻人相同，只是速度较慢。坚持训练的老年运动员其生理年龄远低于实际年龄。
+      </div>
+    </div>
+
+    <h2>运动专项能量系统需求</h2>
+    <div class="energy-grid animate-in">
+      <div class="energy-card">
+        <h4>ATP-CP主导型 (0-10秒)</h4>
+        <p><strong>例子：</strong>举重、投掷、短跑冲刺、跳跃</p>
+        <ul>
+          <li>功率输出最高</li>
+          <li>恢复时间：3-5分钟</li>
+          <li>训练：爆发力训练、短冲刺</li>
+        </ul>
+      </div>
+      <div class="energy-card">
+        <h4>乳酸主导型 (10秒-2分钟)</h4>
+        <p><strong>例子：</strong>400m跑、游泳200m、格斗</p>
+        <ul>
+          <li>耐受高乳酸能力</li>
+          <li>恢复时间：长</li>
+          <li>训练：间歇训练、法特莱克</li>
+        </ul>
+      </div>
+      <div class="energy-card">
+        <h4>有氧主导型 (>2分钟)</h4>
+        <p><strong>例子：</strong>马拉松、公路自行车、铁人三项</p>
+        <ul>
+          <li>功率输出较低但持久</li>
+          <li>恢复时间：短（训练后）</li>
+          <li>训练：长距离低强度 + 乳酸阈值训练</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sport-comparison animate-in">
+      <div class="sport-card">
+        <h4>力量/爆发力项目</h4>
+        <p><span class="sport-tag tag-power">力量</span><span class="sport-tag tag-power">爆发力</span></p>
+        <p><strong>例子：</strong>举重、投掷、美式足球线锋</p>
+        <ul>
+          <li>能量系统：ATP-CP为主</li>
+          <li>高训练量、高强度力量训练</li>
+          <li>增强式训练发展爆发力</li>
+          <li>SAQ训练提高速度</li>
+          <li>注意体重管理</li>
+        </ul>
+      </div>
+      <div class="sport-card">
+        <h4>耐力项目</h4>
+        <p><span class="sport-tag tag-endurance">耐力</span><span class="sport-tag tag-endurance">心肺</span></p>
+        <p><strong>例子：</strong>马拉松、公路自行车、铁人三项</p>
+        <ul>
+          <li>能量系统：有氧为主</li>
+          <li>大量有氧训练</li>
+          <li>乳酸阈值训练</li>
+          <li>力量训练作为辅助（预防损伤）</li>
+          <li>营养策略（碳水装载、比赛中补给）</li>
+        </ul>
+      </div>
+      <div class="sport-card">
+        <h4>速度/敏捷项目</h4>
+        <p><span class="sport-tag tag-speed">速度</span><span class="sport-tag tag-speed">敏捷</span></p>
+        <p><strong>例子：</strong>短跑、足球、篮球</p>
+        <ul>
+          <li>能量系统：ATP-CP + 乳酸混合</li>
+          <li>SAQ训练为核心</li>
+          <li>增强式训练发展爆发力</li>
+          <li>力量训练支持速度</li>
+          <li>反应和决策训练</li>
+        </ul>
+      </div>
+      <div class="sport-card">
+        <h4>团队运动</h4>
+        <p><span class="sport-tag tag-team">综合</span><span class="sport-tag tag-team">多能量系统</span></p>
+        <p><strong>例子：</strong>足球、篮球、冰球</p>
+        <ul>
+          <li>能量系统：三个系统混合使用</li>
+          <li>综合体能需求（力量+耐力+速度）</li>
+          <li>赛季内维持训练 vs 赛季间发展</li>
+          <li>位置特异性训练</li>
+          <li>伤病管理和恢复</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>知识检查 — 测验</h2>
+    <div class="quiz-widget" data-correct="C" data-explanation="女性运动员三联征包括：能量可用性低、月经功能障碍、骨密度降低。RED-S是其扩展概念，涵盖了更广泛的健康和表现影响。三者形成恶性循环。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">女性运动员三联征包括哪三个方面？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 低体脂、高血压、贫血</button></li>
+        <li><button class="quiz-option" data-value="B">B. 过度训练、营养不良、骨折</button></li>
+        <li><button class="quiz-option" data-value="C">C. 能量可用性低、月经功能障碍、骨密度降低</button></li>
+        <li><button class="quiz-option" data-value="D">D. 低体重、闭经、骨质疏松</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="女性运动员ACL损伤风险是男性的2-8倍，主要与解剖（Q角大）、激素（雌激素影响韧带）和神经肌肉（膝外翻、股四头肌主导）因素有关。预防策略可降低风险50-70%。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">女性运动员ACL损伤风险是男性的多少倍？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 1-2倍</button></li>
+        <li><button class="quiz-option" data-value="B">B. 2-8倍</button></li>
+        <li><button class="quiz-option" data-value="C">C. 8-10倍</button></li>
+        <li><button class="quiz-option" data-value="D">D. 没有差异</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="儿童（6-12岁）可以开始力量训练，但重点是动作技能学习和一般身体素质。骨骺未闭合，避免高冲击和过度负荷。正确指导下力量训练不会损伤骨骺。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">关于儿童（6-12岁）的力量训练，以下哪项描述正确？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 可以开始力量训练，但重点是动作技能学习</button></li>
+        <li><button class="quiz-option" data-value="B">B. 不应进行任何力量训练</button></li>
+        <li><button class="quiz-option" data-value="C">C. 应尽早进行最大力量测试</button></li>
+        <li><button class="quiz-option" data-value="D">D. 应进行高强度训练以尽早发展力量</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="D" data-explanation="PHV（Peak Height Velocity）是身高增长速度最快的时期，通常女孩11-12岁，男孩13-14岁。这是速度和爆发力发展的关键窗口。早熟和晚熟运动员的训练策略应有差异。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">PHV（身高增长速度峰值）通常出现在什么年龄？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 女孩8-9岁，男孩10-11岁</button></li>
+        <li><button class="quiz-option" data-value="B">B. 女孩14-15岁，男孩16-17岁</button></li>
+        <li><button class="quiz-option" data-value="C">C. 女男孩相同</button></li>
+        <li><button class="quiz-option" data-value="D">D. 女孩11-12岁，男孩13-14岁</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="能量可用性（EA）= (能量摄入 - 运动消耗) ÷ 去脂体重。正常EA≥45 kcal/kg FFM/天，低于30时出现月经紊乱和骨密度下降。RED-S是更广泛的能量不足综合征。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">RED-S（相对能量不足综合征）的核心概念是什么？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 体重过低</button></li>
+        <li><button class="quiz-option" data-value="B">B. 能量可用性不足以支持训练和生理功能</button></li>
+        <li><button class="quiz-option" data-value="C">C. 饮食障碍</button></li>
+        <li><button class="quiz-option" data-value="D">D. 仅影响女性</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="马拉松等耐力项目主要依赖有氧系统。ATP-CP系统在10秒内耗尽，乳酸系统在120秒后效率下降。有氧系统功率输出较低但可维持很长时间。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">马拉松主要依赖哪个能量系统？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. ATP-CP系统</button></li>
+        <li><button class="quiz-option" data-value="B">B. 乳酸系统</button></li>
+        <li><button class="quiz-option" data-value="C">C. 有氧系统</button></li>
+        <li><button class="quiz-option" data-value="D">D. 三个系统等比例</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="老年运动员训练需要增加热身时间（15-20分钟）、降低高强度训练比例、延长恢复时间。但高强度训练不应完全放弃——对维持快肌纤维至关重要。研究表明70-80岁老年人仍可显著增加肌力。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">对老年运动员（Masters Athletes）的训练调整，以下哪项正确？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 增加热身时间，延长恢复时间</button></li>
+        <li><button class="quiz-option" data-value="B">B. 增加高强度训练比例</button></li>
+        <li><button class="quiz-option" data-value="C">C. 无需调整训练方案</button></li>
+        <li><button class="quiz-option" data-value="D">D. 停止力量训练</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="0008-injury-prevention.html">← 上一课</a>
+      <a href="0010-exam-practice.html">下一课 →</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,419 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSCA-CSCS 考试总览 — CSCS备考指南</title>
+  <meta name="description" content="NSCA-CSCS认证考试备考 - NSCA-CSCS 考试总览 — CSCS备考指南">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="../assets/style.css">`n  <link rel="stylesheet" href="../assets/components.css">`n  <link rel="stylesheet" href="../assets/lessons.css">
+  <style>
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .domain-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .domain-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .domain-card .pct {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .domain-card .label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+    .domain-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    .domain-card:hover::after { transform: scaleX(1); }
+    .stat-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+    .stat-item {
+      flex: 1;
+      min-width: 140px;
+      background: var(--bg-alt);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .stat-item .num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-item .desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .timeline {
+      position: relative;
+      margin: 2rem 0;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px; top: 0;
+      width: 2px; height: 100%;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.5rem;
+      padding-left: 1rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.55rem; top: 6px;
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .timeline-item .time {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .compare-table td:first-child { font-weight: 600; white-space: nowrap; }
+    .eligibility-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    @media (max-width: 600px) { .eligibility-list { grid-template-columns: 1fr; } }
+    .eligibility-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+    .eligibility-item h4 { margin-top: 0; color: var(--accent); font-size: 0.95rem; }
+  </style>
+  <link rel="stylesheet" href="../assets/nav.css">
+  <script src="../assets/progress.js" defer></script>
+</head>
+<body>
+  <div class="lesson-header">
+    <span class="lesson-tag">Lesson 01 / 10</span>
+    <h1>NSCA-CSCS 考试总览</h1>
+    <p class="subtitle">理解考试结构、报考条件、四大领域权重，制定高效备考策略</p>
+  </div>
+
+  <div class="container">
+    <div class="card card-accent animate-in">
+      <h3>What is CSCS?</h3>
+      <p><strong>CSCS (Certified Strength and Conditioning Specialist)</strong> 由 NSCA（National Strength and Conditioning Association）于1985年创立，是全球公认的体能训练领域最高级别认证。全球有效持有者超过35,000人。</p>
+      <p>这不是一个"健身教练"证书——它是面向<strong>竞技运动员体能训练</strong>的专业认证，要求扎实的科学理论基础和实操能力。持证者的主要职责是：</p>
+      <ul>
+        <li>为竞技运动员设计和执行力量与体能训练方案</li>
+        <li>进行体能测试和运动表现评估</li>
+        <li>提供基于证据的运动营养建议</li>
+        <li>预防运动损伤并协助康复训练</li>
+        <li>管理训练设施和团队</li>
+      </ul>
+    </div>
+
+    <h2>报考条件 (Eligibility Requirements)</h2>
+    <p>报考 CSCS 需要同时满足以下条件：</p>
+    <div class="eligibility-list animate-in">
+      <div class="eligibility-item">
+        <h4>学历要求</h4>
+        <p>持有学士学位（或同等学历），专业为运动科学、运动训练、体育教育、运动医学或相关领域。</p>
+      </div>
+      <div class="eligibility-item">
+        <h4>CPR/AED 认证</h4>
+        <p>必须持有有效的 CPR（心肺复苏）和 AED（自动体外除颤器）认证。考试当天需要出示。</p>
+      </div>
+    </div>
+
+    <div class="card card-warning animate-in">
+      <h3>重要说明</h3>
+      <ul>
+        <li><strong>学位要求：</strong>学士学位是硬性要求，没有替代方案。</li>
+        <li><strong>专业不限：</strong>任何专业的学士学位都可以，但建议有运动科学相关课程背景。</li>
+        <li><strong>CPR/AED：</strong>红十字会、AHA 等机构颁发的认证均可。必须在考试当天有效。</li>
+        <li><strong>NSCA会员：</strong>非必须，但会员考试费 $385（非会员 $485）。会员年费约 $60-100。</li>
+      </ul>
+    </div>
+
+    <h2>考试基本信息</h2>
+    <div class="stat-row animate-in">
+      <div class="stat-item">
+        <div class="num">155</div>
+        <div class="desc">选择题数量</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">4h</div>
+        <div class="desc">考试时长</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">70%</div>
+        <div class="desc">最低通过分数</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">$385</div>
+        <div class="desc">NSCA会员价</div>
+      </div>
+    </div>
+
+    <div class="card animate-in">
+      <h3>考试形式详解</h3>
+      <table>
+        <thead><tr><th>项目</th><th>详情</th></tr></thead>
+        <tbody>
+          <tr><td>题型</td><td>单项选择题（四选一）</td></tr>
+          <tr><td>总题数</td><td>155题（其中25题为不计分的试验题）</td></tr>
+          <tr><td>实际计分</td><td>130题</td></tr>
+          <tr><td>考试时长</td><td>4小时</td></tr>
+          <tr><td>通过分数</td><td>70%（约91/130题答对）</td></tr>
+          <tr><td>考试形式</td><td>计算机考试（CBT），在 Prometric 考试中心进行</td></tr>
+          <tr><td>出分时间</td><td>考试结束时立即知道是否通过</td></tr>
+          <tr><td>成绩单</td><td>正式成绩单在考试后2-4周寄送</td></tr>
+          <tr><td>语言</td><td>英文</td></tr>
+          <tr><td>可以携带</td><td>仅允许证件和CPR/AED卡（考场提供白板/草稿纸）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>四大考试领域及权重</h2>
+    <p>考试内容分为四个领域，每个领域的权重不同。理解权重是制定备考策略的关键。</p>
+
+    <div class="domain-grid animate-in">
+      <div class="domain-card">
+        <div class="pct">33%</div>
+        <div class="label"><strong>科学基础</strong><br>Scientific Foundations<br><small>~51题</small></div>
+      </div>
+      <div class="domain-card">
+        <div class="pct">33%</div>
+        <div class="label"><strong>训练方案设计</strong><br>Program Design<br><small>~51题</small></div>
+      </div>
+      <div class="domain-card">
+        <div class="pct">22%</div>
+        <div class="label"><strong>体能测试与评估</strong><br>Testing & Evaluation<br><small>~34题</small></div>
+      </div>
+      <div class="domain-card">
+        <div class="pct">12%</div>
+        <div class="label"><strong>组织与管理</strong><br>Organization & Admin<br><small>~19题</small></div>
+      </div>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>领域1：科学基础 (33%)</h3>
+      <p>占比最高，是整个 CSCS 知识体系的根基。涵盖：</p>
+      <ul>
+        <li><strong>运动解剖学与生物力学</strong> — 肌肉骨骼系统、关节运动平面与轴、动作分析、肌肉起止点</li>
+        <li><strong>运动生理学</strong> — 三大能量系统、心肺功能、肌肉纤维类型与适应、神经肌肉系统、热调节</li>
+        <li><strong>运动心理学</strong> — 动机理论（SDT、目标定向）、目标设定、心理技能训练、唤醒调节、团队动力学</li>
+        <li><strong>运动营养</strong> — 宏量/微量营养素、水合策略、营养时机、运动补剂评估、特殊人群营养</li>
+        <li><strong>运动损伤预防与康复</strong> — 急性/过劳损伤机制、风险因素、PRICE原则、康复阶段、重返训练标准</li>
+      </ul>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>领域2：训练方案设计 (33%)</h3>
+      <p>与科学基础并列最重，侧重实操应用：</p>
+      <ul>
+        <li><strong>训练原则</strong> — 超负荷、特异性(SAID)、个体差异、逆转、渐进、可逆性</li>
+        <li><strong>周期化训练</strong> — 线性、非线性(波动)、反向、板块周期化；宏观/中观/微观周期</li>
+        <li><strong>训练变量</strong> — 频率、强度、量、动作选择、动作速度、休息时间、动作顺序</li>
+        <li><strong>力量训练技术</strong> — 自由重量、器械、增强式训练(SSC)、SAQ训练、热身/整理活动</li>
+        <li><strong>运动员训练方案</strong> — 体能准备期、赛前适应期、竞赛期、过渡期各阶段的训练重点</li>
+        <li><strong>训练适应</strong> — 神经、肌肉、结缔组织、代谢系统的适应机制</li>
+      </ul>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>领域3：体能测试与评估 (22%)</h3>
+      <ul>
+        <li><strong>体能测试设计</strong> — 测试选择原则、标准化流程、信度与效度、测试环境控制</li>
+        <li><strong>力量与爆发力测试</strong> — 1RM测试 protocol、亚极量预测公式、等速测试、等长测试</li>
+        <li><strong>心肺功能测试</strong> — VO2max直接测试、亚极量测试、场地测试（Cooper、Yo-Yo、Beep）</li>
+        <li><strong>身体成分评估</strong> — DEXA、皮脂厚度（Jackson-Pollock）、BIA、BOD POD</li>
+        <li><strong>灵活性与功能评估</strong> — FMS七项测试、关节活动度测量、Y-Balance测试</li>
+        <li><strong>结果解读</strong> — 常模参照、百分位排名、Z-score、临床意义判断</li>
+      </ul>
+    </div>
+
+    <div class="key-concept animate-in">
+      <h3>领域4：组织与管理 (12%)</h3>
+      <ul>
+        <li><strong>设施管理</strong> — 场地设计原则、设备选购与维护、安全检查清单、容量规划</li>
+        <li><strong>法律法规</strong> — 免责声明(Liability Waiver)、疏忽责任、保险要求、急救程序与EAP</li>
+        <li><strong>职业发展</strong> — 继续教育(CEUs)要求、专业网络建设、职业规划路径</li>
+        <li><strong>商业运营</strong> — 预算管理、人员配置、市场营销、会员管理</li>
+        <li><strong>专业行为准则</strong> — NSCA道德规范、专业范围界定、转介原则</li>
+      </ul>
+    </div>
+
+    <h2>考试日流程 (Exam Day)</h2>
+    <div class="timeline animate-in">
+      <div class="timeline-item">
+        <div class="time">考试前</div>
+        <p>提前15-30分钟到达 Prometric 考试中心。携带有效身份证件（护照或驾照）和CPR/AED认证卡。不能携带手机、手表、食物、饮料。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">身份验证</div>
+        <p>拍照、签名、指纹扫描。检查身份证件与注册信息是否一致。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">考试中</div>
+        <p>4小时，155题。可以在任意时间标记题目并返回修改。不能跳题（必须作答才能进入下一题）。考场提供白板或草稿纸。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">考试结束</div>
+        <p>提交后立即知道通过/未通过。正式成绩单2-4周内寄送。通过者获得临时电子证书。</p>
+      </div>
+    </div>
+
+    <h2>续证要求 (Recertification)</h2>
+    <div class="card card-success animate-in">
+      <h3>CSCS 证书有效期为 3 年</h3>
+      <p>续证需要：</p>
+      <ul>
+        <li><strong>6.0 CEUs（继续教育学分）</strong>，其中必须包含：</li>
+        <li>至少 2.4 CEUs 来自 NSCA 认可的继续教育课程</li>
+        <li>最多 3.6 CEUs 可以来自其他认可机构的课程</li>
+        <li><strong>续证费用：</strong>NSCA会员 $60，非会员 $120</li>
+        <li><strong>重新认证考试：</strong>也可以选择重新参加考试来续证</li>
+      </ul>
+      <p style="margin-top:1rem;">CEUs 可以通过参加研讨会、在线课程、发表论文、教学等方式获得。</p>
+    </div>
+
+    <h2>16周备考计划</h2>
+    <div class="timeline animate-in">
+      <div class="timeline-item">
+        <div class="time">第 1-4 周：科学基础（上）</div>
+        <p>运动解剖学（骨骼、关节、肌肉）、生物力学基础、运动生理学（能量系统、肌肉生理）。每天1-2小时，配合教材阅读。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">第 5-8 周：科学基础（下）+ 训练方案设计</div>
+        <p>运动心理学、营养学、损伤预防；训练原则、周期化训练、训练变量。开始做章节练习题。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">第 9-12 周：训练方案设计（续）+ 测试评估</div>
+        <p>力量训练技术、增强式训练、SAQ训练；体能测试方法、FMS、身体成分评估。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">第 13-14 周：组织管理 + 综合复习</div>
+        <p>设施管理、法律法规、职业发展。开始做全真模拟题，每天50题。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">第 15-16 周：冲刺</div>
+        <p>错题回顾、薄弱领域强化、模拟考试（目标：连续3次≥75%）。调整心态，保持作息。</p>
+      </div>
+    </div>
+
+    <h2>各领域备考时间分配建议</h2>
+    <table class="compare-table animate-in">
+      <thead><tr><th>领域</th><th>权重</th><th>建议时间占比</th><th>复习优先级</th></tr></thead>
+      <tbody>
+        <tr><td>科学基础</td><td>33%</td><td>35%</td><td>⭐⭐⭐ 最高</td></tr>
+        <tr><td>训练方案设计</td><td>33%</td><td>35%</td><td>⭐⭐⭐ 最高</td></tr>
+        <tr><td>测试评估</td><td>22%</td><td>20%</td><td>⭐⭐ 高</td></tr>
+        <tr><td>组织管理</td><td>12%</td><td>10%</td><td>⭐ 中</td></tr>
+      </tbody>
+    </table>
+
+    <div class="exam-tip animate-in">
+      考试中，科学基础和训练方案设计各占33%，合计占总分的<strong>66%</strong>。如果你时间有限，优先攻这两个领域。组织与管理只占12%，但题目相对简单，是"送分题"——不要放弃。
+    </div>
+
+    <div class="exam-tip animate-in">
+      <strong>考试策略：</strong>155题/4小时 = 约1.5分钟/题。先做有把握的题，标记不确定的。不要在单题上花超过2分钟。没有倒扣分，猜比空着好。
+    </div>
+
+    <h2>知识检查</h2>
+    <div class="quiz-widget" data-correct="B" data-explanation="科学基础和训练方案设计各占33%，合计66%——这是考试的绝对重点。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">CSCS考试中，占比最大的两个领域是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 测试评估 + 组织管理</button></li>
+        <li><button class="quiz-option" data-value="B">B. 科学基础 + 训练方案设计</button></li>
+        <li><button class="quiz-option" data-value="C">C. 科学基础 + 测试评估</button></li>
+        <li><button class="quiz-option" data-value="D">D. 训练方案设计 + 组织管理</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="C" data-explanation="CSCS考试有155道选择题（其中25题为试验题，实际计分130题），考试时长4小时，通过分数为70%。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">以下关于CSCS考试的描述，哪项是正确的？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 考试包含200道选择题</button></li>
+        <li><button class="quiz-option" data-value="B">B. 考试时长为3小时</button></li>
+        <li><button class="quiz-option" data-value="C">C. 最低通过分数为70%</button></li>
+        <li><button class="quiz-option" data-value="D">D. 组织管理占考试的25%</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="A" data-explanation="报考CSCS需要：(1) 学士学位 (2) 有效的CPR/AED认证。NSCA会员身份不是必须的，但可以享受考试费优惠。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">报考CSCS认证需要同时满足哪些条件？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 学士学位 + 有效的CPR/AED认证</button></li>
+        <li><button class="quiz-option" data-value="B">B. 硕士学位 + NSCA会员</button></li>
+        <li><button class="quiz-option" data-value="C">C. 运动科学学位 + 2年工作经验</button></li>
+        <li><button class="quiz-option" data-value="D">D. 任何学位 + 个人推荐信</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-widget" data-correct="B" data-explanation="CSCS证书有效期为3年，续证需要6.0 CEUs（继续教育学分），其中至少2.4 CEUs来自NSCA认可的课程。">
+      <h4>Check Your Understanding</h4>
+      <p class="quiz-question">CSCS证书的有效期和续证要求是？</p>
+      <ul class="quiz-options">
+        <li><button class="quiz-option" data-value="A">A. 2年有效期，3.0 CEUs续证</button></li>
+        <li><button class="quiz-option" data-value="B">B. 3年有效期，6.0 CEUs续证</button></li>
+        <li><button class="quiz-option" data-value="C">C. 5年有效期，无需续证</button></li>
+        <li><button class="quiz-option" data-value="D">D. 终身有效，无需续证</button></li>
+      </ul>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="../index.html">← 返回首页</a>
+      <a href="0002-program-design.html">下一课 →</a>
+    </div>
+  </div>
+
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
+
+

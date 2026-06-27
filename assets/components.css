@@ -1,0 +1,762 @@
+/* NSCA-CSCS Learning Platform — Component Library */
+/* New components: Knowledge Map, Compare, Memory Tips, Case Study, Related Knowledge */
+
+/* ============================================
+   1. DOMAIN COLOR SYSTEM
+   ============================================ */
+:root {
+  /* Domain Colors */
+  --domain-science: #3b82f6;      /* 科学基础 - Blue */
+  --domain-science-bg: #eff6ff;
+  --domain-science-border: #bfdbfe;
+  --domain-design: #10b981;       /* 训练方案设计 - Green */
+  --domain-design-bg: #ecfdf5;
+  --domain-design-border: #a7f3d0;
+  --domain-testing: #f59e0b;      /* 测试评估 - Orange */
+  --domain-testing-bg: #fffbeb;
+  --domain-testing-border: #fde68a;
+  --domain-management: #8b5cf6;   /* 组织管理 - Purple */
+  --domain-management-bg: #f5f3ff;
+  --domain-management-border: #ddd6fe;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --domain-science-bg: #1e3a5f;
+    --domain-science-border: #1e40af;
+    --domain-design-bg: #064e3b;
+    --domain-design-border: #065f46;
+    --domain-testing-bg: #451a03;
+    --domain-testing-border: #92400e;
+    --domain-management-bg: #2e1065;
+    --domain-management-border: #5b21b6;
+  }
+}
+
+/* Domain Badge */
+.domain-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.8em;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.domain-badge.science {
+  background: var(--domain-science-bg);
+  color: var(--domain-science);
+  border: 1px solid var(--domain-science-border);
+}
+.domain-badge.design {
+  background: var(--domain-design-bg);
+  color: var(--domain-design);
+  border: 1px solid var(--domain-design-border);
+}
+.domain-badge.testing {
+  background: var(--domain-testing-bg);
+  color: var(--domain-testing);
+  border: 1px solid var(--domain-testing-border);
+}
+.domain-badge.management {
+  background: var(--domain-management-bg);
+  color: var(--domain-management);
+  border: 1px solid var(--domain-management-border);
+}
+
+/* Domain-colored cards */
+.domain-card-science { border-left: 4px solid var(--domain-science); }
+.domain-card-design { border-left: 4px solid var(--domain-design); }
+.domain-card-testing { border-left: 4px solid var(--domain-testing); }
+.domain-card-management { border-left: 4px solid var(--domain-management); }
+
+/* ============================================
+   2. KNOWLEDGE MAP PAGE
+   ============================================ */
+.km-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.km-header {
+  text-align: center;
+  padding: 4rem 0 3rem;
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.km-header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.km-header .subtitle {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+
+/* Knowledge Map SVG Area */
+.km-map-wrapper {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin: 2rem 0;
+  overflow-x: auto;
+}
+
+.km-map {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 800px;
+}
+
+/* Domain Row */
+.km-domain-row {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.km-domain-label {
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+  background: var(--domain-science);
+  color: white;
+  padding: 1rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+}
+
+.km-domain-row:nth-child(2) .km-domain-label { background: var(--domain-design); }
+.km-domain-row:nth-child(3) .km-domain-label { background: var(--domain-testing); }
+.km-domain-row:nth-child(4) .km-domain-label { background: var(--domain-management); }
+
+/* Lesson Node */
+.km-nodes {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  flex: 1;
+  align-items: center;
+}
+
+.km-node {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  min-width: 160px;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.km-node:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  color: var(--text);
+}
+
+.km-node .node-num {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.km-node .node-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.km-node .node-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Connection Lines */
+.km-connections {
+  max-width: 1100px;
+  margin: 2rem auto 3rem;
+  padding: 0 1.5rem;
+}
+
+/* ============================================
+   3. COMPARE MODULE (对比模块)
+   ============================================ */
+.compare-section {
+  margin: 2.5rem 0;
+}
+
+.compare-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+.compare-title .icon {
+  font-size: 1.5rem;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.compare-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.compare-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.compare-card-header {
+  padding: 1rem 1.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-card:nth-child(1) .compare-card-header {
+  background: linear-gradient(135deg, var(--domain-science-bg), transparent);
+  color: var(--domain-science);
+  border-left: 4px solid var(--domain-science);
+}
+
+.compare-card:nth-child(2) .compare-card-header {
+  background: linear-gradient(135deg, var(--domain-design-bg), transparent);
+  color: var(--domain-design);
+  border-left: 4px solid var(--domain-design);
+}
+
+.compare-card:nth-child(3) .compare-card-header {
+  background: linear-gradient(135deg, var(--domain-testing-bg), transparent);
+  color: var(--domain-testing);
+  border-left: 4px solid var(--domain-testing);
+}
+
+.compare-card-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.compare-card-body ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.compare-card-body li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.compare-card-body li:last-child {
+  border-bottom: none;
+}
+
+.compare-card-body li::before {
+  content: '•';
+  color: var(--accent);
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* Compare Table Style */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+
+.compare-table th {
+  background: var(--bg-alt);
+  color: var(--text);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid var(--border);
+}
+
+.compare-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.compare-table tr:hover td {
+  background: var(--bg-alt);
+}
+
+/* ============================================
+   4. MEMORY TIPS (记忆技巧卡片)
+   ============================================ */
+.memory-section {
+  margin: 2.5rem 0;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.memory-card {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-alt) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.memory-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.memory-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-glow));
+}
+
+.memory-card .memory-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.memory-card .memory-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.memory-card .memory-content {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.memory-card .memory-content strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Mnemonic Highlight */
+.mnemonic {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 0.15em 0.5em;
+  border-radius: var(--radius-xs);
+  font-weight: 700;
+  font-size: 0.9em;
+  margin: 0.25rem 0;
+}
+
+/* ============================================
+   5. CASE STUDY (案例分析侧边栏)
+   ============================================ */
+.case-study {
+  background: var(--bg-card);
+  border: 2px solid var(--domain-design);
+  border-radius: var(--radius);
+  margin: 2rem 0;
+  overflow: hidden;
+}
+
+.case-study-header {
+  background: var(--domain-design);
+  color: white;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.case-study-header .icon {
+  font-size: 1.5rem;
+}
+
+.case-study-body {
+  padding: 1.5rem;
+}
+
+.case-study-scenario {
+  background: var(--domain-design-bg);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-left: 4px solid var(--domain-design);
+}
+
+.case-study-scenario .label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--domain-design);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.case-study-questions {
+  margin: 1.25rem 0;
+}
+
+.case-study-questions .question-label {
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.case-study-questions ol {
+  margin-left: 1.25rem;
+}
+
+.case-study-questions li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.25rem;
+}
+
+.case-study-analysis {
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  margin-top: 1.25rem;
+  border: 1px solid var(--border);
+  display: none;
+}
+
+.case-study-analysis.show {
+  display: block;
+}
+
+.case-study-analysis h4 {
+  margin-top: 0;
+  color: var(--domain-design);
+  font-size: 0.95rem;
+}
+
+.case-study-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--domain-design);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 1rem;
+}
+
+.case-study-toggle:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   6. RELATED KNOWLEDGE (关联知识导航)
+   ============================================ */
+.related-section {
+  margin: 3rem 0 2rem;
+  padding: 2rem;
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.related-section h3 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.related-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  color: var(--text);
+  transition: var(--transition);
+}
+
+.related-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+  color: var(--text);
+}
+
+.related-card .related-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-alt);
+  border-radius: var(--radius-xs);
+}
+
+.related-card .related-info .related-type {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.related-card .related-info .related-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+.related-card .related-info .related-reason {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+/* ============================================
+   7. STEP-BY-STEP FLOW (步骤流程)
+   ============================================ */
+.flow-steps {
+  display: flex;
+  gap: 0;
+  margin: 2rem 0;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.flow-step {
+  flex: 1;
+  min-width: 150px;
+  position: relative;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.flow-step::after {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  right: -50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+
+.flow-step:last-child::after {
+  display: none;
+}
+
+.flow-step .step-num {
+  width: 40px;
+  height: 40px;
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0 auto 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.flow-step .step-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.flow-step .step-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   8. QUICK REFERENCE SIDEBAR
+   ============================================ */
+.quick-ref {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.quick-ref h4 {
+  margin-top: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+.quick-ref-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.quick-ref-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.9rem;
+}
+
+.quick-ref-list li:last-child {
+  border-bottom: none;
+}
+
+.quick-ref-list .ref-label {
+  color: var(--text-muted);
+  min-width: 80px;
+}
+
+.quick-ref-list .ref-value {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ============================================
+   9. RESPONSIVE ADJUSTMENTS
+   ============================================ */
+@media (max-width: 768px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .memory-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .flow-steps {
+    flex-direction: column;
+  }
+  
+  .flow-step::after {
+    display: none;
+  }
+  
+  .km-domain-row {
+    flex-direction: column;
+  }
+  
+  .km-domain-label {
+    writing-mode: horizontal-tb;
+    min-width: auto;
+  }
+  
+  .km-nodes {
+    flex-direction: column;
+  }
+  
+  .km-node {
+    min-width: auto;
+  }
+}
+
+/* ============================================
+   10. DARK MODE ENHANCEMENTS
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  .compare-card {
+    background: var(--bg-card);
+    border-color: var(--border);
+  }
+  
+  .compare-card-body li {
+    border-color: var(--border-light);
+  }
+  
+  .memory-card {
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-alt) 100%);
+  }
+  
+  .case-study {
+    border-color: var(--domain-design);
+  }
+  
+  .case-study-scenario {
+    background: var(--domain-design-bg);
+  }
+  
+  .related-card {
+    background: var(--bg-card);
+  }
+  
+  .related-card .related-icon {
+    background: var(--bg-alt);
+  }
+}
